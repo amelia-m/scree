@@ -16,7 +16,7 @@ Last updated: 2026-12-01
 - [ ] **Automatic Copilot code review.** This is an account setting (https://github.com/settings/copilot/code_review). Amelia to confirm it is off so pull requests here do not use up the review quota.
 - [ ] **Cloud sessions.** Will scree be used in Claude Code cloud sessions? If so, check that the environment has agent-config's setup script and allowed domains. Note that `.agents/project-profile.md` and `CLAUDE.md` are kept local, so a cloud clone would not have them.
   Amelia, 2026-12-01: "maybe". Before the first cloud session, decide whether to commit the agent files (profile, `CLAUDE.md`, root `AGENTS.md` pointer) so the cloud clone gets the level-2 and attribution rules, or to keep them local and accept that a cloud session works without them.
-- [ ] **Zotero standing permission.** The collection is My Library > scree. May agents save new public items there and attach their files without asking each time? Until she answers, each save asks first. Her library syncs to zotero.org, so every save is an upload.
+- [x] **Zotero standing permission.** Amelia, 2026-12-01: "y". Agents may save new public items to My Library > scree and attach their files without asking; this is recorded in the local project profile.
 
 ## Naming and structure decisions still open
 
