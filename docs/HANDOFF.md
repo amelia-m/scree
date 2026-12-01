@@ -1,0 +1,47 @@
+# Handoff: Scree
+
+Context for a local Claude Code session picking up this repo. Written 2026-12-01 at the end of the claude.ai session where Scree was named and scaffolded. Open items live in [`../TODO.md`](../TODO.md); this file explains what was decided and why.
+
+## What Scree is
+
+A home for Amelia's side projects: mostly nerdy, fun, and often unfinished. It is meant to work as a **pipeline**: a large collection of ideas, some promoted to proto-projects, and a few actually built out and followed up on. Some outputs will eventually be posted on her website (amelia-m.github.io), probably feeding a "fun" section. At first it is expected to hold mostly less-than-complete things, and that is fine.
+
+## Decisions (confirmed by Amelia)
+
+- **Name: Scree.** Scree is the loose rock that collects at the foot of a mountain: bits that break off the main work and pile up. It is also a stats pun (scree plot). It was chosen partly because it is honest about the mess.
+- **Tagline: "thoughts, things, tools, and tangents".** Evolved from Amelia's "loose bits of thoughts and things" plus her addition of "tools and tangents". Tools map to Gear and tangents to Rabbit Holes.
+- **Stages** (how far along an entry is):
+  - **Scree**: a loose idea, one line in `ideas.md`. Most ideas stay here, by design.
+  - **Cairn**: a proto-project, a folder in `cairns/`. Loose stones deliberately stacked into something small that marks a direction.
+  - **Trail**: built out, maintained, followed up on, a folder in `trails/`. Trails are things that get followed, by Amelia and by others.
+  - Amelia liked Scree and Cairns specifically. Trails was proposed with them and adopted in the skeleton.
+- **Kinds** (what sort of thing an entry is; independent of stage):
+  - **Rabbit Hole**: a random deep dive on something she found interesting. Example: the PhD x skydiving license x woman joint-probability project.
+  - **Gear**: a tool built to solve a problem she stumbled across. Examples: recode-studio, table-explorer. Amelia rejected "Side Quest" for this because these tools "don't really feel adventurous enough to be 'quests'".
+
+## Proposed but not yet confirmed
+
+See `TODO.md` for full wording and alternatives.
+
+- **Marginalia** as the writing layer for any stage (`marginalia/`). The skeleton assumes this.
+- **Side Quests**: role undecided (public website label, future third kind, or drop).
+- **Website mapping**: Trails as the projects page filterable by kind, Marginalia as notes.
+
+## Names considered along the way
+
+For reference if any naming gets revisited. Liked by Amelia: Side Quests, Rabbit Holes, Marginalia, Scree. Also offered: Random Effects, Residuals, Outliers, Error Term, Wunderkammer, Bits & Bobs, The Junk Drawer, etc/, Yak Shaving, Nerd Snipes, Skunkworks, Jackalope, Tangents. Alternatives offered for Gear: Kit, Jigs, Contraptions, Gizmos, Shims, Tools, Utilities. Alternative stage sets: Sparks/Sketches/Builds, Seeds/Sprouts/Gardens, Marginalia/Drafts/Editions.
+
+## Repo state
+
+- GitHub: `amelia-m/scree`, created by Amelia on 2026-12-01 (empty at creation; visibility not confirmed to Claude).
+- Local clone: `<local path removed 2026-12-09>`.
+- Files written into the clone by the claude.ai session: `README.md`, `TODO.md`, `ideas.md`, `docs/HANDOFF.md`, `templates/entry.md`, `cairns/phd-skydiver-woman/README.md`, `trails/.gitkeep`, `marginalia/.gitkeep`. **Not committed or pushed yet.**
+- The claude.ai session could not create or push to the repo (GitHub integration returned 403), which is why the files were written locally instead.
+
+## Conventions for agents working here
+
+- Every cairn or trail has a `README.md` with the YAML header from `templates/entry.md` (`title`, `stage`, `kind`, `started`, `updated`, `status`, `next`, `tags`, `links`).
+- Promotion: idea line in `ideas.md` -> struck through and linked to `cairns/<slug>/` -> folder moved to `trails/<slug>/` with `stage` updated. Demotion back to scree is allowed, with a note on why.
+- Generate dates (for example `date +%F`) rather than typing them.
+- Keep `TODO.md` current, in full wording, and carry unaddressed items forward.
+- Follow Amelia's global rules: no em dashes anywhere; confirm before commits that go outward, pushes, adding remotes, or anything destructive; ask before reading outside this repo (including recode-studio, table-explorer, or sibling folders in `~/git/aam`).
