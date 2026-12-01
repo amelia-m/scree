@@ -15,6 +15,7 @@ Last updated: 2026-12-01
 - [ ] **Switch on "Automatically delete head branches" (Amelia's settings change).** You chose "Both" for branch clean-up, but `delete_branch_on_merge` is false (checked 2026-12-01). The switch is in Settings > General > Pull Requests.
 - [ ] **Automatic Copilot code review.** This is an account setting (https://github.com/settings/copilot/code_review). Amelia to confirm it is off so pull requests here do not use up the review quota.
 - [ ] **Cloud sessions.** Will scree be used in Claude Code cloud sessions? If so, check that the environment has agent-config's setup script and allowed domains. Note that `.agents/project-profile.md` and `CLAUDE.md` are kept local, so a cloud clone would not have them.
+  Amelia, 2026-12-01: "maybe". Before the first cloud session, decide whether to commit the agent files (profile, `CLAUDE.md`, root `AGENTS.md` pointer) so the cloud clone gets the level-2 and attribution rules, or to keep them local and accept that a cloud session works without them.
 - [ ] **Zotero standing permission.** The collection is My Library > scree. May agents save new public items there and attach their files without asking each time? Until she answers, each save asks first. Her library syncs to zotero.org, so every save is an upload.
 
 ## Naming and structure decisions still open
