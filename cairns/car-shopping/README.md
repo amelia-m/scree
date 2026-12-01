@@ -4,8 +4,8 @@ stage: cairn
 kind: gear
 started: 2026-12-01
 updated: 2026-12-01
-status: Plan drafted; scope decisions mostly made 2026-12-01; no code yet.
-next: Choose the platform (now tied to the depreciation lookup, see open threads), then build the v0 cost engine with tests.
+status: Plan drafted, scope decided and background research done 2026-12-01; no code yet.
+next: Decide the platform and the other open threads, then build the v0 cost engine with tests.
 tags: [cars, personal-finance, loans, leasing, depreciation, calculator]
 links:
   repo:
@@ -167,22 +167,92 @@ Not opened or verified unless marked.
 - NHTSA vPIC VIN decoder.
 - Published average depreciation by segment, for the defaults table.
 
+## Research (2026-12-01)
+
+Five background research notes, one per topic, are in [`research/`](research/): [financing](research/2026-12-01-financing.md), [leasing](research/2026-12-01-leasing.md), [Nebraska taxes and fees](research/2026-12-01-nebraska-taxes-fees.md), [depreciation](research/2026-12-01-depreciation.md), and [running costs and data feeds](research/2026-12-01-running-costs-data.md).
+Each fact cites a page the research agent opened, with its date; each note also lists what it could not confirm ("Unverified") and what was blocked.
+How they were checked: two randomly chosen citations per note were opened again and matched; every Nebraska tax and fee figure was checked against a fresh raw download of its statute or Department page (50 matched, 2 were wrong and are corrected in the note, 2 were already labelled as inference or snippet).
+They are research, not decisions: nothing in them is in the model above until Amelia picks it.
+
+What changes the plan, in short:
+
+- **Lease formula:** the depreciation and rent charges use the *adjusted* cap cost (negotiated price minus cap cost reductions), not the negotiated price; the Federal Reserve's sample lease form gives a worked example for a v0 test.
+- **Nebraska:** sales tax is 5.5% state plus the registration city's rate (for example Omaha 7.0%, Lincoln 7.25% in total), on price minus trade-in minus any manufacturer rebate assigned to the dealer at sale; leases are taxed on each payment and on amounts due at signing, and a buyout is taxed as a sale.
+  The yearly motor vehicle tax and fee come from statutory tables keyed to MSRP when new and model-year age, reaching zero tax at year 14; EVs pay $150 a year more, plug-in hybrids $75.
+- **EV tax credit:** the federal Clean Vehicle Credit ended for purchases after 2025-09-30, so the "EV tax credits" line in the plan likely goes.
+- **Depreciation curve:** the first-drop-then-steady form fits published age data within about a point over five years; it overstates losses past about year 7.
+- **Data feeds:** EPA fuel economy and NHTSA vPIC are free, keyless and callable from a web page; FRED, EIA and MarketCheck need keys, and FRED and MarketCheck forbid caching, which bears on the platform choice.
+- **Rates:** Experian's quarterly table by credit tier (new and used) is the best published tier source; the Federal Reserve series covers new cars only.
+
 ## Where it stands
 
-Plan drafted 2026-12-01; scope decisions recorded above the same day.
+Plan drafted 2026-12-01; scope decisions recorded above the same day; background research done the same day.
 No code yet.
 
 ## Open threads
 
+Each is Amelia's decision unless it says otherwise.
+The research note named in brackets has the evidence.
+
+**Platform and accounts**
+
 - **Platform.** Recommendation: a static web page (plain JavaScript, or R with Shiny compiled to run in the browser via Shinylive) so it can be hosted on GitHub Pages and land in the website's "fun" section.
-  New since the first draft: the MarketCheck lookup needs its key kept off the page, so a static site would also need a tiny proxy (for example a free serverless function) or would have to leave that lookup out and rely on hand entry and segment defaults.
-  The alternative is a regular Shiny app, which is quicker to write in R and can hold the key on its server, but needs hosting to share.
-  Amelia to choose.
-- **MarketCheck free tier.** Check, by reading its endpoint docs or signing up, whether the 500 free calls cover the price-prediction and listing-search endpoints with price statistics.
-  Signing up is Amelia's call (it is an account with a third party).
-- **Credit-tier rate table.** Find a published source with new and used ranges by credit tier, and decide how often to refresh it.
-- **Nebraska taxes and fees.** Read and cite the current rules (sales tax, trade-in treatment, lease taxation, motor vehicle tax, registration) before coding them.
+  The research sharpens the trade-off: EPA and NHTSA lookups work from a static page, but the MarketCheck key, the FRED key (FRED sends no browser-access header) and an EIA key would need a small proxy, or the app ships those values as a dated settings table refreshed by hand.
+  The alternative is a regular Shiny app, which can hold keys on its server, but needs hosting to share.
+- **MarketCheck free tier.** Whether the 500 free calls a month cover the listing-search and price-prediction endpoints is still unconfirmed in its documentation; only signing up would show it, and that is an account with a third party. [depreciation]
+- **EIA key.** Register for one (free; visible if used in a static page), or keep gas and electricity prices in a dated settings table. [running costs]
+- **Fed rate.** Pull it through FRED on a server, with FRED's required notice, or hand-refresh a dated value from the Federal Reserve's G.19 release. [running costs]
+
+**Financing** [financing]
+
+- How to map Experian's tier averages to conservative / typical / generous: the next-worse tier, the user's own tier and the next-better tier, or a fixed spread around the user's tier.
+- Whether the app decides new-rate or used-rate eligibility by a default rule (model year, never titled, mileage cap; lenders differ) or asks the user.
+- Whether to add a used-car age surcharge, given that only one lender's rate sheet was read.
+- Whether to show the NCUA credit-union-versus-bank comparison while its latest quarter is 2025 Q4.
+- Whether the Federal Reserve option uses the 60-month or 72-month series, or the one matching the user's term; and what used-car adder to apply, since the Fed has no used series.
+- How often to refresh the tier table (quarterly by hand is suggested).
+- Whether to model a dealer marking up the loan rate above the lender's rate.
+
+**Leasing** [leasing]
+
+- Whether to ship a fallback residual value band at all, since only a secondary source gives a current range.
+- Whether lease money factor scenarios come from the loan APR scenarios divided by 2400, or by hand entry.
+- Used-car leases (0.26% of used purchases): hand entry only in v1, or left out.
+- Whether any of these belong in the model (not researched): early termination charges, security deposits, open-end leases, lease transfers, gap coverage, excess wear charges, and a dealer marking up the money factor.
+- How lessors' residual values relate to the depreciation curve (residuals are a lessor's forecast, may be wholesale, and may be propped up by manufacturer support). [leasing, depreciation]
+
+**Nebraska** [Nebraska taxes and fees]
+
+- How often to refresh the local sales tax rates: quarterly from the Department of Revenue's rate file, or yearly by hand.
+- Whether to model leases where the lessor has elected to pay tax up front and build it into the price, or always assume tax on each payment.
+- Wheel taxes: include cities beyond Lincoln (Omaha's amount is not yet confirmed from a primary source), or leave it as a user input with a city default.
+- Whether credit for tax paid in another state matters.
+- Two lease questions need the Department of Revenue: whether trading in an owned car reduces tax on a new lease, and whether a manufacturer-paid cap cost reduction is taxed. Sending that question is Amelia's call.
+- Whether the plan's "EV tax credits where they apply" line stays, given the federal credit ended for purchases after 2025-09-30.
+- Whether disabled-veteran and salvage-title reductions to the motor vehicle tax become inputs.
+
+**Depreciation** [depreciation]
+
+- Which price the defaults describe: trade-in, private-party sale or dealer asking price (sources differ by up to 20 points at five years largely because of this); and, if asking price, how large a reduction turns it into an expected sale value (no source found).
+- Whether the curve gets a third parameter, a slower rate after a break age, for 7 to 10 year holding periods.
+- Which slower / typical / faster band to adopt for the overall default.
+- How to fill sedan and luxury segment defaults (no single-source percentage found).
+- How often to refresh the defaults table (AAA publishes each September; iSeeCars data runs March to February).
+- Whether depreciation is shown in nominal or inflation-adjusted terms.
+
+**Running costs** [running costs]
+
+- How maintenance rises with age and mileage: no current primary source gives a curve; ship a labelled assumption, ask the user, or research further.
+- Which insurance figure to show as a hint (Nebraska average expenditure, Nebraska average premium, AAA national full coverage), or none.
+- Which gas price to default to: Midwest weekly from EIA, the EPA national figure, or a Nebraska-specific source (not yet looked for).
+- Whether a public EV charging price source is needed (only home electricity was researched).
+- Whether tires stay inside maintenance, as AAA counts them, or get their own line.
+
+**Repo**
+
 - **Does this graduate to its own repo** when it becomes a trail, or stay in Scree? Amelia: to be decided.
+
+Each research note's "Unverified" section lists claims still to check, each with the check that would settle it; those are research to-dos, not decisions.
 
 ## Sources (web search, 2026-12-01)
 
