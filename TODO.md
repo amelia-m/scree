@@ -19,5 +19,8 @@ Last updated: 2026-12-01
 
 ## Content
 
+- [ ] **Car shopping cost comparer (cairn, `cairns/car-shopping/`).** Plan drafted 2026-12-01. Seven decisions are open in full wording under "Open threads" in that README: platform (static web page or Shinylive vs. a regular Shiny app), new-only vs. new and used in v1, leasing in or out, where APR defaults come from, depreciation defaults, which state(s) for taxes and fees, and whether it moves to its own repo when it becomes a trail.
+- [ ] **AI attribution for Scree commits.** No project profile records whether commits here carry a `Co-Authored-By:` trailer. Agents leave it out until Amelia decides; offer to record the answer in `.agents/project-profile.md`.
+
 - [ ] **Existing gear.** recode-studio and table-explorer were named as examples of Gear. Decide whether to add entries (or pointer entries linking to their own repos) to Scree, and at which stage (cairn or trail). Do not inspect those repos without asking Amelia first.
 - [ ] **PhD x skydiving license x woman (first cairn).** Already underway. Next: pick the reference population and denominator, find base rates for each trait, model the dependence between traits rather than multiplying marginals, and decide whether it becomes a Marginalia write-up, a trail, or both. Claude offered to help with base rates and the dependency modeling.
