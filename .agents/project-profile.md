@@ -18,5 +18,7 @@ Commits made before 2026-12-02 stay under Amelia's address (her decision the sam
 
 ## Pushing
 
-Not delegated.
-Amelia approved pushing the `claude/laughing-lamport-3ddfyt` branch on 2026-12-01; each later push still needs her yes.
+Delegated.
+Amelia, 2026-12-02: "on this project you can push without checking with me".
+Per the global rules, a push still follows a clean local review of what is being pushed (for documentation and notes, at least reading the diff; for code, the review skill that fits).
+This covers pushing only: force-pushing, rewriting history, deleting unmerged branches or tags, and merging still need her yes each time.
