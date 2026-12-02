@@ -186,9 +186,22 @@ What changes the plan, in short:
 - **Data feeds:** EPA fuel economy and NHTSA vPIC are free, keyless and callable from a web page; FRED, EIA and MarketCheck need keys, and FRED and MarketCheck forbid caching, which bears on the platform choice.
 - **Rates:** Experian's quarterly table by credit tier (new and used) is the best published tier source; the Federal Reserve series covers new cars only.
 
+## Follow-up work (2026-12-02)
+
+Six more agents worked on what needed no decision; their outputs are in [`research/`](research/) and [`fixtures/`](fixtures/).
+
+- **Verification passes** on the five notes: [financing and leasing](research/2026-12-02-verify-financing-leasing.md), [Nebraska](research/2026-12-02-verify-nebraska.md), [depreciation and running costs](research/2026-12-02-verify-depreciation-running.md).
+  They settled many "Unverified" items and list corrections under "Corrections to existing notes"; each original note now carries a banner pointing to them (the corrections are not yet folded into the original text).
+- **[Gap research](research/2026-12-02-gap-research.md):** a maintenance-by-age model (Argonne, 2021), the dealer-versus-private price gap (a 2019 working paper), Nebraska public charging prices (AAA state average $0.367 per kWh on 2026-12-02), and Nebraska gas price sources (AAA daily, the state energy office weekly and monthly; no API for either).
+- **[Platform memo](research/2026-12-02-platform-memo.md):** recommends a static page built with R and Shinylive, with slow-moving values in a dated settings table; the main cost is a first load of roughly 21 to 69 MB of packages depending on charting choices. The decision stays Amelia's.
+- **[Test fixtures](fixtures/fixtures.md):** 32 worked cases in `fixtures/fixtures.json` that a JavaScript or R test suite can load (loans, the Federal Reserve sample lease, money factor, Nebraska sales tax and yearly fees, depreciation and curve fitting, fuel); each formula group includes a case that fails on a named common mistake. Check with `python3 -I make_fixtures.py check` in that folder.
+
+How they were checked: two random citations per file re-opened and matched; every figure in the Nebraska pass checked against fresh raw downloads (62 of 63 matched; the one page-number slip is corrected); the fixture script run independently, three cases recomputed by hand, and the checker fed a wrong value to confirm it fails.
+
 ## Where it stands
 
 Plan drafted 2026-12-01; scope decisions recorded above the same day; background research done the same day.
+Verification, gap research, a platform memo and test fixtures done 2026-12-02.
 No code yet.
 
 ## Open threads
@@ -205,6 +218,13 @@ The research note named in brackets has the evidence.
   Amelia, 2026-12-02: set up a free account and find out; the steps are on `TODO.md`.
 - **EIA key.** Register for one (free; visible if used in a static page), or keep gas and electricity prices in a dated settings table. [running costs]
 - **Fed rate.** Pull it through FRED on a server, with FRED's required notice, or hand-refresh a dated value from the Federal Reserve's G.19 release. [running costs]
+- Whether a first load of tens of megabytes (Shinylive) is acceptable for the website's "fun" section. [platform memo]
+- Whether an agent runs three cheap Shinylive checks in `_scratch` before the platform decision: a minimal export loading the needed packages, a cold-load timing, and one `download.file()` call each to EPA and vPIC. [platform memo]
+- Whether to add a scheduled GitHub Actions build that refreshes EIA prices with the key as a repository secret (scheduled workflows stop after 60 days without activity in a public repository). [platform memo]
+- MarketCheck terms: whether a stored curve fitted from its results counts as a "derivative database" (section 5.1.4), and whether a public page may spend Amelia's quota through a proxy at all, on which host (another account). [platform memo]
+- Whether a Posit account (shinyapps.io or Connect Cloud) is acceptable if a regular Shiny app is chosen. [platform memo]
+- How to handle vPIC's conflicting limits (its FAQ says no daily limit, its About page mentions quotas): a client-side throttle or its standalone database. [verify depreciation and running]
+- Not researched, to research if wanted: self-hosted Shiny Server, other static and proxy hosts, and JavaScript chart libraries and their sizes. [platform memo]
 
 **Financing** [financing]
 
@@ -214,10 +234,13 @@ The research note named in brackets has the evidence.
 - Whether to show the NCUA credit-union-versus-bank comparison while its latest quarter is 2025 Q4.
 - Whether the Federal Reserve option uses the 60-month or 72-month series, or the one matching the user's term; and what used-car adder to apply, since the Fed has no used series.
 - How often to refresh the tier table (quarterly by hand is suggested).
-- Whether to model a dealer marking up the loan rate above the lender's rate.
+- Whether to model a dealer marking up the loan rate above the lender's rate (the mechanism is now sourced from the CFPB; no typical size is, so it would be a hand-entered spread with no default). State caps on markup were not researched.
+- Whether certified pre-owned stays "used" for rates by default (one credit union may discount CPO by 0.25%, unconfirmed).
+- For the used-car age surcharge thread: Cobalt's sheet, the only example, has an arithmetic error in its own loan example and overlapping row labels.
 
 **Leasing** [leasing]
 
+- Lease fee defaults: drop $475 (it is Ford's balloon-loan fee, not a lease fee), keep $395 as the default disposition fee (Stellantis; GM Chevrolet 2025 "up to $395"), and add Hyundai's $400 (2018 document).
 - Whether to ship a fallback residual value band at all, since only a secondary source gives a current range.
 - Whether lease money factor scenarios come from the loan APR scenarios divided by 2400, or by hand entry.
 - Used-car leases (0.26% of used purchases): hand entry only in v1, or left out.
@@ -231,8 +254,12 @@ The research note named in brackets has the evidence.
 - Wheel taxes: include cities beyond Lincoln (Omaha's amount is not yet confirmed from a primary source), or leave it as a user input with a city default.
 - Whether credit for tax paid in another state matters.
 - Two lease questions need the Department of Revenue: whether trading in an owned car reduces tax on a new lease, and whether a manufacturer-paid cap cost reduction is taxed. Sending that question is Amelia's call.
+- Whether the app credits back unexpired months of tax and fees when a car is sold or traded mid-period (Nebraska refunds them; it can be most of a year's motor vehicle tax).
+- Whether to model the one-plate option ($50 a year extra through 2028), probably out of scope.
+- How to label the "MSRP when new" input: the statute means base MSRP with standard equipment, without options or destination, which users may not have to hand; and whether to warn near band edges.
+- Whether Amelia opens the Douglas County Treasurer page (refused agents) and Lincoln code 3.20.230 (script-only) herself, to settle Omaha's wheel tax and Lincoln's non-car rates.
 - Whether the plan's "EV tax credits where they apply" line stays, given the federal credit ended for purchases after 2025-09-30.
-- Whether disabled-veteran and salvage-title reductions to the motor vehicle tax become inputs.
+- Whether disabled-veteran and salvage-title reductions to the motor vehicle tax become inputs (LB650 widened the disabled-veteran exemption from 2026, which may change this call).
 
 **Depreciation** [depreciation]
 
@@ -242,13 +269,28 @@ The research note named in brackets has the evidence.
 - How to fill sedan and luxury segment defaults (no single-source percentage found).
 - How often to refresh the defaults table (AAA publishes each September; iSeeCars data runs March to February).
 - Whether depreciation is shown in nominal or inflation-adjusted terms.
+- Mileage adjustment default: AAA 2025 (about 7.6 and 8.8 cents per mile) or AAA 2026 (about 8.4 and 9.7); AAA says 2026 is not directly comparable with 2025.
+- Segment defaults from AAA's 2025 nine categories (hybrid and EV separate) or its 2026 seven.
+- Whether to apply a dealer-versus-private price adjustment (Biglaiser and others, Pennsylvania 2007 to 2014: dealer prices up to about 30% above private at age 6) or leave it as a user input; and whether to research the trade-in gap further. [gap research]
+- Whether Amelia opens or saves pages that refused agents: the BLS Monthly Labor Review article on auto depreciation, Kelley Blue Book's EV and condition pages, and forcar.org.
+- Whether to research Storchmann (2004) and the BEA's auto depreciation profile further, for the third-parameter question.
 
 **Running costs** [running costs]
 
-- How maintenance rises with age and mileage: no current primary source gives a curve; ship a labelled assumption, ask the user, or research further.
+- Maintenance default: the Argonne model (2019 dollars; which inflation index, and its stated or fitted coefficients, which differ), AAA 2026's 11.7 cents a mile with an age multiplier, or a user input; and whether the higher fleet cost curve is shown as a "high" band. [gap research]
 - Which insurance figure to show as a hint (Nebraska average expenditure, Nebraska average premium, AAA national full coverage), or none.
-- Whether a public EV charging price source is needed (only home electricity was researched).
+- Public charging default: AAA's Nebraska all-public average ($0.367 per kWh) or a DC fast figure ($0.41 to $0.43 at peak); whether to show a home and public split by default; and how the price gets in (a dated hand-refreshed value needs no key). [gap research]
+- Whether to add a Nebraska gas figure (AAA daily or the state energy office) alongside the EIA Midwest default, as a dated value or scraped at build time; and whether automated reading of AAA's pages is acceptable at all (no terms found, all rights reserved). [gap research]
 - Whether tires stay inside maintenance, as AAA counts them, or get their own line.
+
+**Engine conventions** [fixtures]
+
+- Loan interest: monthly at APR/12 rounded to cents, with the last payment absorbing rounding (the fixtures' assumption), or daily accrual like some lenders.
+- Used-car depreciation: scale the curve to the price actually paid (the fixtures' assumption), or take resale straight from the new-car curve.
+- Curve fitting: log-linear least squares with price new known (the fixtures' assumption), non-linear least squares, or price new as a third fitted parameter when unknown.
+- Gas price growth: start after year 1 (the fixtures' assumption) or from the purchase date.
+- Whether the fixtures keep the EPA cross-checks, whose published figures are dated 2026-12-02.
+- To do when v0 is built (not a decision): add fixtures for the cases outside this set, including a cash purchase with opportunity cost, a one-year holding period, 0% versus rebate, per-mile and per-month totals, break-even miles, the underwater check, insurance and maintenance lines, wheel tax and one-time fees, the mileage adjustment once its form is chosen, and Nebraska lease tax once the Department of Revenue questions are settled.
 
 Each research note's "Unverified" section lists claims still to check, each with the check that would settle it; those are research to-dos, not decisions.
 

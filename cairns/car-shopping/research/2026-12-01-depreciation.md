@@ -1,5 +1,8 @@
 # Research: depreciation (topic 4)
 
+> **Follow-up, 2026-12-02:** a verification pass settled some of this note's "Unverified" items and lists corrections to it in [2026-12-02-verify-depreciation-running.md](2026-12-02-verify-depreciation-running.md), under "Corrections to existing notes", and a new answer in [2026-12-02-gap-research.md](2026-12-02-gap-research.md).
+> Those corrections have not been applied to the text below; read them before relying on a figure here.
+
 Car shopping cost comparer, background research under task contract v1.0 (2026-12-01).
 Researched 2026-12-01 by a Claude Code research agent (Claude Opus 5.5) with WebSearch and WebFetch.
 All sources accessed 2026-12-01.

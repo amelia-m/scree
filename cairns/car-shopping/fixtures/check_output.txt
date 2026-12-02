@@ -1,0 +1,203 @@
+info: Fed sample lease implied monthly rate 0.007081, APR 8.4970% vs 2400 rule 8.4992%
+info: 12.25 / 244.69 = 0.05006; 244.69 * 0.05 = 12.2345
+ok   loan_normal_60mo.payment: expected 579.98 USD, got 579.98, |diff| 0, tol 0.005
+ok   loan_normal_60mo.final_payment: expected 580.27 USD, got 580.27, |diff| 0, tol 0.005
+ok   loan_normal_60mo.total_interest: expected 4799.09 USD, got 4799.09, |diff| 0, tol 0.05
+ok   loan_normal_60mo.total_of_payments: expected 34799.09 USD, got 34799.09, |diff| 0, tol 0.05
+ok   loan_normal_60mo.balance_after_12: expected 24695.96 USD, got 24695.96, |diff| 0, tol 0.05
+ok   loan_normal_60mo.balance_after_36: expected 13086.26 USD, got 13086.26, |diff| 0, tol 0.05
+ok   loan_normal_60mo: mistake '_m_apr_not_monthly' caught by ['payment']
+ok   loan_normal_60mo: mistake '_m_balance_off_by_one' caught by ['balance_after_12']
+ok   loan_normal_60mo: closed-form balance after 12 = 24695.9549, |diff| from schedule 0.0051
+ok   loan_normal_60mo: closed-form balance after 36 = 13086.2616, |diff| from schedule 0.0016
+ok   loan_zero_apr.payment: expected 450.0 USD, got 450.0, |diff| 0, tol 0.005
+ok   loan_zero_apr.final_payment: expected 450.0 USD, got 450.0, |diff| 0, tol 0.005
+ok   loan_zero_apr.total_interest: expected 0.0 USD, got 0.0, |diff| 0, tol 0.005
+ok   loan_zero_apr.total_of_payments: expected 27000.0 USD, got 27000.0, |diff| 0, tol 0.005
+ok   loan_zero_apr.balance_after_12: expected 21600.0 USD, got 21600.0, |diff| 0, tol 0.005
+ok   loan_zero_apr: mistake '_m_zero_rate_formula' caught by ['payment']
+ok   loan_zero_apr: closed-form balance after 12 = 21600.0000, |diff| from schedule 0.0000
+ok   loan_final_payment_rounding.payment: expected 177.73 USD, got 177.73, |diff| 0, tol 0.005
+ok   loan_final_payment_rounding.final_payment: expected 178.18 USD, got 178.18, |diff| 0, tol 0.005
+ok   loan_final_payment_rounding.total_interest: expected 2797.01 USD, got 2797.01, |diff| 0, tol 0.05
+ok   loan_final_payment_rounding.total_of_payments: expected 12797.01 USD, got 12797.01, |diff| 0, tol 0.05
+ok   loan_final_payment_rounding.balance_after_71: expected 176.93 USD, got 176.93, |diff| 0, tol 0.05
+ok   loan_final_payment_rounding: mistake '_m_final_equals_regular' caught by ['total_of_payments', 'final_payment']
+ok   loan_final_payment_rounding: closed-form balance after 71 = 176.9102, |diff| from schedule 0.0198
+ok   lease_fed_sample.adjusted_cap_cost: expected 18800.0 USD, got 18800.0, |diff| 0, tol 0.005
+ok   lease_fed_sample.depreciation_and_amortized: expected 6450.0 USD, got 6450.0, |diff| 0, tol 0.005
+ok   lease_fed_sample.average_monthly_rent_charge: expected 110.31 USD, got 110.31, |diff| 0, tol 0.005
+ok   lease_fed_sample.rent_charge: expected 5295.0 USD, got 5295.0, |diff| 0, tol 0.005
+ok   lease_fed_sample.total_of_base_payments: expected 11745.0 USD, got 11745.0, |diff| 0, tol 0.005
+ok   lease_fed_sample.base_monthly_payment: expected 244.69 USD, got 244.69, |diff| 0, tol 0.005
+ok   lease_fed_sample.monthly_tax: expected 12.23 USD, got 12.23, |diff| 0, tol 0.03
+ok   lease_fed_sample.total_monthly_payment: expected 256.92 USD, got 256.92, |diff| 0, tol 0.03
+ok   lease_fed_sample.adjusted_cap_cost: derived 18800.0 vs published 18800.0, |diff| 0, published tol 0.005
+ok   lease_fed_sample.depreciation_and_amortized: derived 6450.0 vs published 6450.0, |diff| 0, published tol 0.005
+ok   lease_fed_sample.rent_charge: derived 5295.0 vs published 5295.0, |diff| 0, published tol 0.005
+ok   lease_fed_sample.total_of_base_payments: derived 11745.0 vs published 11745.0, |diff| 0, published tol 0.005
+ok   lease_fed_sample.base_monthly_payment: derived 244.69 vs published 244.69, |diff| 0, published tol 0.005
+ok   lease_fed_sample.monthly_tax: derived 12.23 vs published 12.25, |diff| 0.02, published tol 0.03
+ok   lease_fed_sample.total_monthly_payment: derived 256.92 vs published 256.94, |diff| 0.02, published tol 0.03
+ok   lease_fed_sample: mistake '_m_lease_unadjusted_cap' caught by ['adjusted_cap_cost', 'depreciation_and_amortized', 'average_monthly_rent_charge', 'rent_charge', 'total_of_base_payments', 'base_monthly_payment', 'monthly_tax', 'total_monthly_payment']
+ok   lease_fed_sample: mistake '_m_lease_rent_on_adj_only' caught by ['rent_charge', 'base_monthly_payment']
+ok   lease_fed_rounded_money_factor.adjusted_cap_cost: expected 18800.0 USD, got 18800.0, |diff| 0, tol 0.005
+ok   lease_fed_rounded_money_factor.depreciation_and_amortized: expected 6450.0 USD, got 6450.0, |diff| 0, tol 0.005
+ok   lease_fed_rounded_money_factor.average_monthly_rent_charge: expected 110.27 USD, got 110.27, |diff| 0, tol 0.005
+ok   lease_fed_rounded_money_factor.rent_charge: expected 5293.01 USD, got 5293.01, |diff| 0, tol 0.005
+ok   lease_fed_rounded_money_factor.total_of_base_payments: expected 11743.01 USD, got 11743.01, |diff| 0, tol 0.005
+ok   lease_fed_rounded_money_factor.base_monthly_payment: expected 244.65 USD, got 244.65, |diff| 0, tol 0.005
+ok   lease_fed_rounded_money_factor.monthly_tax: expected 12.23 USD, got 12.23, |diff| 0, tol 0.005
+ok   lease_fed_rounded_money_factor.total_monthly_payment: expected 256.88 USD, got 256.88, |diff| 0, tol 0.005
+ok   lease_fed_rounded_money_factor.average_monthly_rent_charge: derived 110.27 vs published 110.27, |diff| 0, published tol 0.005
+ok   lease_fed_rounded_money_factor.rent_charge: derived 5293.01 vs published 5295.0, |diff| 1.99, published tol 2.1
+ok   lease_fed_rounded_money_factor.base_monthly_payment: derived 244.65 vs published 244.69, |diff| 0.04, published tol 0.06
+ok   lease_fed_rounded_money_factor.total_of_base_payments: derived 11743.01 vs published 11745.0, |diff| 1.99, published tol 2.1
+ok   lease_fed_rounded_money_factor: mistake '_m_lease_unadjusted_cap' caught by ['adjusted_cap_cost', 'depreciation_and_amortized', 'average_monthly_rent_charge', 'rent_charge', 'total_of_base_payments', 'base_monthly_payment', 'monthly_tax', 'total_monthly_payment']
+ok   lease_fed_total_of_payments.total_of_payments: expected 16368.12 USD, got 16368.12, |diff| 0, tol 0.005
+ok   lease_fed_total_of_payments.total_of_payments: derived 16368.12 vs published 16368.12, |diff| 0, published tol 0.005
+ok   lease_fed_total_of_payments: mistake '_m_tot_includes_deposit' caught by ['total_of_payments']
+ok   lease_fed_total_of_payments: mistake '_m_tot_double_count_first' caught by ['total_of_payments']
+ok   mf_to_apr_fed.apr_percent: expected 8.496 percent, got 8.496, |diff| 0, tol 1e-06
+ok   mf_to_apr_fed: mistake '_m_mf_times_100' caught by ['apr_percent']
+ok   mf_to_apr_fed: mistake '_m_mf_times_1200' caught by ['apr_percent']
+ok   mf_to_apr_capital_one.apr_percent: expected 2.4 percent, got 2.4, |diff| 0, tol 1e-06
+ok   mf_to_apr_capital_one.apr_percent: derived 2.4 vs published 2.4, |diff| 0, published tol 1e-06
+ok   mf_to_apr_capital_one: mistake '_m_mf_times_1200' caught by ['apr_percent']
+ok   apr_to_mf.money_factor: expected 0.0025 decimal, got 0.0025, |diff| 0, tol 1e-09
+ok   apr_to_mf.money_factor: derived 0.0025 vs published 0.0025, |diff| 0, published tol 1e-09
+ok   ne_sales_tax_omaha_trade_rebate_at_sale.tax_base: expected 22800.0 USD, got 22800.0, |diff| 0, tol 0.005
+ok   ne_sales_tax_omaha_trade_rebate_at_sale.state_tax: expected 1254.0 USD, got 1254.0, |diff| 0, tol 0.005
+ok   ne_sales_tax_omaha_trade_rebate_at_sale.local_tax: expected 342.0 USD, got 342.0, |diff| 0, tol 0.005
+ok   ne_sales_tax_omaha_trade_rebate_at_sale.total_sales_tax: expected 1596.0 USD, got 1596.0, |diff| 0, tol 0.005
+ok   ne_sales_tax_omaha_trade_rebate_at_sale: mistake '_m_doc_fee_untaxed' caught by ['tax_base', 'state_tax', 'local_tax', 'total_sales_tax']
+ok   ne_sales_tax_omaha_trade_rebate_at_sale: mistake '_m_tax_before_trade' caught by ['tax_base', 'state_tax', 'local_tax', 'total_sales_tax']
+ok   ne_sales_tax_omaha_trade_rebate_at_sale: mistake '_m_state_rate_only' caught by ['local_tax', 'total_sales_tax']
+ok   ne_sales_tax_omaha_rebate_after_sale.tax_base: expected 24300.0 USD, got 24300.0, |diff| 0, tol 0.005
+ok   ne_sales_tax_omaha_rebate_after_sale.state_tax: expected 1336.5 USD, got 1336.5, |diff| 0, tol 0.005
+ok   ne_sales_tax_omaha_rebate_after_sale.local_tax: expected 364.5 USD, got 364.5, |diff| 0, tol 0.005
+ok   ne_sales_tax_omaha_rebate_after_sale.total_sales_tax: expected 1701.0 USD, got 1701.0, |diff| 0, tol 0.005
+ok   ne_sales_tax_omaha_rebate_after_sale: mistake '_m_rebate_always_reduces' caught by ['tax_base', 'state_tax', 'local_tax', 'total_sales_tax']
+ok   ne_sales_tax_trade_exceeds_price_lincoln.tax_base: expected 0.0 USD, got 0.0, |diff| 0, tol 0.005
+ok   ne_sales_tax_trade_exceeds_price_lincoln.state_tax: expected 0.0 USD, got 0.0, |diff| 0, tol 0.005
+ok   ne_sales_tax_trade_exceeds_price_lincoln.local_tax: expected 0.0 USD, got 0.0, |diff| 0, tol 0.005
+ok   ne_sales_tax_trade_exceeds_price_lincoln.total_sales_tax: expected 0.0 USD, got 0.0, |diff| 0, tol 0.005
+ok   ne_sales_tax_trade_exceeds_price_lincoln: mistake '_m_negative_base' caught by ['tax_base', 'total_sales_tax']
+ok   ne_sales_tax_returned_lease_no_trade.tax_base: expected 28300.0 USD, got 28300.0, |diff| 0, tol 0.005
+ok   ne_sales_tax_returned_lease_no_trade.state_tax: expected 1556.5 USD, got 1556.5, |diff| 0, tol 0.005
+ok   ne_sales_tax_returned_lease_no_trade.local_tax: expected 424.5 USD, got 424.5, |diff| 0, tol 0.005
+ok   ne_sales_tax_returned_lease_no_trade.total_sales_tax: expected 1981.0 USD, got 1981.0, |diff| 0, tol 0.005
+ok   ne_sales_tax_returned_lease_no_trade: mistake '_m_returned_lease_trade' caught by ['tax_base', 'state_tax', 'local_tax', 'total_sales_tax']
+ok   ne_yearly_new_gas_34500.motor_vehicle_tax: expected 580.0 USD, got 580.0, |diff| 0, tol 0.005
+ok   ne_yearly_new_gas_34500.motor_vehicle_fee: expected 20.0 USD, got 20.0, |diff| 0, tol 0.005
+ok   ne_yearly_new_gas_34500.alternative_fuel_fee: expected 0.0 USD, got 0.0, |diff| 0, tol 0.005
+ok   ne_yearly_new_gas_34500.total_yearly: expected 620.5 USD, got 620.5, |diff| 0, tol 0.005
+ok   ne_yearly_new_gas_34500: mistake '_m_price_paid_not_msrp' caught by ['motor_vehicle_tax']
+ok   ne_yearly_new_gas_34500: mistake '_m_age_from_zero' caught by ['motor_vehicle_tax']
+ok   ne_yearly_used_gas_18500_year8.motor_vehicle_tax: expected 85.8 USD, got 85.8, |diff| 0, tol 0.005
+ok   ne_yearly_used_gas_18500_year8.motor_vehicle_fee: expected 5.0 USD, got 5.0, |diff| 0, tol 0.005
+ok   ne_yearly_used_gas_18500_year8.alternative_fuel_fee: expected 0.0 USD, got 0.0, |diff| 0, tol 0.005
+ok   ne_yearly_used_gas_18500_year8.total_yearly: expected 111.3 USD, got 111.3, |diff| 0, tol 0.005
+ok   ne_yearly_used_gas_18500_year8: mistake '_m_scale_5_fee' caught by ['motor_vehicle_fee', 'total_yearly']
+ok   ne_yearly_ev_52000_year11.motor_vehicle_tax: expected 141.0 USD, got 141.0, |diff| 0, tol 0.005
+ok   ne_yearly_ev_52000_year11.motor_vehicle_fee: expected 10.5 USD, got 10.5, |diff| 0, tol 0.005
+ok   ne_yearly_ev_52000_year11.alternative_fuel_fee: expected 150.0 USD, got 150.0, |diff| 0, tol 0.005
+ok   ne_yearly_ev_52000_year11.total_yearly: expected 322.0 USD, got 322.0, |diff| 0, tol 0.005
+ok   ne_yearly_ev_52000_year11: mistake '_m_fee_never_scaled' caught by ['motor_vehicle_fee', 'total_yearly']
+ok   ne_yearly_phev_40000_year14.motor_vehicle_tax: expected 0.0 USD, got 0.0, |diff| 0, tol 0.005
+ok   ne_yearly_phev_40000_year14.motor_vehicle_fee: expected 10.5 USD, got 10.5, |diff| 0, tol 0.005
+ok   ne_yearly_phev_40000_year14.alternative_fuel_fee: expected 75.0 USD, got 75.0, |diff| 0, tol 0.005
+ok   ne_yearly_phev_40000_year14.total_yearly: expected 106.0 USD, got 106.0, |diff| 0, tol 0.005
+ok   ne_yearly_phev_40000_year14: mistake '_m_ev_fee_for_phev' caught by ['alternative_fuel_fee', 'total_yearly']
+ok   ne_yearly_boundary_20000_year6.motor_vehicle_tax: expected 153.0 USD, got 153.0, |diff| 0, tol 0.005
+ok   ne_yearly_boundary_20000_year6.motor_vehicle_fee: expected 14.0 USD, got 14.0, |diff| 0, tol 0.005
+ok   ne_yearly_boundary_20000_year6.alternative_fuel_fee: expected 0.0 USD, got 0.0, |diff| 0, tol 0.005
+ok   ne_yearly_boundary_20000_year6.total_yearly: expected 187.5 USD, got 187.5, |diff| 0, tol 0.005
+ok   ne_yearly_boundary_20000_year6: mistake '_m_fee_band_strict_gt' caught by ['motor_vehicle_fee']
+ok   ne_yearly_newer_than_current_model_year.motor_vehicle_tax: expected 551.0 USD, got 551.0, |diff| 0, tol 0.005
+ok   ne_yearly_newer_than_current_model_year.motor_vehicle_fee: expected 20.0 USD, got 20.0, |diff| 0, tol 0.005
+ok   ne_yearly_newer_than_current_model_year.alternative_fuel_fee: expected 0.0 USD, got 0.0, |diff| 0, tol 0.005
+ok   ne_yearly_newer_than_current_model_year.total_yearly: expected 591.5 USD, got 591.5, |diff| 0, tol 0.005
+ok   ne_yearly_newer_than_current_model_year: mistake '_m_newer_ignored' caught by ['motor_vehicle_tax', 'total_yearly']
+ok   dep_curve_new.value_age_0: expected 40000.0 USD, got 40000.0, |diff| 0, tol 0.005
+ok   dep_curve_new.value_age_1: expected 32000.0 USD, got 32000.0, |diff| 0, tol 0.005
+ok   dep_curve_new.value_age_2: expected 28800.0 USD, got 28800.0, |diff| 0, tol 0.005
+ok   dep_curve_new.value_age_3: expected 25920.0 USD, got 25920.0, |diff| 0, tol 0.005
+ok   dep_curve_new.value_age_4: expected 23328.0 USD, got 23328.0, |diff| 0, tol 0.005
+ok   dep_curve_new.value_age_5: expected 20995.2 USD, got 20995.2, |diff| 0, tol 0.005
+ok   dep_curve_new: mistake '_m_dep_rate_from_year_one' caught by ['value_age_1', 'value_age_2', 'value_age_3', 'value_age_4', 'value_age_5']
+ok   dep_curve_new: mistake '_m_dep_exponent_t' caught by ['value_age_1', 'value_age_2', 'value_age_3', 'value_age_4', 'value_age_5']
+ok   dep_curve_used_start.value_age_3: expected 25920.0 USD, got 25920.0, |diff| 0, tol 0.005
+ok   dep_curve_used_start.value_age_5: expected 20995.2 USD, got 20995.2, |diff| 0, tol 0.005
+ok   dep_curve_used_start.resale_value: expected 21465.0 USD, got 21465.0, |diff| 0, tol 0.005
+ok   dep_curve_used_start.depreciation_cost: expected 5035.0 USD, got 5035.0, |diff| 0, tol 0.005
+ok   dep_curve_used_start: mistake '_m_used_starts_new' caught by ['resale_value', 'depreciation_cost']
+ok   dep_curve_used_start: mistake '_m_used_curve_unscaled' caught by ['resale_value', 'depreciation_cost']
+ok   dep_fit_exact_points.d1: expected 0.17999997 fraction, got 0.17999997, |diff| 0, tol 1e-05
+ok   dep_fit_exact_points.d: expected 0.11000003 fraction, got 0.11000003, |diff| 0, tol 1e-05
+ok   dep_fit_exact_points: mistake '_m_fit_x_is_t' caught by ['d1']
+ok   dep_fit_exact_points: mistake '_m_fit_constant_rate' caught by ['d1', 'd']
+ok   dep_fit_exact_points: fitted d1 within 0.02 of true (0.000000)
+ok   dep_fit_exact_points: fitted d within 0.02 of true (0.000000)
+ok   dep_fit_noisy_points.d1: expected 0.17445628 fraction, got 0.17445628, |diff| 0, tol 1e-06
+ok   dep_fit_noisy_points.d: expected 0.11177598 fraction, got 0.11177598, |diff| 0, tol 1e-06
+ok   dep_fit_noisy_points: mistake '_m_fit_constant_rate' caught by ['d1', 'd']
+ok   dep_fit_noisy_points: fitted d1 within 0.02 of true (0.005544)
+ok   dep_fit_noisy_points: fitted d within 0.02 of true (0.001776)
+ok   fuel_gas_rav4.gallons: expected 400.0 gallon, got 400.0, |diff| 0, tol 0.005
+ok   fuel_gas_rav4.yearly_cost: expected 1276.0 USD, got 1276.0, |diff| 0, tol 0.005
+ok   fuel_gas_rav4: mistake '_m_fuel_city_mpg' caught by ['yearly_cost']
+ok   fuel_ev_model3_home_public.kwh: expected 3165.084 kWh, got 3165.084, |diff| 0, tol 0.005
+ok   fuel_ev_model3_home_public.yearly_cost: expected 639.35 USD, got 639.35, |diff| 0, tol 0.005
+ok   fuel_ev_model3_home_public: mistake '_m_ev_no_div_100' caught by ['yearly_cost']
+ok   fuel_ev_model3_home_public: mistake '_m_ev_mpge_as_kwh' caught by ['yearly_cost']
+ok   fuel_ev_model3_home_public: mistake '_m_ev_home_only' caught by ['yearly_cost']
+ok   fuel_phev_rav4.kwh: expected 2993.76 kWh, got 2993.76, |diff| 0, tol 0.005
+ok   fuel_phev_rav4.gallons: expected 96.9474 gallon, got 96.9474, |diff| 0, tol 0.005
+ok   fuel_phev_rav4.electric_cost: expected 419.13 USD, got 419.13, |diff| 0, tol 0.005
+ok   fuel_phev_rav4.gas_cost: expected 309.26 USD, got 309.26, |diff| 0, tol 0.005
+ok   fuel_phev_rav4.yearly_cost: expected 728.39 USD, got 728.39, |diff| 0, tol 0.005
+ok   fuel_phev_rav4: mistake '_m_phev_combA_as_mpg' caught by ['yearly_cost']
+ok   fuel_phev_rav4: mistake '_m_phev_all_gas' caught by ['yearly_cost']
+ok   fuel_city_highway_mix_gas.effective_mpg: expected 30.0955 mpg, got 30.0955, |diff| 0, tol 0.0001
+ok   fuel_city_highway_mix_gas.gallons: expected 398.7302 gallon, got 398.7302, |diff| 0, tol 0.0001
+ok   fuel_city_highway_mix_gas.yearly_cost: expected 1271.95 USD, got 1271.95, |diff| 0, tol 0.005
+ok   fuel_city_highway_mix_gas.effective_mpg: derived 30.0955 vs published 30, |diff| 0.0955, published tol 0.5
+ok   fuel_city_highway_mix_gas: mistake '_m_mpg_arithmetic_mean' caught by ['effective_mpg', 'gallons']
+ok   fuel_city_highway_mix_ev.effective_kwh_per_100mi: expected 26.3757 kWh/100mi, got 26.3757, |diff| 0, tol 0.0001
+ok   fuel_city_highway_mix_ev.kwh: expected 3165.0804 kWh, got 3165.0804, |diff| 0, tol 0.0001
+ok   fuel_city_highway_mix_ev.yearly_cost: expected 443.11 USD, got 443.11, |diff| 0, tol 0.005
+ok   fuel_city_highway_mix_ev.effective_kwh_per_100mi: derived 26.3757 vs published 26.3757, |diff| 0, published tol 0.0001
+ok   fuel_city_highway_mix_ev: mistake '_m_kwh_harmonic' caught by ['effective_kwh_per_100mi']
+ok   fuel_gas_rising_price.gallons: expected 400.0 gallon, got 400.0, |diff| 0, tol 0.005
+ok   fuel_gas_rising_price.cost_year_1: expected 1200.0 USD, got 1200.0, |diff| 0, tol 0.005
+ok   fuel_gas_rising_price.cost_year_2: expected 1236.0 USD, got 1236.0, |diff| 0, tol 0.005
+ok   fuel_gas_rising_price.cost_year_3: expected 1273.08 USD, got 1273.08, |diff| 0, tol 0.005
+ok   fuel_gas_rising_price.cost_year_4: expected 1311.27 USD, got 1311.27, |diff| 0, tol 0.005
+ok   fuel_gas_rising_price.cost_year_5: expected 1350.61 USD, got 1350.61, |diff| 0, tol 0.005
+ok   fuel_gas_rising_price.total_cost: expected 6370.96 USD, got 6370.96, |diff| 0, tol 0.005
+ok   fuel_gas_rising_price: mistake '_m_growth_from_year_one' caught by ['total_cost', 'cost_year_1']
+ok   fuel_epa_annual_cost_crosscheck.gallons: expected 500.0 gallon, got 500.0, |diff| 0, tol 0.005
+ok   fuel_epa_annual_cost_crosscheck.yearly_cost: expected 1820.0 USD, got 1820.0, |diff| 0, tol 0.005
+ok   fuel_epa_annual_cost_crosscheck.yearly_cost: derived 1820.0 vs published 1800, |diff| 20, published tol 25
+ok   fuel_epa_annual_cost_crosscheck_ev.kwh: expected 3956.355 kWh, got 3956.355, |diff| 0, tol 0.005
+ok   fuel_epa_annual_cost_crosscheck_ev.yearly_cost: expected 593.45 USD, got 593.45, |diff| 0, tol 0.005
+ok   fuel_epa_annual_cost_crosscheck_ev.yearly_cost: derived 593.45 vs published 600, |diff| 6.55, published tol 25
+ok   fuel_epa_annual_cost_crosscheck_phev_gas_only.gallons: expected 394.7368 gallon, got 394.7368, |diff| 0, tol 0.005
+ok   fuel_epa_annual_cost_crosscheck_phev_gas_only.yearly_cost: expected 1436.84 USD, got 1436.84, |diff| 0, tol 0.005
+ok   fuel_epa_annual_cost_crosscheck_phev_gas_only.yearly_cost: derived 1436.84 vs published 1450, |diff| 13.16, published tol 25
+ok   base tax table: MSRP 3999 -> 25 (statute 25)
+ok   base tax table: MSRP 4000 -> 35 (statute 35)
+ok   base tax table: MSRP 11999 -> 100 (statute 100)
+ok   base tax table: MSRP 12000 -> 140 (statute 140)
+ok   base tax table: MSRP 20000 -> 300 (statute 300)
+ok   base tax table: MSRP 21999 -> 300 (statute 300)
+ok   base tax table: MSRP 34500 -> 580 (statute 580)
+ok   base tax table: MSRP 40000 -> 700 (statute 700)
+ok   base tax table: MSRP 52000 -> 940 (statute 940)
+ok   base tax table: MSRP 98000 -> 1860 (statute 1860)
+ok   base tax table: MSRP 99999 -> 1860 (statute 1860)
+ok   base tax table: MSRP 100000 -> 1900 (statute 1900)
+ok   base tax table: MSRP 250000 -> 1900 (statute 1900)
+
+32 cases checked, 0 failure(s)

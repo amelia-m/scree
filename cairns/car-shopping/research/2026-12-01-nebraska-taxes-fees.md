@@ -1,5 +1,8 @@
 # Research: Nebraska taxes and fees on vehicle purchases and leases
 
+> **Follow-up, 2026-12-02:** a verification pass settled some of this note's "Unverified" items and lists corrections to it in [2026-12-02-verify-nebraska.md](2026-12-02-verify-nebraska.md), under "Corrections to existing notes".
+> Those corrections have not been applied to the text below; read them before relying on a figure here.
+
 Topic 3 of the car shopping cost comparer background research (task contract v1.0, 2026-12-01).
 Researched 2026-12-01 by a Claude Code research agent (Claude Opus 5.5) with WebSearch, WebFetch and, for PDFs and one zip file that WebFetch could not read, a plain download followed by `pdftotext` or `unzip`.
 All sources were accessed 2026-12-01.

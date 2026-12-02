@@ -1,5 +1,8 @@
 # Running costs and data feeds (topic 5)
 
+> **Follow-up, 2026-12-02:** a verification pass settled some of this note's "Unverified" items and lists corrections to it in [2026-12-02-verify-depreciation-running.md](2026-12-02-verify-depreciation-running.md), under "Corrections to existing notes", and new answers to its "not found" items in [2026-12-02-gap-research.md](2026-12-02-gap-research.md).
+> Those corrections have not been applied to the text below; read them before relying on a figure here.
+
 Research for `cairns/car-shopping/README.md`, done 2026-12-01 by a Claude Code research agent (Claude Opus 5.5).
 CORS was checked by sending a request with an `Origin: https://example.github.io` header from the session's shell and reading the `access-control-allow-origin` response header; a browser was not used.
 

@@ -1,5 +1,8 @@
 # Topic 1: Financing
 
+> **Follow-up, 2026-12-02:** a verification pass settled some of this note's "Unverified" items and lists corrections to it in [2026-12-02-verify-financing-leasing.md](2026-12-02-verify-financing-leasing.md), under "Corrections to existing notes".
+> Those corrections have not been applied to the text below; read them before relying on a figure here.
+
 Research for `cairns/car-shopping/README.md`, task contract v1.0, 2026-12-01.
 All sources accessed 2026-12-01.
 Figures are copied from the opened pages or, for the Experian Q1 2026 PDF, read from the slide images in the downloaded PDF.
