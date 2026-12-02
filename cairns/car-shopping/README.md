@@ -42,7 +42,7 @@ Made by Amelia on 2026-12-01:
 - **Rate defaults:** offer every option: a published credit-tier table, the Federal Reserve average plus or minus a range, and hand entry.
 - **Depreciation defaults:** automate as far as possible, with hand entry as the fallback (see "Depreciation" below for what that can mean).
 - **Taxes and fees:** start with Nebraska only.
-- **Repo:** whether it moves to its own repo when it becomes a trail is to be decided.
+- **Repo:** stays in Scree for now (Amelia, 2026-12-02: "stay for now").
 
 ## The cost model
 
@@ -247,10 +247,6 @@ The research note named in brackets has the evidence.
 - Which gas price to default to: Midwest weekly from EIA, the EPA national figure, or a Nebraska-specific source (not yet looked for).
 - Whether a public EV charging price source is needed (only home electricity was researched).
 - Whether tires stay inside maintenance, as AAA counts them, or get their own line.
-
-**Repo**
-
-- **Does this graduate to its own repo** when it becomes a trail, or stay in Scree? Amelia: to be decided.
 
 Each research note's "Unverified" section lists claims still to check, each with the check that would settle it; those are research to-dos, not decisions.
 
