@@ -1,0 +1,1660 @@
+{
+  "title": "Car shopping cost comparer, v0 cost engine fixtures",
+  "version": "1",
+  "generated": "2026-12-02",
+  "generator": "make_fixtures.py (part E, follow-up task contract v1.0)",
+  "conventions": {
+    "money": "US dollars, rounded half up to cents where a case says so (see fixtures.md, Conventions).",
+    "tolerance": "Absolute. 'default' applies to every expected output without its own entry.",
+    "loan_schedule": "Payment rounded to cents; each month's interest rounded to cents; payments 1..n-1 equal; the final payment clears the balance.",
+    "rates": "APR and tax rates as decimals (0.06 = 6%), except apr_percent in mf_apr cases.",
+    "ne_year_index": "registration_year_index 1 = first registration year (current model year), per 60-3,187(5) and 60-3,190(8)."
+  },
+  "cases": [
+    {
+      "id": "loan_normal_60mo",
+      "formula_group": "loan",
+      "description": "Normal amortized loan: $30,000 financed at 6.00% APR for 60 months.",
+      "inputs": {
+        "principal": 30000,
+        "apr": 0.06,
+        "term_months": 60,
+        "balance_after_months": [
+          12,
+          36
+        ]
+      },
+      "expected": {
+        "payment": {
+          "value": 579.98,
+          "unit": "USD"
+        },
+        "final_payment": {
+          "value": 580.27,
+          "unit": "USD"
+        },
+        "total_interest": {
+          "value": 4799.09,
+          "unit": "USD"
+        },
+        "total_of_payments": {
+          "value": 34799.09,
+          "unit": "USD"
+        },
+        "balance_after_12": {
+          "value": 24695.96,
+          "unit": "USD"
+        },
+        "balance_after_36": {
+          "value": 13086.26,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005,
+        "balance_after_12": 0.05,
+        "balance_after_36": 0.05,
+        "total_interest": 0.05,
+        "total_of_payments": 0.05
+      },
+      "tolerance_note": "Payment exact to the cent. Balances and totals: $0.05, because an engine that computes the balance in closed form with the rounded payment (no per-month rounding of interest) differs from the cent-rounded schedule by a few cents; the script checks that difference is inside $0.05.",
+      "source": "Hand derivation from the README formula payment = P * r / (1 - (1 + r)^-n), r = APR / 12; schedule convention in fixtures.md.",
+      "catches_mistakes": [
+        {
+          "mistake": "Using the annual rate as the monthly rate (r = APR, not APR / 12).",
+          "function": "_m_apr_not_monthly",
+          "wrong_outputs": {
+            "payment": 1856.27
+          }
+        },
+        {
+          "mistake": "Balance after month k taken one month late (off by one in the schedule).",
+          "function": "_m_balance_off_by_one",
+          "wrong_outputs": {
+            "balance_after_12": 24239.46
+          }
+        }
+      ]
+    },
+    {
+      "id": "loan_zero_apr",
+      "formula_group": "loan",
+      "description": "0% promotional loan: $27,000 for 60 months.",
+      "inputs": {
+        "principal": 27000,
+        "apr": 0.0,
+        "term_months": 60,
+        "balance_after_months": [
+          12
+        ]
+      },
+      "expected": {
+        "payment": {
+          "value": 450.0,
+          "unit": "USD"
+        },
+        "final_payment": {
+          "value": 450.0,
+          "unit": "USD"
+        },
+        "total_interest": {
+          "value": 0.0,
+          "unit": "USD"
+        },
+        "total_of_payments": {
+          "value": 27000.0,
+          "unit": "USD"
+        },
+        "balance_after_12": {
+          "value": 21600.0,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "source": "Hand derivation: payment = P / n when r = 0 (the closed form is 0/0).",
+      "catches_mistakes": [
+        {
+          "mistake": "Applying the closed-form formula at r = 0 (division by zero; NaN or 0 payment).",
+          "function": "_m_zero_rate_formula",
+          "wrong_outputs": {
+            "payment": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "loan_final_payment_rounding",
+      "formula_group": "loan",
+      "description": "Final-payment rounding: $10,000 at 8.49% APR for 72 months; the regular payment rounds down, so the last payment is larger.",
+      "inputs": {
+        "principal": 10000,
+        "apr": 0.0849,
+        "term_months": 72,
+        "balance_after_months": [
+          71
+        ]
+      },
+      "expected": {
+        "payment": {
+          "value": 177.73,
+          "unit": "USD"
+        },
+        "final_payment": {
+          "value": 178.18,
+          "unit": "USD"
+        },
+        "total_interest": {
+          "value": 2797.01,
+          "unit": "USD"
+        },
+        "total_of_payments": {
+          "value": 12797.01,
+          "unit": "USD"
+        },
+        "balance_after_71": {
+          "value": 176.93,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005,
+        "total_interest": 0.05,
+        "total_of_payments": 0.05,
+        "balance_after_71": 0.05
+      },
+      "tolerance_note": "Final payment exact to the cent under the stated convention; totals $0.05 as in loan_normal_60mo.",
+      "source": "Hand derivation (cent-rounded schedule); inputs chosen by search so the final payment differs from the regular one by $0.45.",
+      "catches_mistakes": [
+        {
+          "mistake": "Assuming every payment, including the last, equals the rounded regular payment (total of payments = n * payment).",
+          "function": "_m_final_equals_regular",
+          "wrong_outputs": {
+            "total_of_payments": 12796.56,
+            "final_payment": 177.73
+          }
+        }
+      ]
+    },
+    {
+      "id": "lease_fed_sample",
+      "formula_group": "lease",
+      "description": "Federal Reserve sample lease: gross cap cost $22,300, cap cost reduction $3,500, residual $12,350, 48 months; money factor backed out from the published rent charge.",
+      "inputs": {
+        "gross_cap_cost": 22300,
+        "cap_cost_reduction": 3500,
+        "residual_value": 12350,
+        "term_months": 48,
+        "money_factor": 0.003541332263,
+        "monthly_tax_rate": 0.05
+      },
+      "expected": {
+        "adjusted_cap_cost": {
+          "value": 18800.0,
+          "unit": "USD"
+        },
+        "depreciation_and_amortized": {
+          "value": 6450.0,
+          "unit": "USD"
+        },
+        "average_monthly_rent_charge": {
+          "value": 110.31,
+          "unit": "USD"
+        },
+        "rent_charge": {
+          "value": 5295.0,
+          "unit": "USD"
+        },
+        "total_of_base_payments": {
+          "value": 11745.0,
+          "unit": "USD"
+        },
+        "base_monthly_payment": {
+          "value": 244.69,
+          "unit": "USD"
+        },
+        "monthly_tax": {
+          "value": 12.23,
+          "unit": "USD"
+        },
+        "total_monthly_payment": {
+          "value": 256.92,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005,
+        "monthly_tax": 0.03,
+        "total_monthly_payment": 0.03
+      },
+      "tolerance_note": "Exact except tax: the form shows $12.25 tax on $244.69 but states no rate; 5% gives $12.23 (12.25 / 244.69 = 5.006%). Tests on tax and total payment use $0.03.",
+      "published": {
+        "adjusted_cap_cost": 18800.0,
+        "depreciation_and_amortized": 6450.0,
+        "rent_charge": 5295.0,
+        "total_of_base_payments": 11745.0,
+        "base_monthly_payment": 244.69,
+        "monthly_tax": 12.25,
+        "total_monthly_payment": 256.94
+      },
+      "published_tolerance": {
+        "default": 0.005,
+        "monthly_tax": 0.03,
+        "total_monthly_payment": 0.03
+      },
+      "source": "Federal Reserve Board, Keys to Vehicle Leasing (form FRB1-899, PDF created 1999-10-20), sample lease disclosure, https://www.govinfo.gov/content/pkg/GOVPUB-FT-PURL-LPS2150/pdf/GOVPUB-FT-PURL-LPS2150.pdf, raw text read with pdftotext 2026-12-02; money factor = 5295 / (48 * 31150), hand derivation.",
+      "catches_mistakes": [
+        {
+          "mistake": "Using the gross (unadjusted) cap cost in the depreciation and rent charges.",
+          "function": "_m_lease_unadjusted_cap",
+          "wrong_outputs": {
+            "adjusted_cap_cost": 22300.0,
+            "depreciation_and_amortized": 9950.0,
+            "average_monthly_rent_charge": 122.71,
+            "rent_charge": 5889.94,
+            "total_of_base_payments": 15839.94,
+            "base_monthly_payment": 330.0,
+            "monthly_tax": 16.5,
+            "total_monthly_payment": 346.5
+          }
+        },
+        {
+          "mistake": "Rent charge on the adjusted cap cost alone instead of (adjusted cap cost + residual).",
+          "function": "_m_lease_rent_on_adj_only",
+          "wrong_outputs": {
+            "rent_charge": 3195.7,
+            "base_monthly_payment": 200.95
+          }
+        }
+      ]
+    },
+    {
+      "id": "lease_fed_rounded_money_factor",
+      "formula_group": "lease",
+      "description": "The same lease with the money factor .00354 printed on the Fed's rent charge page.",
+      "inputs": {
+        "gross_cap_cost": 22300,
+        "cap_cost_reduction": 3500,
+        "residual_value": 12350,
+        "term_months": 48,
+        "money_factor": 0.00354,
+        "monthly_tax_rate": 0.05
+      },
+      "expected": {
+        "adjusted_cap_cost": {
+          "value": 18800.0,
+          "unit": "USD"
+        },
+        "depreciation_and_amortized": {
+          "value": 6450.0,
+          "unit": "USD"
+        },
+        "average_monthly_rent_charge": {
+          "value": 110.27,
+          "unit": "USD"
+        },
+        "rent_charge": {
+          "value": 5293.01,
+          "unit": "USD"
+        },
+        "total_of_base_payments": {
+          "value": 11743.01,
+          "unit": "USD"
+        },
+        "base_monthly_payment": {
+          "value": 244.65,
+          "unit": "USD"
+        },
+        "monthly_tax": {
+          "value": 12.23,
+          "unit": "USD"
+        },
+        "total_monthly_payment": {
+          "value": 256.88,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "tolerance_note": "Derived values are exact for mf = .00354. The form's figures came from an unrounded money factor, so they differ: rent $5,293.01 vs $5,295 ($1.99), base $244.65 vs $244.69 ($0.04). A test against the published form with a rounded money factor needs $2.10 on totals and $0.06 on the payment; the average monthly rent charge matches the Fed page exactly.",
+      "published": {
+        "average_monthly_rent_charge": 110.27,
+        "rent_charge": 5295.0,
+        "base_monthly_payment": 244.69,
+        "total_of_base_payments": 11745.0
+      },
+      "published_tolerance": {
+        "default": 0.005,
+        "rent_charge": 2.1,
+        "base_monthly_payment": 0.06,
+        "total_of_base_payments": 2.1
+      },
+      "source": "Federal Reserve Board, More Information about the Rent Charge (undated), https://www.federalreserve.gov/pubs/Leasing/resource/consider/ongoing_info6.htm, raw HTML read 2026-12-02; Federal Reserve Board, Keys to Vehicle Leasing (form FRB1-899, PDF created 1999-10-20), sample lease disclosure, https://www.govinfo.gov/content/pkg/GOVPUB-FT-PURL-LPS2150/pdf/GOVPUB-FT-PURL-LPS2150.pdf, raw text read with pdftotext 2026-12-02",
+      "catches_mistakes": [
+        {
+          "mistake": "Using the gross (unadjusted) cap cost.",
+          "function": "_m_lease_unadjusted_cap",
+          "wrong_outputs": {
+            "adjusted_cap_cost": 22300.0,
+            "depreciation_and_amortized": 9950.0,
+            "average_monthly_rent_charge": 122.66,
+            "rent_charge": 5887.73,
+            "total_of_base_payments": 15837.73,
+            "base_monthly_payment": 329.95,
+            "monthly_tax": 16.5,
+            "total_monthly_payment": 346.45
+          }
+        }
+      ]
+    },
+    {
+      "id": "lease_fed_total_of_payments",
+      "formula_group": "lease_total_of_payments",
+      "description": "Regulation M total of payments for the Fed sample lease.",
+      "inputs": {
+        "amount_due_at_signing": 4241.94,
+        "refundable_security_deposit": 350.0,
+        "total_monthly_payment": 256.94,
+        "term_months": 48,
+        "payments_included_in_amount_due_at_signing": 1,
+        "disposition_fee": 400.0
+      },
+      "expected": {
+        "total_of_payments": {
+          "value": 16368.12,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "published": {
+        "total_of_payments": 16368.12
+      },
+      "published_tolerance": {
+        "default": 0.005
+      },
+      "source": "Federal Reserve Board, Keys to Vehicle Leasing (form FRB1-899, PDF created 1999-10-20), sample lease disclosure, https://www.govinfo.gov/content/pkg/GOVPUB-FT-PURL-LPS2150/pdf/GOVPUB-FT-PURL-LPS2150.pdf, raw text read with pdftotext 2026-12-02 (amount due at signing $4,241.94 includes the first payment $256.94 and a $350 refundable deposit; 47 further payments; $400 disposition fee; total of payments $16,368.12).",
+      "catches_mistakes": [
+        {
+          "mistake": "Counting the refundable security deposit in the total of payments.",
+          "function": "_m_tot_includes_deposit",
+          "wrong_outputs": {
+            "total_of_payments": 16718.12
+          }
+        },
+        {
+          "mistake": "Counting 48 monthly payments on top of the amount due at signing, which already holds the first one.",
+          "function": "_m_tot_double_count_first",
+          "wrong_outputs": {
+            "total_of_payments": 16625.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf_to_apr_fed",
+      "formula_group": "mf_apr",
+      "description": "Money factor .00354 (Fed example) to its APR equivalent by the 2400 rule.",
+      "inputs": {
+        "money_factor": 0.00354
+      },
+      "expected": {
+        "apr_percent": {
+          "value": 8.496,
+          "unit": "percent"
+        }
+      },
+      "tolerance": {
+        "default": 1e-06
+      },
+      "source": "Hand derivation, APR = money factor * 2400 (Capital One, What Is the Lease Money Factor?, 2022-08-10, as cited in research/2026-12-01-leasing.md; not reopened by this agent).",
+      "catches_mistakes": [
+        {
+          "mistake": "Moving the decimal point (money factor * 100), which the Fed page warns against.",
+          "function": "_m_mf_times_100",
+          "wrong_outputs": {
+            "apr_percent": 0.354
+          }
+        },
+        {
+          "mistake": "Multiplying by 1200 (treating the money factor as a monthly rate).",
+          "function": "_m_mf_times_1200",
+          "wrong_outputs": {
+            "apr_percent": 4.248
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf_to_apr_capital_one",
+      "formula_group": "mf_apr",
+      "description": "Money factor 0.0010 to APR, the lender's worked example.",
+      "inputs": {
+        "money_factor": 0.001
+      },
+      "expected": {
+        "apr_percent": {
+          "value": 2.4,
+          "unit": "percent"
+        }
+      },
+      "tolerance": {
+        "default": 1e-06
+      },
+      "published": {
+        "apr_percent": 2.4
+      },
+      "published_tolerance": {
+        "default": 1e-06
+      },
+      "source": "Capital One example 0.0010 = 2.4% APR, as quoted in research/2026-12-01-leasing.md (page not reopened by this agent).",
+      "catches_mistakes": [
+        {
+          "mistake": "Multiplying by 1200.",
+          "function": "_m_mf_times_1200",
+          "wrong_outputs": {
+            "apr_percent": 1.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "apr_to_mf",
+      "formula_group": "mf_apr",
+      "description": "APR 6% back to a money factor (Capital One's 'good rate' marker 0.0025).",
+      "inputs": {
+        "apr_percent": 6.0
+      },
+      "expected": {
+        "money_factor": {
+          "value": 0.0025,
+          "unit": "decimal"
+        }
+      },
+      "tolerance": {
+        "default": 1e-09
+      },
+      "published": {
+        "money_factor": 0.0025
+      },
+      "published_tolerance": {
+        "default": 1e-09
+      },
+      "source": "Hand derivation mf = APR / 2400; Capital One's 0.0025 = 6% pairing as quoted in the leasing note.",
+      "catches_mistakes": []
+    },
+    {
+      "id": "ne_sales_tax_omaha_trade_rebate_at_sale",
+      "formula_group": "ne_sales_tax",
+      "description": "Omaha purchase: price $32,000, $300 doc fee, $8,000 owned trade-in, $1,500 manufacturer rebate assigned to the dealer at sale; 5.5% state + 1.5% Omaha.",
+      "inputs": {
+        "vehicle_price": 32000,
+        "taxable_dealer_charges": 300,
+        "trade_in_allowance": 8000,
+        "trade_in_is_returned_lease": false,
+        "manufacturer_rebate": 1500,
+        "state_rate": 0.055,
+        "local_rate": 0.015,
+        "rebate_assigned_to_dealer_at_sale": true
+      },
+      "expected": {
+        "tax_base": {
+          "value": 22800.0,
+          "unit": "USD"
+        },
+        "state_tax": {
+          "value": 1254.0,
+          "unit": "USD"
+        },
+        "local_tax": {
+          "value": 342.0,
+          "unit": "USD"
+        },
+        "total_sales_tax": {
+          "value": 1596.0,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "source": "Nebraska Department of Revenue, Form 6 and instructions, Rev. 9-2025, https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/salestax/f_6.pdf, raw text read with pdftotext 2026-12-02 (lines 1-6); Nebraska Department of Revenue, Local Sales and Use Tax Rates effective July 1, 2026, https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/salestax/slstax_rates_07-01-2026.pdf, raw text read 2026-12-02 (Omaha 1.5%, 7.0% total; Lincoln 1.75%, 7.25% total)",
+      "catches_mistakes": [
+        {
+          "mistake": "Leaving the document fee out of the taxable price (Form 6 line 1 includes it).",
+          "function": "_m_doc_fee_untaxed",
+          "wrong_outputs": {
+            "tax_base": 22500.0,
+            "state_tax": 1237.5,
+            "local_tax": 337.5,
+            "total_sales_tax": 1575.0
+          }
+        },
+        {
+          "mistake": "Taxing the price before subtracting the trade-in.",
+          "function": "_m_tax_before_trade",
+          "wrong_outputs": {
+            "tax_base": 30800.0,
+            "state_tax": 1694.0,
+            "local_tax": 462.0,
+            "total_sales_tax": 2156.0
+          }
+        },
+        {
+          "mistake": "Applying the 5.5% state rate only, without Omaha's 1.5%.",
+          "function": "_m_state_rate_only",
+          "wrong_outputs": {
+            "tax_base": 22800.0,
+            "state_tax": 1254.0,
+            "local_tax": 0.0,
+            "total_sales_tax": 1254.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ne_sales_tax_omaha_rebate_after_sale",
+      "formula_group": "ne_sales_tax",
+      "description": "Same deal, but the $1,500 rebate is paid to the buyer after the sale, so it does not reduce the base.",
+      "inputs": {
+        "vehicle_price": 32000,
+        "taxable_dealer_charges": 300,
+        "trade_in_allowance": 8000,
+        "trade_in_is_returned_lease": false,
+        "manufacturer_rebate": 1500,
+        "state_rate": 0.055,
+        "local_rate": 0.015,
+        "rebate_assigned_to_dealer_at_sale": false
+      },
+      "expected": {
+        "tax_base": {
+          "value": 24300.0,
+          "unit": "USD"
+        },
+        "state_tax": {
+          "value": 1336.5,
+          "unit": "USD"
+        },
+        "local_tax": {
+          "value": 364.5,
+          "unit": "USD"
+        },
+        "total_sales_tax": {
+          "value": 1701.0,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "source": "Nebraska Department of Revenue, Form 6 and instructions, Rev. 9-2025, https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/salestax/f_6.pdf, raw text read with pdftotext 2026-12-02 (lines 1-6) (line 3 counts only a rebate assigned to the dealer at the time of sale); 316 NAC 1-020.08 as quoted in the Nebraska note.",
+      "catches_mistakes": [
+        {
+          "mistake": "Subtracting every rebate from the tax base, whenever paid.",
+          "function": "_m_rebate_always_reduces",
+          "wrong_outputs": {
+            "tax_base": 22800.0,
+            "state_tax": 1254.0,
+            "local_tax": 342.0,
+            "total_sales_tax": 1596.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ne_sales_tax_trade_exceeds_price_lincoln",
+      "formula_group": "ne_sales_tax",
+      "description": "Lincoln: $6,000 used car, $50 doc fee, $9,000 trade-in; the base floors at zero, no negative tax.",
+      "inputs": {
+        "vehicle_price": 6000,
+        "taxable_dealer_charges": 50,
+        "trade_in_allowance": 9000,
+        "trade_in_is_returned_lease": false,
+        "manufacturer_rebate": 0,
+        "rebate_assigned_to_dealer_at_sale": false,
+        "state_rate": 0.055,
+        "local_rate": 0.0175
+      },
+      "expected": {
+        "tax_base": {
+          "value": 0.0,
+          "unit": "USD"
+        },
+        "state_tax": {
+          "value": 0.0,
+          "unit": "USD"
+        },
+        "local_tax": {
+          "value": 0.0,
+          "unit": "USD"
+        },
+        "total_sales_tax": {
+          "value": 0.0,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "source": "Nebraska Department of Revenue, Form 6 and instructions, Rev. 9-2025, https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/salestax/f_6.pdf, raw text read with pdftotext 2026-12-02 (lines 1-6) (line 4: 'If zero or less, enter zero'; no refund for a negative base); Nebraska Department of Revenue, Local Sales and Use Tax Rates effective July 1, 2026, https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/salestax/slstax_rates_07-01-2026.pdf, raw text read 2026-12-02 (Omaha 1.5%, 7.0% total; Lincoln 1.75%, 7.25% total)",
+      "catches_mistakes": [
+        {
+          "mistake": "Letting the base go negative (a tax credit).",
+          "function": "_m_negative_base",
+          "wrong_outputs": {
+            "tax_base": -2950.0,
+            "total_sales_tax": -213.88
+          }
+        }
+      ]
+    },
+    {
+      "id": "ne_sales_tax_returned_lease_no_trade",
+      "formula_group": "ne_sales_tax",
+      "description": "Omaha: $28,000 car, $300 doc fee; the buyer hands back a leased car the dealer values at $5,000. A returned lease earns no trade-in allowance.",
+      "inputs": {
+        "vehicle_price": 28000,
+        "taxable_dealer_charges": 300,
+        "trade_in_allowance": 5000,
+        "trade_in_is_returned_lease": true,
+        "manufacturer_rebate": 0,
+        "rebate_assigned_to_dealer_at_sale": false,
+        "state_rate": 0.055,
+        "local_rate": 0.015
+      },
+      "expected": {
+        "tax_base": {
+          "value": 28300.0,
+          "unit": "USD"
+        },
+        "state_tax": {
+          "value": 1556.5,
+          "unit": "USD"
+        },
+        "local_tax": {
+          "value": 424.5,
+          "unit": "USD"
+        },
+        "total_sales_tax": {
+          "value": 1981.0,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "source": "Nebraska Department of Revenue, Form 6 and instructions, Rev. 9-2025, https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/salestax/f_6.pdf, raw text read with pdftotext 2026-12-02 (lines 1-6) (line 2: no trade-in allowance on a leased vehicle returned to the lessor, even if the dealer buys it)",
+      "catches_mistakes": [
+        {
+          "mistake": "Crediting the returned lease as a trade-in.",
+          "function": "_m_returned_lease_trade",
+          "wrong_outputs": {
+            "tax_base": 23300.0,
+            "state_tax": 1281.5,
+            "local_tax": 349.5,
+            "total_sales_tax": 1631.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ne_yearly_new_gas_34500",
+      "formula_group": "ne_yearly",
+      "description": "New gas car, MSRP $34,500, first registration year (current model year).",
+      "inputs": {
+        "registration_fee": 15.0,
+        "per_registration_fund_fees": 5.5,
+        "msrp_when_new": 34500,
+        "registration_year_index": 1,
+        "newer_than_current_model_year": false,
+        "powertrain": "gas",
+        "price_paid": 32000
+      },
+      "expected": {
+        "motor_vehicle_tax": {
+          "value": 580.0,
+          "unit": "USD"
+        },
+        "motor_vehicle_fee": {
+          "value": 20.0,
+          "unit": "USD"
+        },
+        "alternative_fuel_fee": {
+          "value": 0.0,
+          "unit": "USD"
+        },
+        "total_yearly": {
+          "value": 620.5,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "source": "Neb. Rev. Stat. 60-3,187, https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C187, raw page read 2026-12-02 (subsections 2, 3(a), 5, 6); Neb. Rev. Stat. 60-3,190, https://nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C190, raw page read 2026-12-02 (subsections 3, 4, 8, 9); Neb. Rev. Stat. 60-3,191 (Effective Date: July 18, 2026), https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C191, raw page read 2026-12-02; Nebraska DMV, Registration Fees and Taxes (undated), https://dmv.nebraska.gov/node/514, raw HTML read 2026-12-02 ($15.00 registration; $.50 + $2.00 + $1.50 + $1.50 per-registration fund fees)",
+      "catches_mistakes": [
+        {
+          "mistake": "Using the negotiated price ($32,000) instead of MSRP when new; the band drops from $580 to $540.",
+          "function": "_m_price_paid_not_msrp",
+          "wrong_outputs": {
+            "motor_vehicle_tax": 540.0
+          }
+        },
+        {
+          "mistake": "Counting a current-model-year car as already in its second year.",
+          "function": "_m_age_from_zero",
+          "wrong_outputs": {
+            "motor_vehicle_tax": 522.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ne_yearly_used_gas_18500_year8",
+      "formula_group": "ne_yearly",
+      "description": "Used gas car, MSRP when new $18,500, eighth registration year: $5 fee band, not scaled by age.",
+      "inputs": {
+        "registration_fee": 15.0,
+        "per_registration_fund_fees": 5.5,
+        "msrp_when_new": 18500,
+        "registration_year_index": 8,
+        "newer_than_current_model_year": false,
+        "powertrain": "gas"
+      },
+      "expected": {
+        "motor_vehicle_tax": {
+          "value": 85.8,
+          "unit": "USD"
+        },
+        "motor_vehicle_fee": {
+          "value": 5.0,
+          "unit": "USD"
+        },
+        "alternative_fuel_fee": {
+          "value": 0.0,
+          "unit": "USD"
+        },
+        "total_yearly": {
+          "value": 111.3,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "source": "Neb. Rev. Stat. 60-3,187, https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C187, raw page read 2026-12-02 (subsections 2, 3(a), 5, 6); Neb. Rev. Stat. 60-3,190, https://nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C190, raw page read 2026-12-02 (subsections 3, 4, 8, 9); Neb. Rev. Stat. 60-3,191 (Effective Date: July 18, 2026), https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C191, raw page read 2026-12-02; Nebraska DMV, Registration Fees and Taxes (undated), https://dmv.nebraska.gov/node/514, raw HTML read 2026-12-02 ($15.00 registration; $.50 + $2.00 + $1.50 + $1.50 per-registration fund fees)",
+      "catches_mistakes": [
+        {
+          "mistake": "Scaling the $5 fee by the age fraction (0.70 in years 6 to 10), giving $3.50.",
+          "function": "_m_scale_5_fee",
+          "wrong_outputs": {
+            "motor_vehicle_fee": 3.5,
+            "total_yearly": 109.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ne_yearly_ev_52000_year11",
+      "formula_group": "ne_yearly",
+      "description": "EV, MSRP when new $52,000, eleventh registration year: tax fraction 0.15, fee fraction 0.35, $150 alternative fuel fee.",
+      "inputs": {
+        "registration_fee": 15.0,
+        "per_registration_fund_fees": 5.5,
+        "msrp_when_new": 52000,
+        "registration_year_index": 11,
+        "newer_than_current_model_year": false,
+        "powertrain": "ev"
+      },
+      "expected": {
+        "motor_vehicle_tax": {
+          "value": 141.0,
+          "unit": "USD"
+        },
+        "motor_vehicle_fee": {
+          "value": 10.5,
+          "unit": "USD"
+        },
+        "alternative_fuel_fee": {
+          "value": 150.0,
+          "unit": "USD"
+        },
+        "total_yearly": {
+          "value": 322.0,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "source": "Neb. Rev. Stat. 60-3,187, https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C187, raw page read 2026-12-02 (subsections 2, 3(a), 5, 6); Neb. Rev. Stat. 60-3,190, https://nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C190, raw page read 2026-12-02 (subsections 3, 4, 8, 9); Neb. Rev. Stat. 60-3,191 (Effective Date: July 18, 2026), https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C191, raw page read 2026-12-02; Nebraska DMV, Registration Fees and Taxes (undated), https://dmv.nebraska.gov/node/514, raw HTML read 2026-12-02 ($15.00 registration; $.50 + $2.00 + $1.50 + $1.50 per-registration fund fees)",
+      "catches_mistakes": [
+        {
+          "mistake": "Never scaling the motor vehicle fee by age (the $30 band IS scaled, 0.35 from year 11).",
+          "function": "_m_fee_never_scaled",
+          "wrong_outputs": {
+            "motor_vehicle_fee": 30.0,
+            "total_yearly": 341.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "ne_yearly_phev_40000_year14",
+      "formula_group": "ne_yearly",
+      "description": "Plug-in hybrid, MSRP when new exactly $40,000, fourteenth year: tax zero, $30 band fee at 0.35, $75 fee.",
+      "inputs": {
+        "registration_fee": 15.0,
+        "per_registration_fund_fees": 5.5,
+        "msrp_when_new": 40000,
+        "registration_year_index": 14,
+        "newer_than_current_model_year": false,
+        "powertrain": "phev"
+      },
+      "expected": {
+        "motor_vehicle_tax": {
+          "value": 0.0,
+          "unit": "USD"
+        },
+        "motor_vehicle_fee": {
+          "value": 10.5,
+          "unit": "USD"
+        },
+        "alternative_fuel_fee": {
+          "value": 75.0,
+          "unit": "USD"
+        },
+        "total_yearly": {
+          "value": 106.0,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "source": "Neb. Rev. Stat. 60-3,187, https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C187, raw page read 2026-12-02 (subsections 2, 3(a), 5, 6); Neb. Rev. Stat. 60-3,190, https://nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C190, raw page read 2026-12-02 (subsections 3, 4, 8, 9); Neb. Rev. Stat. 60-3,191 (Effective Date: July 18, 2026), https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C191, raw page read 2026-12-02; Nebraska DMV, Registration Fees and Taxes (undated), https://dmv.nebraska.gov/node/514, raw HTML read 2026-12-02 ($15.00 registration; $.50 + $2.00 + $1.50 + $1.50 per-registration fund fees)",
+      "catches_mistakes": [
+        {
+          "mistake": "Charging a plug-in hybrid the $150 EV fee instead of $75.",
+          "function": "_m_ev_fee_for_phev",
+          "wrong_outputs": {
+            "alternative_fuel_fee": 150.0,
+            "total_yearly": 181.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ne_yearly_boundary_20000_year6",
+      "formula_group": "ne_yearly",
+      "description": "Gas car, MSRP when new exactly $20,000, sixth year: in the $20 band ('$20,000 through $39,999') and the $300 tax band.",
+      "inputs": {
+        "registration_fee": 15.0,
+        "per_registration_fund_fees": 5.5,
+        "msrp_when_new": 20000,
+        "registration_year_index": 6,
+        "newer_than_current_model_year": false,
+        "powertrain": "gas"
+      },
+      "expected": {
+        "motor_vehicle_tax": {
+          "value": 153.0,
+          "unit": "USD"
+        },
+        "motor_vehicle_fee": {
+          "value": 14.0,
+          "unit": "USD"
+        },
+        "alternative_fuel_fee": {
+          "value": 0.0,
+          "unit": "USD"
+        },
+        "total_yearly": {
+          "value": 187.5,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "source": "Neb. Rev. Stat. 60-3,187, https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C187, raw page read 2026-12-02 (subsections 2, 3(a), 5, 6); Neb. Rev. Stat. 60-3,190, https://nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C190, raw page read 2026-12-02 (subsections 3, 4, 8, 9); Neb. Rev. Stat. 60-3,191 (Effective Date: July 18, 2026), https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C191, raw page read 2026-12-02; Nebraska DMV, Registration Fees and Taxes (undated), https://dmv.nebraska.gov/node/514, raw HTML read 2026-12-02 ($15.00 registration; $.50 + $2.00 + $1.50 + $1.50 per-registration fund fees)",
+      "catches_mistakes": [
+        {
+          "mistake": "Reading the band as 'over $20,000', which puts $20,000 in the unscaled $5 band.",
+          "function": "_m_fee_band_strict_gt",
+          "wrong_outputs": {
+            "motor_vehicle_fee": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ne_yearly_newer_than_current_model_year",
+      "formula_group": "ne_yearly",
+      "description": "Gas car newer than the current model year (for example a next-model-year car registered early), MSRP $34,500, second registration period: 95% of the initial tax, and the initial fee still applies.",
+      "inputs": {
+        "registration_fee": 15.0,
+        "per_registration_fund_fees": 5.5,
+        "msrp_when_new": 34500,
+        "registration_year_index": 2,
+        "newer_than_current_model_year": true,
+        "powertrain": "gas"
+      },
+      "expected": {
+        "motor_vehicle_tax": {
+          "value": 551.0,
+          "unit": "USD"
+        },
+        "motor_vehicle_fee": {
+          "value": 20.0,
+          "unit": "USD"
+        },
+        "alternative_fuel_fee": {
+          "value": 0.0,
+          "unit": "USD"
+        },
+        "total_yearly": {
+          "value": 591.5,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "tolerance_note": "Statute reading, not checked against a county bill or the DMV estimator; see Still unverified.",
+      "source": "Neb. Rev. Stat. 60-3,187, https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C187, raw page read 2026-12-02 (subsections 2, 3(a), 5, 6) (subsection 6); Neb. Rev. Stat. 60-3,190, https://nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C190, raw page read 2026-12-02 (subsections 3, 4, 8, 9) (subsection 9); Nebraska DMV, Registration Fees and Taxes (undated), https://dmv.nebraska.gov/node/514, raw HTML read 2026-12-02 ($15.00 registration; $.50 + $2.00 + $1.50 + $1.50 per-registration fund fees)",
+      "catches_mistakes": [
+        {
+          "mistake": "Ignoring 60-3,187(6) and applying the 0.90 second-year fraction.",
+          "function": "_m_newer_ignored",
+          "wrong_outputs": {
+            "motor_vehicle_tax": 522.0,
+            "motor_vehicle_fee": 20.0,
+            "alternative_fuel_fee": 0.0,
+            "total_yearly": 562.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "dep_curve_new",
+      "formula_group": "dep_curve",
+      "description": "New car, price $40,000, d1 = 0.20, d = 0.10; values at ages 0 to 5.",
+      "inputs": {
+        "price_new": 40000,
+        "d1": 0.2,
+        "d": 0.1,
+        "ages": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": {
+        "value_age_0": {
+          "value": 40000.0,
+          "unit": "USD"
+        },
+        "value_age_1": {
+          "value": 32000.0,
+          "unit": "USD"
+        },
+        "value_age_2": {
+          "value": 28800.0,
+          "unit": "USD"
+        },
+        "value_age_3": {
+          "value": 25920.0,
+          "unit": "USD"
+        },
+        "value_age_4": {
+          "value": 23328.0,
+          "unit": "USD"
+        },
+        "value_age_5": {
+          "value": 20995.2,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "source": "Hand derivation from the README curve value_t = price * (1 - d1) * (1 - d)^(t - 1).",
+      "catches_mistakes": [
+        {
+          "mistake": "Applying the steady rate d from year 1 (no first-year drop).",
+          "function": "_m_dep_rate_from_year_one",
+          "wrong_outputs": {
+            "value_age_0": 40000.0,
+            "value_age_1": 36000.0,
+            "value_age_2": 32400.0,
+            "value_age_3": 29160.0,
+            "value_age_4": 26244.0,
+            "value_age_5": 23619.6
+          }
+        },
+        {
+          "mistake": "Using exponent t instead of t - 1 (one extra year of d).",
+          "function": "_m_dep_exponent_t",
+          "wrong_outputs": {
+            "value_age_1": 28800.0,
+            "value_age_2": 25920.0,
+            "value_age_3": 23328.0,
+            "value_age_4": 20995.2,
+            "value_age_5": 18895.68
+          }
+        }
+      ]
+    },
+    {
+      "id": "dep_curve_used_start",
+      "formula_group": "dep_curve",
+      "description": "Used car bought at age 3 for $26,500 and kept 2 years, same curve (price new $40,000, d1 0.20, d 0.10): the curve's ratio value_5 / value_3 is applied to the purchase price.",
+      "inputs": {
+        "price_new": 40000,
+        "d1": 0.2,
+        "d": 0.1,
+        "ages": [
+          3,
+          5
+        ],
+        "purchase_age": 3,
+        "holding_years": 2,
+        "purchase_price": 26500
+      },
+      "expected": {
+        "value_age_3": {
+          "value": 25920.0,
+          "unit": "USD"
+        },
+        "value_age_5": {
+          "value": 20995.2,
+          "unit": "USD"
+        },
+        "resale_value": {
+          "value": 21465.0,
+          "unit": "USD"
+        },
+        "depreciation_cost": {
+          "value": 5035.0,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "tolerance_note": "The scaling convention (ratio applied to the price actually paid) is this fixture's assumption; see Deferred.",
+      "source": "Hand derivation; README 'A used car starts partway down the curve, at its current age'.",
+      "catches_mistakes": [
+        {
+          "mistake": "Starting a used car at the top of the curve (applying the first-year drop again).",
+          "function": "_m_used_starts_new",
+          "wrong_outputs": {
+            "resale_value": 19080.0,
+            "depreciation_cost": 7420.0
+          }
+        },
+        {
+          "mistake": "Taking resale from the new-car curve without scaling to the price paid.",
+          "function": "_m_used_curve_unscaled",
+          "wrong_outputs": {
+            "resale_value": 20995.2,
+            "depreciation_cost": 5504.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "dep_fit_exact_points",
+      "formula_group": "dep_fit",
+      "description": "Curve fit on made-up, noise-free price points (ages 1 to 8) generated from d1 = 0.18, d = 0.11, price new $35,000.",
+      "inputs": {
+        "price_new": 35000,
+        "points": [
+          {
+            "age": 1,
+            "price": 28700.0
+          },
+          {
+            "age": 2,
+            "price": 25543.0
+          },
+          {
+            "age": 3,
+            "price": 22733.27
+          },
+          {
+            "age": 4,
+            "price": 20232.61
+          },
+          {
+            "age": 5,
+            "price": 18007.02
+          },
+          {
+            "age": 6,
+            "price": 16026.25
+          },
+          {
+            "age": 7,
+            "price": 14263.36
+          },
+          {
+            "age": 8,
+            "price": 12694.39
+          }
+        ],
+        "true_d1": 0.18,
+        "true_d": 0.11
+      },
+      "expected": {
+        "d1": {
+          "value": 0.17999997,
+          "unit": "fraction"
+        },
+        "d": {
+          "value": 0.11000003,
+          "unit": "fraction"
+        }
+      },
+      "tolerance": {
+        "default": 1e-05
+      },
+      "tolerance_note": "Points are rounded to cents, so recovery is exact only to about 1e-6; 1e-5 is used.",
+      "source": "Made-up points from known parameters (hand derivation); log-linear least squares.",
+      "catches_mistakes": [
+        {
+          "mistake": "Regressing on age t instead of t - 1, so the intercept is no longer log(1 - d1).",
+          "function": "_m_fit_x_is_t",
+          "wrong_outputs": {
+            "d1": 0.07865161346524518,
+            "d": 0.11000003246301293
+          }
+        },
+        {
+          "mistake": "Fitting one constant rate (no first-year drop).",
+          "function": "_m_fit_constant_rate",
+          "wrong_outputs": {
+            "d1": 0.12277327947099215,
+            "d": 0.12277327947099215
+          }
+        }
+      ]
+    },
+    {
+      "id": "dep_fit_noisy_points",
+      "formula_group": "dep_fit",
+      "description": "Same true curve with made-up multiplicative noise (x1.03, 0.97, 1.02, 0.98, 1.01, 0.99, 1.025, 0.975 at ages 1 to 8), like hand-entered asking prices.",
+      "inputs": {
+        "price_new": 35000,
+        "points": [
+          {
+            "age": 1,
+            "price": 29561.0
+          },
+          {
+            "age": 2,
+            "price": 24776.71
+          },
+          {
+            "age": 3,
+            "price": 23187.94
+          },
+          {
+            "age": 4,
+            "price": 19827.96
+          },
+          {
+            "age": 5,
+            "price": 18187.09
+          },
+          {
+            "age": 6,
+            "price": 15865.99
+          },
+          {
+            "age": 7,
+            "price": 14619.94
+          },
+          {
+            "age": 8,
+            "price": 12377.03
+          }
+        ],
+        "true_d1": 0.18,
+        "true_d": 0.11
+      },
+      "expected": {
+        "d1": {
+          "value": 0.17445628,
+          "unit": "fraction"
+        },
+        "d": {
+          "value": 0.11177598,
+          "unit": "fraction"
+        }
+      },
+      "tolerance": {
+        "default": 1e-06
+      },
+      "tolerance_note": "Expected values are the log-linear least-squares estimates (tolerance 1e-6 on those). They should also lie within 0.02 of the true parameters; the script checks that too.",
+      "source": "Made-up points (hand derivation); log-linear least squares.",
+      "catches_mistakes": [
+        {
+          "mistake": "Fitting one constant rate.",
+          "function": "_m_fit_constant_rate",
+          "wrong_outputs": {
+            "d1": 0.12317313164618338,
+            "d": 0.12317313164618338
+          }
+        }
+      ]
+    },
+    {
+      "id": "fuel_gas_rav4",
+      "formula_group": "fuel",
+      "description": "Gas: 2025 Toyota RAV4 (EPA combined 30 MPG), 12,000 miles a year, $3.19 a gallon (made-up round price).",
+      "inputs": {
+        "powertrain": "gas",
+        "miles_per_year": 12000,
+        "combined_mpg": 30,
+        "gas_price_per_gallon": 3.19,
+        "city_mpg_for_mistake": 27
+      },
+      "expected": {
+        "gallons": {
+          "value": 400.0,
+          "unit": "gallon"
+        },
+        "yearly_cost": {
+          "value": 1276.0,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "source": "Hand derivation; MPG from EPA/DOE fueleconomy.gov web service, records fetched 2026-12-02: https://www.fueleconomy.gov/ws/rest/vehicle/48910 (2025 Toyota RAV4), /vehicle/48764 (2025 Tesla Model 3 Long Range AWD), /vehicle/49160 (2025 Toyota RAV4 PHEV AWD), /fuelprices (comb08 30, city08 27).",
+      "catches_mistakes": [
+        {
+          "mistake": "Using city MPG (27) where combined is meant.",
+          "function": "_m_fuel_city_mpg",
+          "wrong_outputs": {
+            "yearly_cost": 1417.78
+          }
+        }
+      ]
+    },
+    {
+      "id": "fuel_ev_model3_home_public",
+      "formula_group": "fuel",
+      "description": "EV: 2025 Tesla Model 3 Long Range AWD (EPA 26.3757 kWh/100 mi), 12,000 miles, 80% home charging at $0.14/kWh and 20% public at $0.45/kWh (made-up prices).",
+      "inputs": {
+        "powertrain": "ev",
+        "miles_per_year": 12000,
+        "kwh_per_100mi": 26.3757,
+        "home_price_per_kwh": 0.14,
+        "public_price_per_kwh": 0.45,
+        "public_share": 0.2,
+        "mpge_for_mistake": 128
+      },
+      "expected": {
+        "kwh": {
+          "value": 3165.084,
+          "unit": "kWh"
+        },
+        "yearly_cost": {
+          "value": 639.35,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "source": "Hand derivation; efficiency from EPA/DOE fueleconomy.gov web service, records fetched 2026-12-02: https://www.fueleconomy.gov/ws/rest/vehicle/48910 (2025 Toyota RAV4), /vehicle/48764 (2025 Tesla Model 3 Long Range AWD), /vehicle/49160 (2025 Toyota RAV4 PHEV AWD), /fuelprices (combE 26.3757, comb08 128 MPGe).",
+      "catches_mistakes": [
+        {
+          "mistake": "Forgetting to divide kWh per 100 miles by 100.",
+          "function": "_m_ev_no_div_100",
+          "wrong_outputs": {
+            "yearly_cost": 63934.7
+          }
+        },
+        {
+          "mistake": "Putting MPGe (128) in the kWh/100 mi slot.",
+          "function": "_m_ev_mpge_as_kwh",
+          "wrong_outputs": {
+            "yearly_cost": 3102.72
+          }
+        },
+        {
+          "mistake": "Ignoring the public-charging share.",
+          "function": "_m_ev_home_only",
+          "wrong_outputs": {
+            "yearly_cost": 443.11
+          }
+        }
+      ]
+    },
+    {
+      "id": "fuel_phev_rav4",
+      "formula_group": "fuel",
+      "description": "Plug-in hybrid: 2025 Toyota RAV4 PHEV AWD, EPA utility factor 0.693, 36.0 kWh/100 mi on electricity, 38 MPG charge-sustaining; 12,000 miles, $3.19 a gallon, $0.14/kWh home only.",
+      "inputs": {
+        "powertrain": "phev",
+        "miles_per_year": 12000,
+        "utility_factor": 0.693,
+        "kwh_per_100mi": 36.0,
+        "charge_sustaining_mpg": 38,
+        "gas_price_per_gallon": 3.19,
+        "home_price_per_kwh": 0.14,
+        "combA08_for_mistake": 94
+      },
+      "expected": {
+        "kwh": {
+          "value": 2993.76,
+          "unit": "kWh"
+        },
+        "gallons": {
+          "value": 96.9474,
+          "unit": "gallon"
+        },
+        "electric_cost": {
+          "value": 419.13,
+          "unit": "USD"
+        },
+        "gas_cost": {
+          "value": 309.26,
+          "unit": "USD"
+        },
+        "yearly_cost": {
+          "value": 728.39,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "source": "Hand derivation; figures from EPA/DOE fueleconomy.gov web service, records fetched 2026-12-02: https://www.fueleconomy.gov/ws/rest/vehicle/48910 (2025 Toyota RAV4), /vehicle/48764 (2025 Tesla Model 3 Long Range AWD), /vehicle/49160 (2025 Toyota RAV4 PHEV AWD), /fuelprices (combinedUF 0.693, combE 36.0, comb08 38, combA08 94).",
+      "catches_mistakes": [
+        {
+          "mistake": "Using the electric-mode MPGe (combA08 94) as the gas MPG for all miles.",
+          "function": "_m_phev_combA_as_mpg",
+          "wrong_outputs": {
+            "yearly_cost": 407.23
+          }
+        },
+        {
+          "mistake": "Ignoring the utility factor (all miles on gas).",
+          "function": "_m_phev_all_gas",
+          "wrong_outputs": {
+            "yearly_cost": 1007.37
+          }
+        }
+      ]
+    },
+    {
+      "id": "fuel_city_highway_mix_gas",
+      "formula_group": "fuel",
+      "description": "City/highway mix: RAV4 city 27 and highway 35 MPG at 55% city, 12,000 miles: combine harmonically.",
+      "inputs": {
+        "powertrain": "gas",
+        "miles_per_year": 12000,
+        "city_share": 0.55,
+        "city_mpg": 27,
+        "highway_mpg": 35,
+        "gas_price_per_gallon": 3.19
+      },
+      "expected": {
+        "effective_mpg": {
+          "value": 30.0955,
+          "unit": "mpg"
+        },
+        "gallons": {
+          "value": 398.7302,
+          "unit": "gallon"
+        },
+        "yearly_cost": {
+          "value": 1271.95,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.0001,
+        "yearly_cost": 0.005
+      },
+      "tolerance_note": "EPA's comb08 (30) is rounded to a whole MPG; the harmonic 55/45 value is 30.06.",
+      "published": {
+        "effective_mpg": 30
+      },
+      "published_tolerance": {
+        "default": 0,
+        "effective_mpg": 0.5
+      },
+      "source": "Hand derivation; EPA 55% city weighting from the fueleconomy.gov field notes as quoted in research/2026-12-01-running-costs-data.md; EPA/DOE fueleconomy.gov web service, records fetched 2026-12-02: https://www.fueleconomy.gov/ws/rest/vehicle/48910 (2025 Toyota RAV4), /vehicle/48764 (2025 Tesla Model 3 Long Range AWD), /vehicle/49160 (2025 Toyota RAV4 PHEV AWD), /fuelprices",
+      "catches_mistakes": [
+        {
+          "mistake": "Averaging MPG arithmetically (30.6) instead of averaging fuel per mile.",
+          "function": "_m_mpg_arithmetic_mean",
+          "wrong_outputs": {
+            "effective_mpg": 30.6,
+            "gallons": 392.1569
+          }
+        }
+      ]
+    },
+    {
+      "id": "fuel_city_highway_mix_ev",
+      "formula_group": "fuel",
+      "description": "City/highway mix for an EV: kWh per 100 miles averages arithmetically (Model 3: city 25.2756, highway 27.7202, 55% city).",
+      "inputs": {
+        "powertrain": "ev",
+        "miles_per_year": 12000,
+        "city_share": 0.55,
+        "city_kwh_per_100mi": 25.2756,
+        "highway_kwh_per_100mi": 27.7202,
+        "home_price_per_kwh": 0.14
+      },
+      "expected": {
+        "effective_kwh_per_100mi": {
+          "value": 26.3757,
+          "unit": "kWh/100mi"
+        },
+        "kwh": {
+          "value": 3165.0804,
+          "unit": "kWh"
+        },
+        "yearly_cost": {
+          "value": 443.11,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.0001,
+        "yearly_cost": 0.005
+      },
+      "published": {
+        "effective_kwh_per_100mi": 26.3757
+      },
+      "published_tolerance": {
+        "default": 0,
+        "effective_kwh_per_100mi": 0.0001
+      },
+      "source": "Hand derivation; EPA record 48764 gives cityE 25.2756, highwayE 27.7202, combE 26.3757 (EPA/DOE fueleconomy.gov web service, records fetched 2026-12-02: https://www.fueleconomy.gov/ws/rest/vehicle/48910 (2025 Toyota RAV4), /vehicle/48764 (2025 Tesla Model 3 Long Range AWD), /vehicle/49160 (2025 Toyota RAV4 PHEV AWD), /fuelprices).",
+      "catches_mistakes": [
+        {
+          "mistake": "Combining kWh/100 mi harmonically, as for MPG.",
+          "function": "_m_kwh_harmonic",
+          "wrong_outputs": {
+            "effective_kwh_per_100mi": 26.3201
+          }
+        }
+      ]
+    },
+    {
+      "id": "fuel_gas_rising_price",
+      "formula_group": "fuel",
+      "description": "Gas price rising 3% a year from $3.00, 30 MPG, 12,000 miles, 5 years; year 1 at the starting price.",
+      "inputs": {
+        "powertrain": "gas",
+        "miles_per_year": 12000,
+        "combined_mpg": 30,
+        "gas_price_per_gallon": 3.0,
+        "gas_price_growth": 0.03,
+        "years": 5
+      },
+      "expected": {
+        "gallons": {
+          "value": 400.0,
+          "unit": "gallon"
+        },
+        "cost_year_1": {
+          "value": 1200.0,
+          "unit": "USD"
+        },
+        "cost_year_2": {
+          "value": 1236.0,
+          "unit": "USD"
+        },
+        "cost_year_3": {
+          "value": 1273.08,
+          "unit": "USD"
+        },
+        "cost_year_4": {
+          "value": 1311.27,
+          "unit": "USD"
+        },
+        "cost_year_5": {
+          "value": 1350.61,
+          "unit": "USD"
+        },
+        "total_cost": {
+          "value": 6370.96,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "source": "Hand derivation (made-up inputs).",
+      "catches_mistakes": [
+        {
+          "mistake": "Applying the first year's growth already in year 1.",
+          "function": "_m_growth_from_year_one",
+          "wrong_outputs": {
+            "total_cost": 6562.09,
+            "cost_year_1": 1236.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fuel_epa_annual_cost_crosscheck",
+      "formula_group": "fuel",
+      "description": "Cross-check against EPA's published annual fuel cost (fuelCost08) for the 2025 RAV4: 15,000 miles at the EPA /fuelprices regular price $3.64.",
+      "inputs": {
+        "powertrain": "gas",
+        "miles_per_year": 15000,
+        "combined_mpg": 30,
+        "gas_price_per_gallon": 3.64
+      },
+      "expected": {
+        "gallons": {
+          "value": 500.0,
+          "unit": "gallon"
+        },
+        "yearly_cost": {
+          "value": 1820.0,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "tolerance_note": "EPA appears to round fuelCost08 to the nearest $50 (inferred from three records), and which price EPA used is not stated in the record; $25 tolerance.",
+      "published": {
+        "yearly_cost": 1800
+      },
+      "published_tolerance": {
+        "default": 0.005,
+        "yearly_cost": 25
+      },
+      "source": "EPA/DOE fueleconomy.gov web service, records fetched 2026-12-02: https://www.fueleconomy.gov/ws/rest/vehicle/48910 (2025 Toyota RAV4), /vehicle/48764 (2025 Tesla Model 3 Long Range AWD), /vehicle/49160 (2025 Toyota RAV4 PHEV AWD), /fuelprices (fuelCost08 1800; /fuelprices regular 3.64 on 2026-12-02).",
+      "catches_mistakes": []
+    },
+    {
+      "id": "fuel_epa_annual_cost_crosscheck_ev",
+      "formula_group": "fuel",
+      "description": "Same cross-check for the Model 3: 15,000 miles at the EPA electricity price $0.15/kWh.",
+      "inputs": {
+        "powertrain": "ev",
+        "miles_per_year": 15000,
+        "kwh_per_100mi": 26.3757,
+        "home_price_per_kwh": 0.15
+      },
+      "expected": {
+        "kwh": {
+          "value": 3956.355,
+          "unit": "kWh"
+        },
+        "yearly_cost": {
+          "value": 593.45,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "tolerance_note": "As above.",
+      "published": {
+        "yearly_cost": 600
+      },
+      "published_tolerance": {
+        "default": 0.005,
+        "yearly_cost": 25
+      },
+      "source": "EPA/DOE fueleconomy.gov web service, records fetched 2026-12-02: https://www.fueleconomy.gov/ws/rest/vehicle/48910 (2025 Toyota RAV4), /vehicle/48764 (2025 Tesla Model 3 Long Range AWD), /vehicle/49160 (2025 Toyota RAV4 PHEV AWD), /fuelprices (fuelCost08 600; /fuelprices electric 0.15 on 2026-12-02).",
+      "catches_mistakes": []
+    },
+    {
+      "id": "fuel_epa_annual_cost_crosscheck_phev_gas_only",
+      "formula_group": "fuel",
+      "description": "EPA's fuelCost08 for the 2025 RAV4 PHEV AWD ($1,450) matches gas-only driving at 38 MPG, not the blended utility-factor cost: 15,000 miles at $3.64.",
+      "inputs": {
+        "powertrain": "gas",
+        "miles_per_year": 15000,
+        "combined_mpg": 38,
+        "gas_price_per_gallon": 3.64
+      },
+      "expected": {
+        "gallons": {
+          "value": 394.7368,
+          "unit": "gallon"
+        },
+        "yearly_cost": {
+          "value": 1436.84,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "tolerance_note": "Inference from arithmetic, not stated by EPA: fuelCost08 is the cost on fuel type 1 (gasoline). The blended cost at UF 0.693 and $0.15/kWh would be about $1,002, so an engine must not take fuelCost08 as a plug-in hybrid's yearly cost.",
+      "published": {
+        "yearly_cost": 1450
+      },
+      "published_tolerance": {
+        "default": 0.005,
+        "yearly_cost": 25
+      },
+      "source": "EPA/DOE fueleconomy.gov web service, records fetched 2026-12-02: https://www.fueleconomy.gov/ws/rest/vehicle/48910 (2025 Toyota RAV4), /vehicle/48764 (2025 Tesla Model 3 Long Range AWD), /vehicle/49160 (2025 Toyota RAV4 PHEV AWD), /fuelprices (record 49160: fuelCost08 1450, comb08 38, combinedUF 0.693, combE 36.0).",
+      "catches_mistakes": []
+    }
+  ]
+}
