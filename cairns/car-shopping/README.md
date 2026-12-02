@@ -43,6 +43,8 @@ Made by Amelia on 2026-12-01:
 - **Depreciation defaults:** automate as far as possible, with hand entry as the fallback (see "Depreciation" below for what that can mean).
 - **Taxes and fees:** start with Nebraska only.
 - **Repo:** stays in Scree for now (Amelia, 2026-12-02: "stay for now").
+- **Gas price default:** EIA's weekly Midwest (PADD 2) regular gasoline price, since EIA has no weekly Nebraska series (Amelia, 2026-12-02: "better than nothing").
+  How it gets into the app (an EIA key or a dated value refreshed by hand) is still the open "EIA key" thread.
 
 ## The cost model
 
@@ -245,7 +247,6 @@ The research note named in brackets has the evidence.
 
 - How maintenance rises with age and mileage: no current primary source gives a curve; ship a labelled assumption, ask the user, or research further.
 - Which insurance figure to show as a hint (Nebraska average expenditure, Nebraska average premium, AAA national full coverage), or none.
-- Which gas price to default to: Midwest weekly from EIA, the EPA national figure, or a Nebraska-specific source (not yet looked for).
 - Whether a public EV charging price source is needed (only home electricity was researched).
 - Whether tires stay inside maintenance, as AAA counts them, or get their own line.
 
