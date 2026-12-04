@@ -1,0 +1,28 @@
+input,value,low,high,units,status,data_year,source,notes
+us_licensed_active,28000,25000,31000,people,estimate,2024-2025,https://parachutist.com/Portals/parachutist/USPA_Media_Guide.pdf,~41000 USPA members x 74% US residents less 8 to 12% students
+world_licensed_active,105000,85000,135000,people,estimate,2023-2025,see sources.csv (federations),Sum of national federations plus allowance for countries not covered; range narrowed by second agent
+us_licensed_ever_alive,85000,75000,95000,people,estimate,2026,https://uspa.org/Discover/News/uspa-issues-a-100000-to-jeff-huang,A-126055 issued 2026-11-28 (Amelia's license); less deaths and non-US holders
+world_licensed_ever_alive,300000,200000,450000,people,estimate,2026,derived,Active x 2.5 to 4; Germany cumulative/active = 2.3
+women_share_us_active,0.14,0.13,0.15,proportion,published,2023,https://www.uspa.org/LinkClick.aspx?fileticket=NfjLUI_ciRk%3D&portalid=0,From USPA membership records (not survey)
+women_share_world_active,0.15,0.14,0.16,proportion,estimate,2019-2025,see sources.csv,US 14%; UK 16%; Australia 15.5%; Canada 14%; France annual licences 16.5%; Sweden 22% (survey)
+women_share_us_ever,0.12,0.11,0.13,proportion,estimate,1974-2026,https://parachutist.com/Article/skydiving-then-and-now50-years-of-change,USPA 9.5% in 1974 rising to 14% in 2023; earlier cohorts more male
+women_share_world_ever,0.14,0.12,0.16,proportion,estimate,,derived,
+survey_grad_share,0.26,,,proportion,published,2023,https://www.uspa.org/LinkClick.aspx?fileticket=NfjLUI_ciRk%3D&portalid=0,USPA 2023 member survey; graduate degree is one category
+general_grad_share,0.14,,,proportion,published,2022,https://www.census.gov/newsroom/press-releases/2023/educational-attainment-data.html,US adults 25+ with master's professional or doctorate
+response_ratio,1.35,1.2,1.5,ratio,assumption,,,Grad-degree holders' survey response rate relative to others; 0.67 and 2.0 kept as outer scenarios; 3.0 dropped
+base_phd_rate_us_women,0.011,0.009,0.013,proportion,derived,2024,https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/,Census doctorate rate (CPS 1.96% / ACS 1.65%) x PhD share of category for women (~60%)
+base_any_doctorate_rate_us_women,0.035,0.032,0.038,proportion,derived,2024,https://wiareport.com/2025/09/women-continue-to-outpace-men-in-overall-educational-attainment-in-the-united-states/,Doctorate + professional degree; CPS 3.2% / ACS 3.8%
+phd_share_of_census_doctorate_women,0.60,0.54,0.65,proportion,derived,2024,ACS 2024 PUMS occupation classification (reference/python/classify.py),Age 25-54: 0.57 (0.52 to 0.61)
+phd_share_of_census_doctorate_men,0.71,0.66,0.75,proportion,derived,2024,ACS 2024 PUMS occupation classification,
+world_rate_scale_phd,0.9,,,multiplier,assumption,,,World PhD rate among licensed women relative to US
+world_rate_scale_any_doctorate,0.8,,,multiplier,assumption,,,Lower because professional doctorates (MD JD) are mostly a US category
+us_adults_18plus,262000000,,,people,published-approx,2024,,
+world_adults_18plus,5700000000,,,people,estimate,2024,,
+us_women_25plus_cps,118200000,,,people,derived,2024,https://wiareport.com/2025/09/women-continue-to-outpace-men-in-overall-educational-attainment-in-the-united-states/,47397000 / 0.401
+us_women_25plus_acs,121036505,,,people,computed,2024,https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/,Weighted PWGTP
+us_women_doctorate_cps,2313000,,,people,published,2024,https://wiareport.com/2025/09/women-continue-to-outpace-men-in-overall-educational-attainment-in-the-united-states/,
+us_women_professional_cps,1504000,,,people,published,2024,same,
+us_women_doctorate_acs,2000732,,,people,computed,2024,ACS 2024 PUMS,SCHL=24 age 25+
+us_women_professional_acs,2603544,,,people,computed,2024,ACS 2024 PUMS,SCHL=23 age 25+
+us_men_doctorate_acs,2268426,,,people,computed,2024,ACS 2024 PUMS,
+us_men_professional_acs,3000631,,,people,computed,2024,ACS 2024 PUMS,

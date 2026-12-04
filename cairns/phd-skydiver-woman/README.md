@@ -4,9 +4,9 @@ stage: cairn
 kind: rabbit-hole
 started: 2026-12-01
 updated: 2026-12-01
-status: Underway; the deep dive that prompted creating Scree.
-next: Find base rates for each trait and decide how to handle the dependencies between them.
-tags: [probability, base-rates, skydiving]
+status: First estimate done in a claude.ai research session; handoff bundle in this folder.
+next: Rebuild the estimate in R from ACS data and write a short Quarto report (see HANDOFF.md).
+tags: [probability, base-rates, skydiving, acs, census]
 links:
   repo:
   marginalia: []
@@ -21,15 +21,20 @@ How rare is the combination of having a PhD, holding a skydiving license, and be
 
 ## The question
 
-Estimate the joint probability (and the implied head count) of all three traits together, in a defined population (e.g., US adults).
+Estimate the joint probability (and the implied head count) of all three traits together, in the US and worldwide, counting both current license holders and everyone ever licensed, and for both PhDs only and any doctorate.
 
 ## Where it stands
 
-Started. Needs a home, so it became the first entry in Scree.
+A first estimate is done. Roughly 60 to 70 women in the US, and 210 to 250 worldwide, hold a PhD and a currently active skydiving license (about 1 in 4 million US adults). Counting any doctorate (MD, JD and so on), it is roughly 185 to 220 in the US and 600 to 710 worldwide.
+
+The traits are far from independent: women are only 14 to 16% of licensed skydivers, while skydivers hold graduate degrees at about 1.4 to 1.6 times the general rate. ACS microdata also showed only about 60% of women in the Census "doctorate" category are likely PhDs.
+
+- [`HANDOFF.md`](HANDOFF.md): method, findings, corrections and the plan for the R rebuild
+- [`TODO.md`](TODO.md): open threads in full wording
+- [`data/`](data/): model inputs, sources, expected outputs, ACS 2024 extract
+- [`reference/`](reference/): Python scripts, occupation labels, research agent reports
+- Living findings doc: [Women with a doctorate and a skydiving license](https://claude.ai/artifact/JXazcGotwzxGG5V1nuCggx)
 
 ## Open threads
 
-- Pick the reference population and denominator.
-- Find base rates for each trait.
-- The traits are almost certainly not independent (e.g., gender composition differs among PhD holders and among licensed skydivers). Decide how to model that rather than multiplying marginals.
-- Decide whether this turns into a Marginalia write-up, a trail, or both.
+See [`TODO.md`](TODO.md). In short: rebuild in R and write the Quarto report; draft a message to USPA about its member survey; fill research gaps on skydiver education and federation counts; decide whether this becomes a Marginalia write-up, a trail, or both.
