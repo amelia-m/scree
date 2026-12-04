@@ -3,7 +3,7 @@ title: Car shopping cost comparer
 stage: cairn
 kind: gear
 started: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-04
 status: Plan drafted, scope decided and background research done 2026-12-01; no code yet.
 next: Decide the platform and the other open threads, then build the v0 cost engine with tests.
 tags: [cars, personal-finance, loans, leasing, depreciation, calculator]
@@ -191,7 +191,7 @@ What changes the plan, in short:
 Six more agents worked on what needed no decision; their outputs are in [`research/`](research/) and [`fixtures/`](fixtures/).
 
 - **Verification passes** on the five notes: [financing and leasing](research/2026-12-02-verify-financing-leasing.md), [Nebraska](research/2026-12-02-verify-nebraska.md), [depreciation and running costs](research/2026-12-02-verify-depreciation-running.md).
-  They settled many "Unverified" items and list corrections under "Corrections to existing notes"; each original note now carries a banner pointing to them (the corrections are not yet folded into the original text).
+  They settled many "Unverified" items and list corrections under "Corrections to existing notes"; the corrections were folded into the original notes' text on 2026-12-04, each marked "corrected 2026-12-02" or "Follow-up 2026-12-02" beside the old wording's place.
 - **[Gap research](research/2026-12-02-gap-research.md):** a maintenance-by-age model (Argonne, 2021), the dealer-versus-private price gap (a 2019 working paper), Nebraska public charging prices (AAA state average $0.367 per kWh on 2026-12-02), and Nebraska gas price sources (AAA daily, the state energy office weekly and monthly; no API for either).
 - **[Platform memo](research/2026-12-02-platform-memo.md):** recommends a static page built with R and Shinylive, with slow-moving values in a dated settings table; the main cost is a first load of roughly 21 to 69 MB of packages depending on charting choices. The decision stays Amelia's.
 - **[Test fixtures](fixtures/fixtures.md):** 32 worked cases in `fixtures/fixtures.json` that a JavaScript or R test suite can load (loans, the Federal Reserve sample lease, money factor, Nebraska sales tax and yearly fees, depreciation and curve fitting, fuel); each formula group includes a case that fails on a named common mistake. Check with `python3 -I make_fixtures.py check` in that folder.
@@ -213,6 +213,8 @@ The research note named in brackets has the evidence.
 
 - **Platform.** Recommendation: a static web page (plain JavaScript, or R with Shiny compiled to run in the browser via Shinylive) so it can be hosted on GitHub Pages and land in the website's "fun" section.
   The research sharpens the trade-off: EPA and NHTSA lookups work from a static page, but the MarketCheck key, the FRED key (FRED sends no browser-access header) and an EIA key would need a small proxy, or the app ships those values as a dated settings table refreshed by hand.
+  For the EIA key only, the platform memo adds a third route: a scheduled GitHub Actions build holds the key as a repository secret and refreshes a dated price file for the page, so no proxy is needed; in a public repository GitHub disables scheduled workflows after 60 days without activity.
+  It does not fit MarketCheck or FRED, whose terms forbid storing or caching results.
   The alternative is a regular Shiny app, which can hold keys on its server, but needs hosting to share.
 - **MarketCheck free tier.** Whether the 500 free calls a month cover the listing-search and price-prediction endpoints is still unconfirmed in its documentation; only signing up would show it, and that is an account with a third party. [depreciation]
   Amelia, 2026-12-02: set up a free account and find out; the steps are on `TODO.md`.

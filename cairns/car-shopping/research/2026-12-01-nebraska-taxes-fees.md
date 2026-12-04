@@ -1,7 +1,7 @@
 # Research: Nebraska taxes and fees on vehicle purchases and leases
 
 > **Follow-up, 2026-12-02:** a verification pass settled some of this note's "Unverified" items and lists corrections to it in [2026-12-02-verify-nebraska.md](2026-12-02-verify-nebraska.md), under "Corrections to existing notes".
-> Those corrections have not been applied to the text below; read them before relying on a figure here.
+> Those corrections were folded into the text below on 2026-12-04, each marked "corrected 2026-12-02" or "Follow-up 2026-12-02"; the verify file keeps the full evidence (R1 to R14).
 
 Topic 3 of the car shopping cost comparer background research (task contract v1.0, 2026-12-01).
 Researched 2026-12-01 by a Claude Code research agent (Claude Opus 5.5) with WebSearch, WebFetch and, for PDFs and one zip file that WebFetch could not read, a plain download followed by `pdftotext` or `unzip`.
@@ -56,7 +56,7 @@ No Nebraska cap on dealer documentation fees was found; a crowd-sourced site giv
   The occasional-sale exemption excludes "Any sale of a motor vehicle or motorboat, except a sale described in Reg-1-022.02 or Reg-1-022.03", which cover intercompany transfers and business reorganizations only ([316 NAC 1-022](https://law.cornell.edu/regulations/nebraska/316-Neb-Admin-Code-ch-1-SS-022)).
 - An individual seller without a sales tax permit must complete Form 6 for every vehicle sale and give the buyer two signed copies; the buyer pays the tax at registration ([Form 6, Rev. 9-2025](https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/salestax/f_6.pdf), "Individual Without a Sales Tax Permit").
 - The DMV's [Transfer of Ownership page](https://dmv.nebraska.gov/node/465) (undated, footer 2026) says the seller provides "a Bill of Sale or a completed Nebraska Department of Revenue Form 6", the buyer must obtain a title "within 30 days of the date of purchase", with the "$10.00 titling fee".
-- Differences for the model: a private seller charges no document fee and no dealer fees, and reports no tire fee; the trade-in allowance only exists in a sale where a vehicle is "taken in trade at the time of the sale" (Form 6 line 2), which in practice means a dealer (the private-sale case is an inference, see Unverified).
+- Differences for the model: a private seller charges no document fee and no dealer fees, and reports no tire fee; a trade-in allowance also applies between individuals: "When a motor vehicle is traded between individuals, the only valid trade-in allowance that may be used as a deduction when computing the tax base is that given for another motor vehicle, motorboat, or ATV/UTV", and the trade "must occur at the time of the sale" ([Instructions for County Treasurers, Rev. November 2021](https://revenue.nebraska.gov/sites/revenue.nebraska.gov/files/doc/info/6-191.pdf), page 7) (corrected 2026-12-02, [verify file](2026-12-02-verify-nebraska.md); the note had inferred dealer sales only).
 - Gifts and inheritances are exempt where the donor paid tax on the previous transfer (Form 6 exemption 10).
 
 ### 4. How leases are taxed
@@ -73,7 +73,7 @@ From the Department of Revenue information guide [Nebraska Sales Tax on Leased M
 - Buyout: "When a lessee exercises a buy-out option ... sales tax on the buy-out amount must be paid to the county treasurer at the time of registration or within 30 days of the purchase".
 - The regulation ([316 NAC 1-019.04](https://law.cornell.edu/regulations/nebraska/316-Neb-Admin-Code-ch-1-SS-019)) adds that the leased amount "includes any services which are a part of the lease and any amount for which credit is given to the lessee".
 - The registration fee for leased passenger vehicles is the same $15 as for owned ones ([DMV Registration Fees and Taxes](https://dmv.nebraska.gov/node/514)), and the [DMV Vehicle Registration page](https://dmv.nebraska.gov/node/435) asks for the signed lease agreement when registering a leased vehicle.
-  Who pays the yearly motor vehicle tax on a leased car (lessee directly or through the lease) was not stated in any source opened (see Unverified).
+  Who pays the yearly motor vehicle tax on a leased car: the lessee, at the county treasurer, with the registration (DMV Registration Manual page 2-16, "Leased Vehicles"; 60-395 gives the refund to "the registered owner or lessee"); so the app models it as paid by the lessee, not taxed as part of the lease payment (Follow-up 2026-12-02, [verify file](2026-12-02-verify-nebraska.md), R4).
 
 ### 5. Yearly motor vehicle tax (by value and age)
 
@@ -82,11 +82,11 @@ From the Department of Revenue information guide [Nebraska Sales Tax on Leased M
 - Base tax for automobiles by "Value when new" (60-3,187(3)(a)): up to $3,999, $25; $4,000 to $5,999, $35; $6,000 to $7,999, $45; $8,000 to $9,999, $60; $10,000 to $11,999, $100; then $40 more for each further $2,000 band ($12,000 to $13,999, $140; $20,000 to $21,999, $300; $30,000 to $31,999, $500; $40,000 to $41,999, $700; $50,000 to $51,999, $900; $60,000 to $61,999, $1,100; $98,000 to $99,999, $1,860); $100,000 and over, $1,900.
   The full 50-row table is in the statute; the $40 step was checked against every row returned.
 - Age fractions (60-3,187(2)): year 1, 1.00; 2, 0.90; 3, 0.80; 4, 0.70; 5, 0.60; 6, 0.51; 7, 0.42; 8, 0.33; 9, 0.24; 10 and 11, 0.15; 12 and 13, 0.07; 14 and older, 0.00.
-- Age is by model year: "Current model year vehicles are designated as first-year motor vehicles for purposes of the schedules" (60-3,187(5)); a vehicle newer than the current model year has its own rule in (6), not read in full.
+- Age is by model year: "Current model year vehicles are designated as first-year motor vehicles for purposes of the schedules" (60-3,187(5)); a vehicle newer than the current model year pays the initial (first-year) tax in its first registration period and 95% of it in the second (60-3,187(6)), and the initial motor vehicle fee for six registration periods (60-3,190(9)) (corrected 2026-12-02, [verify file](2026-12-02-verify-nebraska.md), R8).
 - A vehicle with a previous salvage brand has the tax "reduced by twenty-five percent" (60-3,187(8)).
-- Exemptions include one personal vehicle of a qualifying disabled veteran ([Neb. Rev. Stat. 60-3,185](https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C185), last amended Laws 2025, LB650; what LB650 changed was not identified).
+- Exemptions include one personal vehicle of a qualifying disabled veteran ([Neb. Rev. Stat. 60-3,185](https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C185), last amended Laws 2025, LB650, operative January 1, 2026, which widened "disabled veteran" to the federal definition in 5 U.S.C. 2108 (through 77-202.23), so more veterans qualify for the one-vehicle exemption from the tax and fee (corrected 2026-12-02, [verify file](2026-12-02-verify-nebraska.md), R10)).
 - The DMV's 2025 report says about 1,053,810 of about 2,520,030 registered vehicles were 14 or older and paid $0.00 motor vehicle tax ([DMV 2025 Motor Vehicle Taxes](https://dmv.nebraska.gov/sites/default/files/doc/data/MV-Revenue/2025_MV_Taxes%26Fees.pdf)).
-- No proration for partial years appears in [60-3,186](https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C186); whether first registrations are prorated elsewhere was not found.
+- No proration for partial years appears in [60-3,186](https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C186); there is no proration on purchase either: a new 12-month registration period starts at registration (60-3,184(5)), and the seller, not the buyer, gets a refund or trade-in credit for the unexpired whole months (60-395) (Follow-up 2026-12-02, [verify file](2026-12-02-verify-nebraska.md), R8).
 
 ### 6. Motor vehicle fee, registration, title, plate and other fees
 
@@ -97,7 +97,7 @@ From the Department of Revenue information guide [Nebraska Sales Tax on Leased M
 - Per-registration fund fees on the same page: $0.50 Emergency Medical System Operation Fund, $2.00 DMV Cash Fund, $1.50 State Recreation Road Fund, $1.50 County General Fund ($5.00 if non-resident).
   These sum to $5.50 (computed here, not stated by the DMV).
 - Plate fee: "$4.10 - Plate Fee per plate assessed whenever new, duplicate or replacement plates are issued" ([DMV Registration Fees and Taxes](https://dmv.nebraska.gov/node/514)).
-  How many plates a passenger car gets, and how often plates are reissued, was not checked.
+  Plates: two per car through 2028 and one from January 1, 2029 (60-3,100); reissued every six years from 2005, so 2023 and 2029 are issue years (60-3,101) (Follow-up 2026-12-02, [verify file](2026-12-02-verify-nebraska.md), R14).
 - Title fee: $10.00 for a county-issued title ([Neb. Rev. Stat. 60-154](https://nebraskalegislature.gov/laws/statutes.php?statute=60-154), last amended Laws 2017, LB263; also the [DMV Transfer of Ownership page](https://dmv.nebraska.gov/node/465)).
 - Lien notation: $7 when a loan is recorded on the title ([Neb. Rev. Stat. 60-155](https://nebraskalegislature.gov/laws/statutes.php?statute=60-155), last amended Laws 2017, LB263).
 - Wheel tax: "Wheel Tax is charged annually by several cities ranging from $10 to $370" ([DMV 2025 report](https://dmv.nebraska.gov/sites/default/files/doc/data/MV-Revenue/2025_MV_Taxes%26Fees.pdf)).
@@ -130,7 +130,7 @@ From the Department of Revenue information guide [Nebraska Sales Tax on Leased M
   Add an input flag for whether a rebate is assigned at sale (reduces the base) or paid later (does not).
   Treat the doc fee, dealer prep, destination and any service contract or GAP rolled into the deal as taxable add-ons; title and lien fees are not taxed.
 - **Trade-in** (finding 2): reduce the taxable base only for an owned vehicle traded to the seller; never for a leased car being returned. Show the tax saving of a dealer trade-in as a line, since it is the main reason a dealer trade can beat a private sale.
-- **Private-party purchases** (finding 3): same sales tax, no doc fee and no tire fee, no trade-in credit. The seller-type input from the README changes fees, not the tax rate.
+- **Private-party purchases** (finding 3): same sales tax, no doc fee and no tire fee; a trade-in counts when one vehicle is swapped for another at the time of sale (corrected 2026-12-02; was "no trade-in credit"). The seller-type input from the README changes fees, not the tax rate.
 - **Lease tax** (finding 4): tax each monthly payment at state plus local rate, and tax the cap cost reduction or other amount due at signing as well. Add the buyout as a taxable purchase at lease end in the buy-versus-lease comparison. Note in the UI that a lessor using the lessor's option builds the tax into its price instead.
 - **Yearly ownership costs** (findings 5, 6, 7): compute for each year `MV tax = base_tax(MSRP band) * age_factor(year)` plus `MV fee = band_fee(MSRP) * fee_factor(year)` (fee_factor is 1 for the $5 band under $20,000 MSRP) plus $15 registration plus $5.50 fund fees plus the city wheel tax plus the alternative fuel fee ($150 EV, $75 plug-in hybrid, $0 otherwise).
   The input is **MSRP when new**, not the price paid, so a used car needs its original MSRP and model year; age counts from model year, with the current model year as year 1.
@@ -143,19 +143,33 @@ From the Department of Revenue information guide [Nebraska Sales Tax on Leased M
 ## Unverified
 
 - Omaha's wheel tax amount: secondary sites say $50 a year, one calculator says $100 for Douglas County; not opened or confirmed. Check: the City of Omaha or Douglas County Treasurer's own pages, or a call to the treasurer.
+  Follow-up 2026-12-02 (R1): still open; the Douglas County Treasurer site returned 403; only a 2019 newspaper report of $50 was opened.
 - Whether Lincoln's $74 wheel tax applies the same to every vehicle type, and whether it is current for 2027 renewals: the city page is undated. Check: Lincoln Municipal Code chapter 3.20 or the wheel tax fact sheet.
+  Follow-up 2026-12-02 (R2): partly settled; the city page and its 2023 fact sheet both say $74 a year for a car; the per-type schedule (code 3.20.230) loads by JavaScript and was not read.
 - Which other cities levy a wheel tax and how much (the DMV gives only the $10 to $370 range). Check: the DMV or each county treasurer; no consolidated list was found.
+  Follow-up 2026-12-02 (R3): still open; the DMV's 2025 report still gives only the $10 to $370 range.
 - Who pays the yearly motor vehicle tax and fee on a leased car (the lessee directly at registration, or the lessor through the lease payment): inferred, not stated. Check: the DMV County Treasurer's Registration Manual section on leased vehicles, or a call to the DMV at the number on its registration page.
+  Follow-up 2026-12-02 (R4): settled; the lessee pays at registration (see finding above).
 - Whether a trade-in of an owned car reduces the taxable amount of a new lease in Nebraska: Form 6 line 2 implies a trade-in allowance can apply "on the purchase or lease of another motor vehicle" but no source says how it reduces lease tax. Check: Department of Revenue, 800-742-7474, or the Instructions for County Treasurers Guide named on Form 6.
+  Follow-up 2026-12-02 (R5): partly settled; 316 NAC 1-019.04 taxes "any amount for which credit is given to the lessee by the lessor", which points to trade-in equity being taxed like a down payment on a lease (inference; Department confirmation still needed).
 - Whether cap cost reductions paid by a manufacturer lease incentive (as opposed to cash from the lessee) are taxable: the guide taxes "down payments, initial payments" but does not mention manufacturer incentives. Check: Department of Revenue.
+  Follow-up 2026-12-02 (R6): still open; a Department-only question.
 - Whether the lease guide (June 2014) is still current: it says it is binding until amended and no newer version was found. Check: the Department's information guide list.
+  Follow-up 2026-12-02 (R7): settled; the Department's guide list still names it ("Leased Motor Vehicles (10/2014)"; the PDF itself says June 2014).
 - Whether the motor vehicle tax is prorated for a vehicle registered partway through a registration year, and how a mid-year purchase of a used car interacts with the previous owner's paid registration. Check: the DMV Registration Manual or the eDMV estimator.
+  Follow-up 2026-12-02 (R8): settled; no proration on purchase, the seller gets the unexpired months back (see finding above).
 - What "Value when new" includes (base MSRP only, or with options and destination): the DMV says MSRP; the statute does not define it on the page read. Check: Nebraska Revised Statute 60-3,184 or the Registration Manual.
+  Follow-up 2026-12-02 (R9): settled by 60-3,188(2): MSRP "with standard equipment and not including transportation or delivery cost", so the input is base MSRP for the trim, without options or destination.
 - What LB650 (2025) changed in 60-3,185. Check: the LB650 slip law.
+  Follow-up 2026-12-02 (R10): settled; see the exemptions finding above.
 - Whether vehicles registered inside a Good Life District see any different sales tax rate: the rate file lists districts with a 5.5% state rate (2.75% for one opted-in retailer district), and vehicle sales tax follows the registration address, so this is assumed irrelevant. Check: Department of Revenue.
+  Follow-up 2026-12-02 (R11): settled; the state rate is 5.5% everywhere since October 1, 2025, except one class of opted-in "Avenue One" retailers at 2.75%; whether a car dealer could be one was not checked.
 - The 2.5% maximum local rate quoted by the DMV versus a highest current city rate of 2.0% in the Q4 2026 file: whether statute allows 2.5% for some cities was not checked. Check: Neb. Rev. Stat. 77-27,142.
+  Follow-up 2026-12-02 (R12): settled; cities are capped at 2.0% (Omaha 1.5%); only a 2.0% city plus a county "qualified judgment" tax of 0.5% (77-6403, terminating January 1, 2027) could reach 2.5%, and none is in force.
+  The January 1, 2027 rate table is out: Eagle and Hay Springs go to 1.5%, and Winside is new at 1.0%.
 - Resolved 2026-12-01 by the integrating session's check: the raw statute page for 60-3,191 reads "Effective Date: July 18, 2026" (the page says effective date, not operative date).
 - The number of plates issued for a passenger car and how often they are replaced. Check: the DMV plate pages.
+  Follow-up 2026-12-02 (R14): settled; see the plates finding above.
 
 ## Blocked or unread
 

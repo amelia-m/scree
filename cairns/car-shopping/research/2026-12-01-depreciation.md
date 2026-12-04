@@ -1,7 +1,7 @@
 # Research: depreciation (topic 4)
 
 > **Follow-up, 2026-12-02:** a verification pass settled some of this note's "Unverified" items and lists corrections to it in [2026-12-02-verify-depreciation-running.md](2026-12-02-verify-depreciation-running.md), under "Corrections to existing notes", and a new answer in [2026-12-02-gap-research.md](2026-12-02-gap-research.md).
-> Those corrections have not been applied to the text below; read them before relying on a figure here.
+> Those corrections were folded into the text below on 2026-12-04, each marked "corrected 2026-12-02" or "Follow-up 2026-12-02"; the source files keep the full evidence.
 
 Car shopping cost comparer, background research under task contract v1.0 (2026-12-01).
 Researched 2026-12-01 by a Claude Code research agent (Claude Opus 5.5) with WebSearch and WebFetch.
@@ -36,7 +36,8 @@ MarketCheck's price-prediction endpoint needs a VIN, mileage, dealer type and lo
 - AAA's 2025 Your Driving Costs puts depreciation at "$4,334 loss in value/year", "Based on the difference between new-vehicle purchase price & estimated trade-in value at the end of five years & 75,000 miles", with a sales-weighted average MSRP of $38,938 ([AAA fact sheet, September 2025](https://newsroom.aaa.com/wp-content/uploads/2025/09/UPDATE-AAA-Fact-Sheet-Your-Driving-Cost-9.2025-1.pdf)).
   That is about 55.7% of MSRP over five years (my arithmetic: 5 x $4,334 / $38,938).
 - AAA's 2026 release says "Vehicles lost a weighted average of $4,422 per year from price of purchase to resale" and "The sales-weighted average MSRP of new vehicles this year is $39,376" ([AAA Mountain West Group press release, 2026-09-15](https://mwg.aaa.com/news/press-release/september-15-2026)).
-  The release text did not state the period and mileage; news coverage says AAA warned 2026 is not directly comparable with 2025 (snippet only, not opened).
+  AAA's 2026 study is over five years and 75,000 miles ([AAA fact sheet 2026](https://newsroom.aaa.com/wp-content/uploads/2026/09/AAA_YDC-Fact-Sheet_2026.pdf)), and AAA's national release says "Methodology updates make this year's results not directly comparable with last year's estimate", because 2026 folds EVs and hybrids into the standard categories ([AAA newsroom, 2026-09-15](https://newsroom.aaa.com/2026/09/aaa-new-vehicle-ownership-costs-hit-12863-annually/)) (corrected 2026-12-02, [verify file](2026-12-02-verify-depreciation-running.md); was snippet only).
+  On the same basis as 2025, that is 56.2% of MSRP over five years (5 x $4,422 / $39,376).
 - iSeeCars reports average five-year depreciation of 41.8% in its 2026 study (950,000 five-year-old cars sold March 2025 to February 2026, MSRPs inflation-adjusted to 2026 dollars, depreciation modelled as the difference between average MSRP and average used asking price), against 45.6% in 2025, 38.8% in 2023 and 49.6% in 2019 ([iSeeCars, cars that hold their value study, undated, data to February 2026](https://www.iseecars.com/cars-that-hold-their-value-study)).
   Secondary (a listings site); the page has no publication date.
 - **Conflict, not averaged:** five-year depreciation is 41.8% (iSeeCars 2026, asking price against inflation-adjusted MSRP), 35.2% (AutoFinder 2026, asking price against base MSRP), about 55% (Experian and KBB), about 55.7% (AAA 2025, trade-in against purchase price) and 55.3% (BLS 1996 to 2022, same-vehicle purchase prices).
@@ -67,8 +68,9 @@ MarketCheck's price-prediction endpoint needs a VIN, mileage, dealer type and lo
 - AutoFinder found no consistent price cliff at 50,000, 75,000 or 100,000 miles (differences of 0.8% to 6.9% across 15 comparisons), and for four-year-old vehicles median prices fell about $300 to $1,400 per 10,000 miles; "it behaved more like a slope than a trapdoor" ([AutoFinder, 2026-10-06](https://autofinder.com/articles/trade-in-market-and-vehicle-depreciation-data-2026)).
 - Lacetera, Pope and Sydnor, using over 22 million wholesale used-car transactions, find sharp price drops at 10,000-mile odometer thresholds and smaller ones at 1,000-mile thresholds, which they attribute to left-digit bias ([NBER Working Paper 17030, May 2011](https://www.nber.org/papers/w17030)).
   The non-technical summary on that page says cars at 79,900 to 79,999 miles sell for "approximately $210 more" than those just past 80,000; the dollar figure comes from the summary, not the abstract.
-  Old data (2011); it bears on whether the app should model mileage as smooth (it can) and on a buyer tip, not on the default.
-- Condition: Kelley Blue Book values used cars at four condition levels (Fair, Good, Very Good, Excellent) and its trade-in value assumes the car is taken in as is (snippet only, not opened; KBB's FAQ and dealer definitions pages were found but not opened).
+  Old data (wholesale auctions January 2002 to September 2008; paper May 2011); drops are about $150 to $200 at 10,000-mile thresholds and about $20 at 1,000-mile thresholds ([NBER w17030 PDF](https://www.nber.org/system/files/working_papers/w17030/w17030.pdf); corrected 2026-12-02, [verify file](2026-12-02-verify-depreciation-running.md)); it bears on whether the app should model mileage as smooth (it can) and on a buyer tip, not on the default.
+- Condition: Kelley Blue Book values used cars at four condition levels (Fair, Good, Very Good, Excellent) (snippet only, not opened; kbb.com refused the verify agent).
+  KBB's value definitions call the Private Party Value "an 'as is' value that does not include any warranties", and say the trade-in value assumes "an accurate appraisal of condition" and "will likely be less than" the Private Party Value ([KBB B2B definitions](https://b2b.kbb.com/kbb-vehicle-values/definitions-of-our-values)) (corrected 2026-12-02, [verify file](2026-12-02-verify-depreciation-running.md); the note had put "as is" on the trade-in value).
   A percentage difference between condition grades: not found (searched "Kelley Blue Book condition excellent very good good fair price difference percent trade-in value").
 
 ### Does a first-drop-then-constant-rate curve fit, or is there a better simple form?
@@ -109,7 +111,7 @@ The iSeeCars study gives only the five-year point, so it cannot separate `d1` fr
   Best source for the curve's shape.
 - **iSeeCars five-year study** ([page](https://www.iseecars.com/cars-that-hold-their-value-study)): segment figures (overall, hybrid, EV, SUV, truck, SUV size classes) and model lists, current (data to February 2026), repeated yearly; secondary and undated, five-year point only.
 - **AAA Your Driving Costs** ([2025 brochure](https://newsroom.aaa.com/wp-content/uploads/2025/09/AAA-Brochure-Your-Driving-Cost-9.2025.pdf)): nine categories including hybrid and EV, dollars per year over 5 years and 75,000 miles, with a mileage adjustment; yearly since 1950 per AAA; data from Vincentric LLC by a proprietary method ([fact sheet](https://newsroom.aaa.com/wp-content/uploads/2025/09/UPDATE-AAA-Fact-Sheet-Your-Driving-Cost-9.2025-1.pdf)).
-  The 2026 category breakdown was not found on an AAA page.
+  The [2026 brochure](https://newsroom.aaa.com/wp-content/uploads/2026/09/8-YDC-Brochure_2026-1.pdf) gives seven categories (EVs and hybrids folded in, with a separate EV, gas and hybrid comparison for four categories) and a mileage adjustment of $419 below and $484 above 15,000 miles a year (weighted average) (corrected 2026-12-02, [verify file](2026-12-02-verify-depreciation-running.md); the table is there under running-costs item 8).
 - **AutoFinder 2026** ([article](https://autofinder.com/articles/trade-in-market-and-vehicle-depreciation-data-2026)): ages 1 to 5 and body-style and fuel splits at age 3; secondary, one snapshot.
 - **Cox Automotive Manheim index** ([October 2026](https://www.coxautoinc.com/insights/manheim-used-vehicle-value-index-october-2026-trends/)): monthly wholesale trend by segment; useful to show direction, not for a defaults table.
 
@@ -137,6 +139,7 @@ The iSeeCars study gives only the five-year point, so it cannot separate `d1` fr
 4. **State the price basis in the app.** The sources differ because they measure trade-in, asking retail or transaction prices; resale at the end of a holding period is usually a trade-in or private sale, so an asking-price curve (iSeeCars, AutoFinder, MarketCheck listings) overstates what the owner gets.
    Add an input or a fixed haircut for "asking to trade-in"; no source found gives its size (see Deferred and open questions).
 5. **Mileage adjustment:** model it linearly, about 7.6 to 8.8 cents per mile away from 15,000 miles a year as a default from AAA 2025 (Findings: mileage), editable.
+   Follow-up 2026-12-02: the AAA 2026 equivalent is about 8.4 to 9.7 cents per mile ($419 and $484 over 5,000 miles; [verify file](2026-12-02-verify-depreciation-running.md)).
    AutoFinder's "slope, not a trapdoor" finding supports linear over stepped.
    The README's formula needs the reference mileage stated (AAA uses 15,000 a year).
 6. **Condition:** no cited default exists; offer a user percentage adjustment, default 0 (Findings: condition).
@@ -152,33 +155,45 @@ The iSeeCars study gives only the five-year point, so it cannot separate `d1` fr
 
 ## Unverified
 
-- AAA's 2026 study uses 5 years and 75,000 miles and AAA warned it is not comparable with 2025: seen in search snippets only; settle by opening the 2026 AAA fact sheet or brochure (not found on newsroom.aaa.com in search) or the [Jalopnik](https://www.jalopnik.com/2304519/aaa-costs-how-much-own-car-2026/) or [carriermanagement](https://www.carriermanagement.com/news/2026/09/15/291952.htm) coverage.
+- Settled 2026-12-02 (verify item 1; finding corrected above): AAA's 2026 study uses 5 years and 75,000 miles and AAA warned it is not comparable with 2025: seen in search snippets only; settle by opening the 2026 AAA fact sheet or brochure (not found on newsroom.aaa.com in search) or the [Jalopnik](https://www.jalopnik.com/2304519/aaa-costs-how-much-own-car-2026/) or [carriermanagement](https://www.carriermanagement.com/news/2026/09/15/291952.htm) coverage.
 - AAA 2026 small sedans depreciate "$2,745 per year": snippet only; settle with the 2026 AAA brochure.
+  Follow-up 2026-12-02 (item 2): settled from the 2026 brochure; all seven categories range from $2,745 (small sedan) to $6,248 (half-ton pickup), weighted average $4,422.
 - KBB says EVs drop "35%-40%" in the first year: snippet only, not on the KBB depreciation page opened; settle by finding and opening the KBB EV depreciation page.
+  Follow-up 2026-12-02 (item 3): still open; both KBB pages returned 403.
 - The 1,000-mile threshold drops and the $150 to $200 per 10,000-mile threshold figures in Lacetera, Pope and Sydnor: the dollar range came from a snippet of the full paper; settle by opening the NBER PDF.
+  Follow-up 2026-12-02 (item 4): settled from the full paper; finding corrected above.
 - A rule of thumb of about 0.5% to 1% of value per 1,000 miles (forcar.org 0.562%, UK sites 1%): snippet only, secondary and partly UK; settle by opening forcar.org and checking its method.
-- KBB's four condition grades and the as-is trade-in assumption: snippet only; settle by opening [KBB values FAQ](https://kbb.com/faq/values/) and [KBB dealer definitions](https://b2b.kbb.com/kbb-vehicle-values/definitions-of-our-values).
+  Follow-up 2026-12-02 (item 5): still open; forcar.org returned 403.
+  AAA 2026's mileage adjustment is a primary alternative in dollars.
+- KBB's four condition grades and the as-is trade-in assumption: snippet only (Follow-up 2026-12-02, item 6: the as-is part was wrong and is corrected above; the four grades are still snippet only); settle by opening [KBB values FAQ](https://kbb.com/faq/values/) and [KBB dealer definitions](https://b2b.kbb.com/kbb-vehicle-values/definitions-of-our-values).
 - MarketCheck's first-party endpoints are callable on a free key: inference from the single stated exclusion; settle by signing up (Amelia's decision) or asking MarketCheck support.
+  Follow-up 2026-12-02 (item 7): still open; Amelia decided 2026-12-02 to set up a free account (TODO.md).
 - Interpretation of the BLS chart's "age 0" row as depreciation over the first year of ownership: inferred from the column label "Depreciation rate for new automobiles"; settle by reading the parent Monthly Labor Review article.
-- From memory, not checked: that BEA uses a geometric rate for consumer autos in its fixed asset accounts, and older academic work (Wykoff 1970, Storchmann 2004) on non-constant car depreciation; settle by opening the BEA "Fixed Assets and Consumer Durable Goods" methodology and those papers.
+  Follow-up 2026-12-02 (item 8): still open; bls.gov returned 403.
+  A search snippet says the article reports 23.9% "for age 0" as the steepest first-year drop (not opened).
+- Corrected 2026-12-02 ([verify file](2026-12-02-verify-depreciation-running.md), item 9): BEA does not use a geometric rate for autos: it uses an empirical profile from new-car prices and NADA wholesale trade-in prices ([BEA Fixed Assets 1925-97 methodology, 2003](https://www.bea.gov/sites/default/files/methodologies/Fixed-Assets-1925-97.pdf); [BEA depreciation rates table, 2013](https://apps.bea.gov/national/pdf/BEA_depreciation_rates.pdf), footnote 12); that profile is for a cohort, not one car's resale curve.
+  Wykoff (1970, Review of Economics and Statistics 52(2)) and Storchmann (2004, Transportation 31(4)) exist; their findings were not read.
+  (Was, from memory: "that BEA uses a geometric rate for consumer autos in its fixed asset accounts".)
 
 ## Blocked or unread
 
 - https://edmunds.com/about/press/edmunds-report-reveals-a-car-with-100000-miles-is-more-valuable-than-shoppers-think.html returned HTTP 403; it may have had US mileage-band price differences for the mileage adjustment. Not retried.
 - The BLS Monthly Labor Review 2024 article behind the chart: not found by search; it holds the method and the meaning of each age row. Try the MLR 2024 archive on bls.gov.
 - https://www.bls.gov/cex/cho_consumption_symposium.pdf and https://www.bls.gov/cex/research_papers/pdf/cho-smith-flow-of-services-from-owned-vehicles-in-consumer-expenditure-interview-surveys.pdf: not opened; they compare constant geometric with non-parametric depreciation, directly on the curve-form question.
-- https://www.nber.org/system/files/working_papers/w17030/w17030.pdf: full paper not opened; dollar sizes of mileage-threshold drops.
+- https://www.nber.org/system/files/working_papers/w17030/w17030.pdf: full paper not opened; dollar sizes of mileage-threshold drops (opened by the verify pass 2026-12-02).
 - https://whitman.edu/documents/academics/majors/economics/Working%20Paper%20Contents/WP_01.pdf: not opened; vintage-price depreciation schedules.
 - https://www.bea.gov/sites/default/files/papers/Sliker%20Windstar%20Depreciation%20WP.pdf: not opened; BEA working paper on van depreciation from auction data.
 - https://www.iseecars.com/resale-value/luxury-cars and https://www.iseecars.com/resale-value/sedans: not opened; may give luxury and sedan averages.
 - Cox Automotive Q2 and Q3 2026 Manheim call decks (for example https://www.coxautoinc.com/wp-content/uploads/2026/07/Q2-2026-Manheim-Used-Vehicle-Value-Index-Call-Presentation.pdf): not opened; may show retention by age and segment.
 - https://developers.marketcheck.com/terms: not reopened (the README records it as read 2026-12-01).
+  Follow-up 2026-12-02: re-read in raw text by the [platform memo](2026-12-02-platform-memo.md) (page "Last updated Oct 20, 2026"); it confirms the key-secrecy and no-caching points and adds that a "CDN cache" and any "derivative database" are also prohibited (sections 5.1.4 and 7.1).
 - Black Book, J.D. Power (NADA) and Edmunds residual or depreciation publications: not searched beyond the above.
 
 ## Deferred and open questions
 
 - **Which price basis should the depreciation defaults use: trade-in, private-party sale or dealer asking price?** The sources differ by up to 20 points at five years largely because of this. Amelia decides; it also affects how MarketCheck listing medians are used.
-- **How large a haircut converts an asking-price curve to an expected trade-in or private-sale value?** Not researched; no source found. Amelia decides whether to research it further or leave it as a user input.
+- **How large a haircut converts an asking-price curve to an expected trade-in or private-sale value?** Not researched; no source found.
+  Follow-up 2026-12-02 ([gap research](2026-12-02-gap-research.md)): partly found; dealer transaction prices exceeded private-party prices for observationally identical cars by $3,500 to $4,000 at age 6 (about 29% to 33% of the dealer price) and by a ratio of about 2 at age 10 (Pennsylvania, 2007 to 2014; [Biglaiser, Li, Murry and Zhou 2019](https://economics.sas.upenn.edu/system/files/2019-04/S19_IO_Murry.pdf)); no primary source found for the trade-in to private-party gap or for asking versus transaction price. Amelia decides whether to research it further or leave it as a user input.
 - **Should the curve get a third parameter (a slower rate after a break age) for holding periods of 7 to 10 years?** The README lists 7 and 10 years as comparison horizons and the BLS data slows after age 6. Amelia decides.
 - **Which band to adopt as slower, typical and faster for the overall default** (Implications item 2 is a suggestion only). Amelia decides.
 - **Sedan and luxury segment defaults:** no percentage average was found from a single source. Amelia decides whether to fill them from AAA dollars, AutoFinder ratios, a further search of iSeeCars resale pages, or leave them to the overall curve.

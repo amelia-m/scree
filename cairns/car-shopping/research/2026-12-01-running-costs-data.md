@@ -1,7 +1,7 @@
 # Running costs and data feeds (topic 5)
 
 > **Follow-up, 2026-12-02:** a verification pass settled some of this note's "Unverified" items and lists corrections to it in [2026-12-02-verify-depreciation-running.md](2026-12-02-verify-depreciation-running.md), under "Corrections to existing notes", and new answers to its "not found" items in [2026-12-02-gap-research.md](2026-12-02-gap-research.md).
-> Those corrections have not been applied to the text below; read them before relying on a figure here.
+> Those corrections were folded into the text below on 2026-12-04, each marked "corrected 2026-12-02" or "Follow-up 2026-12-02"; the source files keep the full evidence.
 
 Research for `cairns/car-shopping/README.md`, done 2026-12-01 by a Claude Code research agent (Claude Opus 5.5).
 CORS was checked by sending a request with an `Origin: https://example.github.io` header from the session's shell and reading the `access-control-allow-origin` response header; a browser was not used.
@@ -28,6 +28,7 @@ NAIC's latest state table puts Nebraska's 2024 average auto insurance expenditur
   The page mentions no key, registration, rate limit or terms of use (read 2026-12-01).
 - **Browser access (CORS).**
   Calls to [`/ws/rest/vehicle/menu/year`](https://www.fueleconomy.gov/ws/rest/vehicle/menu/year) and [`/ws/rest/fuelprices`](https://www.fueleconomy.gov/ws/rest/fuelprices) with an `Accept: application/json` header returned `content-type: application/json` and `access-control-allow-origin: *` (checked 2026-12-01).
+  Follow-up 2026-12-02 ([platform memo](2026-12-02-platform-memo.md)): without that header the service returns XML, which matters for webR, which cannot set request headers.
   The bulk file [`vehicles.csv.zip`](https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip) returned no CORS header (2.2 MB, last-modified 2026-11-20), so it is for a build step, not a browser fetch.
 - **Fields.**
   The field list on the [web services page](https://www.fueleconomy.gov/feg/ws/index.shtml) defines `city08`, `highway08` and `comb08` as city, highway and combined MPG for fuel type 1 (MPGe for electric and CNG vehicles, footnote 11), `cityE`, `highwayE` and `combE` as electricity consumption "in kWh/100 miles", `cityUF` and `combinedUF` as the EPA utility factor ("share of electricity") for PHEVs, `combA08` as combined MPG on fuel type 2, and `fuelCost08` as annual fuel cost.
@@ -39,14 +40,14 @@ NAIC's latest state table puts Nebraska's 2024 average auto insurance expenditur
   [`/ws/rest/fuelprices`](https://www.fueleconomy.gov/ws/rest/fuelprices) returned national prices including `"regular":"3.64"` and `"electric":"0.15"` on 2026-12-01; the regular figure matches EIA's U.S. average for the week of 2026-11-23 (3.642, see section 2), so it lags EIA by about a week.
 - **Download formats.**
   The [download page](https://www.fueleconomy.gov/feg/download.shtml) offers datasets for all model years 1984 to 2026 (updated Friday November 20 2026) as zipped CSV, unzipped CSV and zipped XML, documented on the web services page, plus per-year zip files back to 1978 (CSV or Excel inside).
-  The page notes that "MPGe and kWh/100 mile estimates for plug-in vehicles include losses that occur during charging" (WebFetch summary; wording not checked in raw text).
+  The page notes that "MPGe and kWh/100 mile estimates for plug-in vehicles include losses that occur during charging" (raw text checked 2026-12-02).
 
 ### 2. EIA gasoline prices (Midwest or Nebraska)
 
 - The [Gasoline and Diesel Fuel Update](https://www.eia.gov/petroleum/gasdiesel/) (release 2026-12-01, next 2026-12-08) shows regular gasoline for the Midwest (PADD2) at $3.604 (2026-11-16), $3.380 (2026-11-23) and $3.187 (2026-11-30) per gallon, up $0.447 from a year ago (the page's "change from year ago" column; the week-ago column reads -0.193, matching the fall from $3.380); U.S. at $3.505 for 2026-11-30.
 - The state rows on that page are California, Colorado, Florida, Massachusetts, Minnesota, New York, Ohio, Texas and Washington; Nebraska has no weekly series there (read 2026-12-01).
 - A full-history Excel file for Midwest regular gasoline exists at [EMM_EPMR_PTE_R20_DPGw.xls](https://www.eia.gov/dnav/pet/hist_xls/EMM_EPMR_PTE_R20_DPGw.xls) (last-modified 2026-12-01); it sent no CORS header.
-  The file name was inferred from EIA's series naming and confirmed to exist; its contents were not opened.
+  The file name was inferred from EIA's series naming and confirmed to exist; its contents were checked 2026-12-02: "Weekly Midwest Regular All Formulations Retail Gasoline Prices (Dollars per Gallon)", weekly values from 1992-05-11 to 2026-11-30, matching the figures above ([verify file](2026-12-02-verify-depreciation-running.md), item 6).
 
 ### 3. EIA residential electricity price for Nebraska
 
@@ -87,9 +88,9 @@ NAIC's latest state table puts Nebraska's 2024 average auto insurance expenditur
   | 2026 Q2 | 7.14 | 6.97 |
   | 2026 Q3 (preliminary; August value) | 7.54 | 7.17 |
 
-  Finance company new-car loans: 6.3% rate, 67-month maturity, $41,705 amount financed in 2026 Q2; the footnote says the finance company new car loan series "are discontinued" (WebFetch summary of footnote 6), and Q3 shows n.a.
+  Finance company new-car loans: 6.3% rate, 67-month maturity, $41,705 amount financed in 2026 Q2; the footnote says "The series of finance company new car loan terms included in previous releases are discontinued. They remain available from the Data Download Program" (raw text checked 2026-12-02), and Q3 shows n.a.
   The table has no used-car rate series.
-  Per the WebFetch summary, bank rates are sampled in the first week of the middle month of each quarter, so only February, May, August and November carry values, and the release is "generally issued on the fifth business day of each month".
+  Bank rates are "simple unweighted averages of each bank's most common rate charged during the first calendar week of the middle month of each quarter" (raw text checked 2026-12-02), so only February, May, August and November carry values, and the release is "generally issued on the fifth business day of each month".
 - **FRED series.**
   [RIFLPBCIANM72NM](https://fred.stlouisfed.org/series/RIFLPBCIANM72NM) ("Finance Rate on Consumer Installment Loans at Commercial Banks, New Autos 72 Month Loan", monthly, percent, not seasonally adjusted; updated 2026-10-07, next release 2026-12-07) shows 7.17 for August 2026.
   The FRED graph CSV for [RIFLPBCIANM60NM](https://fred.stlouisfed.org/graph/fredgraph.csv?id=RIFLPBCIANM60NM) ends at 7.54 (2026-08-01) and for RIFLPBCIANM72NM at 7.17, matching G.19.
@@ -102,6 +103,7 @@ NAIC's latest state table puts Nebraska's 2024 average auto insurance expenditur
 - **FRED terms.**
   The [FRED legal page](https://fred.stlouisfed.org/legal/) (no date shown) forbids using the API "in connection with storing, caching, or archiving any portion of the FRED® Services or FRED® Content" and wholesale downloading, requires the notice "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.", asks users to notify the Bank of unauthorized use of an API key, and permits personal, non-commercial uses including "Make a sweet app using our FRED through our free API" with FRED credited (raw text).
   Per the WebFetch summary, the general terms prohibit commercial use without written consent and some series are third-party copyrighted ("Copyrighted series contain the word 'Copyright' in their notes"); the RIFLPBCIANM72NM page shows a generic "Data in this graph are copyrighted" banner while its notes name only the Federal Reserve Board as source.
+  Follow-up 2026-12-02: neither RIFLPBCIANM60NM nor RIFLPBCIANM72NM carries a "Copyright" note; both show only the generic banner.
 - **CORS.**
   The FRED API error responses (missing key, unregistered key) carried no `access-control-allow-origin` header, and the no-key [fredgraph.csv](https://fred.stlouisfed.org/graph/fredgraph.csv?id=TERMCBAUTO48NS) download returned HTTP 200 with no CORS header (2026-12-01).
   A successful API call with a real key was not tested.
@@ -112,7 +114,7 @@ NAIC's latest state table puts Nebraska's 2024 average auto insurance expenditur
 ### 6. NHTSA vPIC
 
 - The [vPIC API page](https://vpic.nhtsa.dot.gov/api/) (shows "Version: 4.10 Last Code Change 10/17/2026") mentions no key; formats are XML (default), CSV or JSON via `format=`; users "will be controlled by an automated traffic rate control mechanism", with no number given.
-  It lists `DecodeVin`, `DecodeVinValues` (flat), the Extended variants, `DecodeVINValuesBatch` (up to 50 VINs), `GetAllMakes`, and `GetModelsForMakeYear` among others, and recommends always passing `modelyear` (WebFetch summary).
+  It lists `DecodeVin`, `DecodeVinValues` (flat), the Extended variants, `DecodeVINValuesBatch` (up to 50 VINs), `GetAllMakes`, and `GetModelsForMakeYear` among others, and says "It is recommended to always send in the model year" (raw text checked 2026-12-02).
 - A [DecodeVinValues call](https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/5UXWX7C5*BA?format=json&modelyear=2011) returned JSON with `access-control-allow-origin: *` (2026-12-01), and its message says missing values mean NHTSA has no data on the variable, not that the feature is absent.
 - No terms of use were found on the API page.
 
@@ -126,12 +128,13 @@ NAIC's latest state table puts Nebraska's 2024 average auto insurance expenditur
   The [2025 brochure](https://newsroom.aaa.com/wp-content/uploads/2025/09/AAA-Brochure-Your-Driving-Cost-9.2025.pdf) (September 2025) gives maintenance cents per mile: small sedan 10.23, medium sedan 11.91, subcompact SUV 10.79, compact SUV (FWD) 11.64, medium SUV (4WD) 11.79, midsize pickup 11.44, half-ton crew-cab pickup 11.36, hybrid 9.75, electric 10.07, weighted average 11.04.
   Its comparison table at 15,000 miles a year gives medium-sedan maintenance of $1,358 (electric), $1,786 (gas) and $1,551 (hybrid) a year.
   The [2025 fact sheet](https://newsroom.aaa.com/wp-content/uploads/2025/09/UPDATE-AAA-Fact-Sheet-Your-Driving-Cost-9.2025-1.pdf) gives the 11.04 average with the same definition.
-  No 2026 per-category maintenance table was found.
+  The [2026 brochure](https://newsroom.aaa.com/wp-content/uploads/2026/09/8-YDC-Brochure_2026-1.pdf) gives maintenance by category: 11.10 to 12.16 cents per mile, weighted average 11.73; it has no hybrid or electric category (corrected 2026-12-02, [verify file](2026-12-02-verify-depreciation-running.md), item 8, which has the full table; was "No 2026 per-category maintenance table was found").
 - **By age.**
   The only age-banded government figures found are [BLS, The Economics Daily, "Americans' aging autos"](https://www.bls.gov/opub/ted/2014/ted_20140509.htm) (published 2014-05-09, Consumer Expenditure Survey 2012 data, not inflation-adjusted): per vehicle per year, tires $101.75 (new to 5 years), $122.37 (6 to 10), $92.05 (11 to 15); motor repair and replacement $13.68, $39.89, $56.54; households with vehicles averaging 6 to 15 years old paid $151 more per vehicle per year for maintenance and repair than those with newer vehicles.
   These are old and partial (selected categories only).
 - **By mileage.**
   Not found: no primary source gave maintenance cost as a function of odometer mileage.
+  Follow-up 2026-12-02 ([gap research](2026-12-02-gap-research.md)): Argonne's 2021 TCO report (ANL/ESD-21/4, Figure 3.25) gives consumer maintenance-and-repair cost per mile by 25,000-mile interval from YourMechanic data: about $0.056 a mile at 0 to 25,000 miles rising to $0.157 at 75,000 to 100,000 and $0.200 at 175,000 to 200,000 (2019 dollars, read from the chart) ([ANL/ESD-21/4](https://afdc.energy.gov/files/u/publication/total_cost_of_ownership_quantification.pdf)).
   Searched "average car maintenance and repair cost by vehicle age year 1 to 10 study 2025"; Consumer Reports' owner-survey page looked relevant but refused the fetch (see Blocked).
 
 ### 8. Average insurance cost sources
@@ -162,6 +165,7 @@ NAIC's latest state table puts Nebraska's 2024 average auto insurance expenditur
 - **VIN decode via vPIC from the browser** (finding 6): no key, CORS open, `DecodeVinValues` with `modelyear` for a flat record; treat blank fields as unknown.
 - **Maintenance default: AAA cents per mile for new cars** (finding 7): 11.7 cents per mile overall (2026), with 2025 category values (9.75 hybrid, 10.07 EV, 10.23 to 11.91 for gas segments) as a segment table.
   These are 5-year, 75,000-mile averages for new cars and include an extended warranty, so they understate later years; the README's "rising with age and mileage" needs a multiplier that no current primary source supplies.
+  Follow-up 2026-12-02 ([gap research](2026-12-02-gap-research.md)): Argonne's 2021 TCO report gives a repair cost model by age (Eq. 3.13: `v * p * a_i * exp(0.00002 * MSRP)` per mile, `a_i` 0 in years 1 and 2 rising to 0.0167 in year 5 and 0.00333 a year after), in 2019 dollars from Edmunds 2020 data; no 2025 or 2026 source was found.
   Suggest a user-editable age multiplier with the BLS 2012 pattern cited only as evidence that costs rise after year 5, and the default curve labelled as an assumption.
 - **Insurance stays user-entered** (README), with a hint showing NAIC Nebraska 2024 ($1,108 average expenditure, $1,345 combined average premium) and AAA 2026 national full coverage ($2,098), each labelled with its definition and year (finding 8).
 - **Attribution text to plan for**: the FRED notice if the FRED API is used; "Source: U.S. Energy Information Administration" with the date for EIA values; EPA and NHTSA terms not found (findings 1, 4, 5, 6).
@@ -169,13 +173,21 @@ NAIC's latest state table puts Nebraska's 2024 average auto insurance expenditur
 ## Unverified
 
 - That the EIA `electricity/retail-sales` route sends the same `access-control-allow-origin: *` header as the petroleum route: only the petroleum route was checked. Check: one request to that route with a registered key and an `Origin` header.
+  Follow-up 2026-12-02 (item 1): partly settled; a DEMO_KEY call got HTTP 429 with `access-control-allow-origin: *`; a successful response was not seen.
 - That a successful FRED API call (with a valid key) sends no CORS header: only error responses and fredgraph.csv were checked. Check: one keyed request with an `Origin` header, or a browser `fetch` from a test page.
+  Follow-up 2026-12-02 (item 2): still open; needs a FRED key.
 - That `DEMO_KEY` is a supported, documented way to call the EIA API: it worked once and was then rate-limited at 10 per window; no EIA page read mentions it (a search snippet attributes the behavior to the api.data.gov gateway). Check: EIA's Open Data pages or the api.data.gov developer manual.
+  Follow-up 2026-12-02 (item 3): partly settled; api.data.gov documents DEMO_KEY (30 requests per IP an hour, 50 a day), but EIA's own pages do not mention it and EIA's gateway reported a limit of 10; either way it cannot serve an app.
 - The fueleconomy.gov download page wording on plug-in charging losses, the vPIC endpoint descriptions and the G.19 footnotes on sampling week and finance company discontinuation are from WebFetch summaries, not raw text. Check: read the raw HTML of those pages.
+  Follow-up 2026-12-02 (item 4): settled; all confirmed in raw text, and the findings above now quote it.
 - Whether fueleconomy.gov or vPIC publish terms of use or rate limits for their APIs: none were on the API pages read. Check: fueleconomy.gov's Privacy/Security page and NHTSA's site policies.
+  Follow-up 2026-12-02 (item 5): partly settled; fueleconomy.gov documents "may be freely distributed and used for non-commercial, scientific and educational purposes", with no API rate limit found; NHTSA's vPIC FAQ says there is no daily limit, but its About page says "There are quotas and rate limits" (conflict, no number given).
 - Whether the Midwest gasoline XLS (EMM_EPMR_PTE_R20_DPGw.xls) holds the PADD 2 regular series: its existence and date were checked, its contents were not. Check: open the file.
+  Follow-up 2026-12-02 (item 6): settled; see finding 2.
 - Whether FRED's RIFLPBCIANM60NM and RIFLPBCIANM72NM series carry a "Copyright" note restricting reuse: only the 72-month series page notes were read, and they name only the Federal Reserve Board. Check: read both series' notes in full.
+  Follow-up 2026-12-02 (item 7): settled; neither has a "Copyright" note.
 - Whether a 2026 AAA brochure with per-category maintenance and insurance exists: not found in a search and the fact-sheet listing. Check: AAA newsroom report listings for September 2026.
+  Follow-up 2026-12-02 (item 8): settled; it exists, see the maintenance finding.
 
 ## Blocked or unread
 
@@ -193,7 +205,10 @@ NAIC's latest state table puts Nebraska's 2024 average auto insurance expenditur
 - **The maintenance age and mileage curve**: no current primary source gives one; whether to ship an assumed multiplier (labelled as such), ask the user, or look further (for example at Consumer Reports' survey tables, which refused this agent): Amelia decides.
 - **Which insurance figure to show as a hint** (NAIC average expenditure, NAIC combined average premium, AAA full coverage), or none: Amelia decides.
 - **Gas price region**: Midwest PADD 2 weekly versus the EPA national figure versus a Nebraska-specific source (AAA state averages were not looked at): Amelia decides; a Nebraska state average source could be researched further.
+  Follow-up 2026-12-02: decided, EIA weekly Midwest ("better than nothing").
+  The [gap research](2026-12-02-gap-research.md) found AAA's Nebraska daily state average ($3.3636 regular, 2026-12-02) and Nebraska DWEE's weekly state series ($3.50, week of 2026-11-27); neither has an API or a CORS header.
 - **Home versus public charging price**: only residential tariffs were researched; a public charging price source was not looked for. Amelia decides whether it is needed.
+  Follow-up 2026-12-02: the [gap research](2026-12-02-gap-research.md) has Nebraska public charging prices (AAA, $0.367 per kWh); the decision is still open.
 - **Tires** as a separate line: AAA includes one set in maintenance; whether the app keeps them inside maintenance or separate is Amelia's call.
 
 ## For other topics

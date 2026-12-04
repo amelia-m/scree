@@ -1,7 +1,7 @@
 # Topic 1: Financing
 
 > **Follow-up, 2026-12-02:** a verification pass settled some of this note's "Unverified" items and lists corrections to it in [2026-12-02-verify-financing-leasing.md](2026-12-02-verify-financing-leasing.md), under "Corrections to existing notes".
-> Those corrections have not been applied to the text below; read them before relying on a figure here.
+> Those corrections were folded into the text below on 2026-12-04, each marked "corrected 2026-12-02" or "Follow-up 2026-12-02"; the verify file keeps the full evidence.
 
 Research for `cairns/car-shopping/README.md`, task contract v1.0, 2026-12-01.
 All sources accessed 2026-12-01.
@@ -57,7 +57,7 @@ New versus used, from lenders' own pages:
 - Direct Federal Credit Union: "New Retail Autos are defined as vehicles from the current or previous model year", and a vehicle is also new "if it has not been previously titled or has fewer than 7,500 miles (i.e. dealer demonstrators)"; used is "no more than eight model years removed from the definition of new" ([Direct Federal Credit Union FAQ](https://www.direct.com/faq/what-is-considered-a-new-auto-versus-a-used-auto-vehicle-loan), undated, copyright 2026).
 - Demo cars: Direct names dealer demonstrators explicitly as new; Bank of America's never-titled and under-10,000-miles test would also cover an untitled demonstrator (inference from its wording).
 - Summary of the variation: the deciding factors are model year (current or previous), prior titling or registration, an odometer cap (7,500 to 30,000 miles across the three lenders above), and for Bank of America a calendar cutoff (July 1) after which a leftover prior-year car gets used rates.
-- Other credit unions' definitions appeared in search results (Visions FCU: current model year or previous two calendar years up to 25,000 miles; OUCU: current or prior model year under 15,000 miles; Allegacy: under 5,000 miles): snippet only, not opened.
+- OUCU: current or prior model year with fewer than 15,000 miles; Allegacy: fewer than 5,000 miles and the current, previous or upcoming model year ("typically"); Visions FCU: its FAQ says current model year, or previous two calendar years with no more than 25,000 miles, but its December 2026 rate sheet says "Current and Previous 3 Calendar Year Vehicles" with no mileage cap (the two conflict) (corrected 2026-12-02 from pages opened; was snippet only; sources in the [verify file](2026-12-02-verify-financing-leasing.md), F9).
 
 Certified pre-owned (manufacturer programs, not lender categories):
 
@@ -102,6 +102,7 @@ Lender type:
   So the newest table is one to two quarters old at any time.
   The PDF is under a "noindex" path and the newest report appears (search result only, not opened; see Blocked or unread) to sit behind a webinar form, so the blog page is the stable public source.
 - A secondary aggregator (Auto Dealer Today, via search snippet) attributed "6.6%" new and "11.4%" used to Experian for a later quarter; snippet only, not opened, and it conflicts with Experian's own Q2 figures.
+  Follow-up 2026-12-02: these match Experian's Q3 2025 averages (6.56% new, 11.40% used) as given in a search snippet, so the quarter is probably earlier, not later; snippet only, not opened ([verify file](2026-12-02-verify-financing-leasing.md), F7).
 - Bankrate, NerdWallet and CNBC republish Experian tier tables; per search snippets they carry older quarters (snippet only, not opened).
 - Federal Reserve G.19: no tiers; quarterly; new cars only ([G.19](https://www.federalreserve.gov/releases/G19/current/default.htm)).
   FRED mirrors it as RIFLPBCIANM72NM (72-month) with observations in February, May, August and November; latest 7.17 for 2026-08-01, last updated 2026-10-07 ([FRED RIFLPBCIANM72NM](https://fred.stlouisfed.org/data/RIFLPBCIANM72NM)).
@@ -115,7 +116,7 @@ Lender type:
 - By tier, Q1 2026: super prime new loans are shortest (65.03 months); prime new 72.54; used ranges 65.81 to 68.87 (same PDF, slide 46).
 - Edmunds Q2 2026, as reported by GM Authority (secondary): 23.9% of financed new-vehicle purchases at 84 months or longer, average term 70.4 months, average APR 7.0%, average amount financed $44,156, average payment $777 ([GM Authority](https://gmauthority.com/blog/2026/07/new-car-buyers-stretching-out-loans-at-record-levels-in-q2-2026/), 2026-07-02).
 - Cox Automotive: share of loans over 72 months 31.1% in October 2026 ([Cox Automotive](https://www.coxautoinc.com/insights/oct-2026-cai/), 2026-11-10).
-- Lender limits seen: Navy Federal caps terms at 84 months for vehicles with 7,500 or more miles ([Navy Federal FAQs](https://www.navyfederal.org/loans-cards/auto-loans/faqs.html)); Cobalt offers 73-84 months only on loans over $25,000 and limits 2017-and-older cars to 60 months ([Cobalt rates](https://cobaltcu.com/bank/loans/rates/auto-loan-rates)).
+- Lender limits seen: Navy Federal caps terms at 84 months for vehicles with 7,500 or more miles ([Navy Federal FAQs](https://www.navyfederal.org/loans-cards/auto-loans/faqs.html)); Cobalt marks its 73-84 month rows with a footnote reading "79 - 84 months financing available on loans exceeding $25,000 only" (the page does not say whether 73-78 months needs $25,000; corrected 2026-12-02, [verify file](2026-12-02-verify-financing-leasing.md), correction 2) and limits 2017-and-older cars to 60 months ([Cobalt rates](https://cobaltcu.com/bank/loans/rates/auto-loan-rates)).
 
 ### 6. 0% APR versus cash rebate
 
@@ -141,7 +142,7 @@ Out of scope per the contract; not researched.
   The 72-month series (7.17%, August 2026) sits above Experian's prime new average (6.15%, Q2 2026), so the app should show which base is in use.
 - **Vehicle age as an input to rate (Finding 1, 2):** add a "lender class" step: given model year, mileage and titled status, classify the car as new-rate eligible or used.
   Default rule could follow the common pattern (current or previous model year, never titled, under about 7,500 to 10,000 miles = new), with a note that lenders differ and the user can override.
-  For used cars, consider an optional age surcharge (a lender sheet like Cobalt's rises about 1.75 points from the 2022-2021 band to the 2020-2018 band at similar terms, and to about 8.6-10.3% for 2017 and older); flag it as an example from one lender, not a national figure.
+  For used cars, consider an optional age surcharge (a lender sheet like Cobalt's rises 0.4 to 1.25 points from the 2022-2021 band to the 2020-2018 band at similar terms, and 1.75 points from the 2024-2023 band (corrected 2026-12-02, [verify file](2026-12-02-verify-financing-leasing.md), correction 1), and to about 8.6-10.3% for 2017 and older); flag it as an example from one lender, not a national figure.
 - **CPO (Finding 2):** treat CPO as used for rate purposes by default, with an optional "captive CPO promotional APR" hand-entry field; store CPO eligibility rules only as help text, since they vary by brand and change yearly.
 - **Term defaults (Finding 5):** default 72 months for new and used (the modal 61-72 bucket in Q1 2026), offer 36 to 84 months; show the 84-month share as context.
   Allow terms to be capped by the rate source (0% offers are 30 to 62 months).
@@ -154,15 +155,26 @@ Out of scope per the contract; not researched.
 ## Unverified
 
 - That banks and credit unions apply their ordinary used rates to CPO cars (no CPO-specific category seen on three lender pages); a check of two or three more lender rate pages for "certified" categories would settle it.
+  Follow-up 2026-12-02 (F1): still open; it holds for six lender pages now, but a snippet says Columbia Credit Union gives a 0.25% CPO discount (its PDF returned 429).
 - That the G.20 finance-company used rate overstates the new-versus-used gap for a given borrower because of borrower mix; settled by Federal Reserve G.20 methodology notes on the composition of finance-company receivables.
+  Follow-up 2026-12-02 (F2): partly settled; G.20 covers "most of the captive and non-captive finance companies", but nothing describes the borrowers' credit mix, so that part is still an inference.
 - That NCUA's credit union and bank rates are advertised or best-tier rates rather than averages of loans made; settled by reading S&P Global's methodology for the rate survey NCUA cites.
+  Follow-up 2026-12-02 (F3): partly settled; they are voluntarily reported offered rates on retail products, not averages of loans made; whether they are best-tier is still open.
 - The exact Cobalt Credit Union model-year band boundaries (the fetched table had overlapping labels); settled by opening the page in a browser.
+  Follow-up 2026-12-02 (F4): settled; the overlapping labels are in the page itself, and the section headings ("New 2026 & New/Used 2025", "Used 2024 - 2023", "Used 2022 - 2021", "Used 2020 - 2018", "Used 2017 and older") are the bands.
+  The page's own $823.60 loan example does not match its stated 9.89% APR, so it is not a test case.
 - The Cobalt figures in a search snippet (6.09% up to 65 months; 6.29% at 66-72 months) versus the fetched page; settled by the same browser check.
+  Follow-up 2026-12-02 (F5): still open; neither figure is on the current page, probably an older version; the verify pass suggests dropping the snippet.
 - Whether the Experian Q2 2026 lender market shares (banks 27.15%, captives 26.26%) and the Q1 2026 PDF shares (banks 30.72%, captives 18.96%) measure the same thing; settled by the Q2 2026 Experian report's own slide, which sits behind a webinar form.
+  Follow-up 2026-12-02 (F6): still open; experian.com refused the verify agent (403).
 - Experian's Q3 2026 averages (a secondary snippet said 6.6% new and 11.4% used); settled when Experian posts its Q3 2026 report.
+  Follow-up 2026-12-02 (F7): still open; no Q3 2026 report found, and the snippet's figures look like Q3 2025 (see the Experian finding above).
 - Edmunds' own Q2 and Q3 2026 figures (0% share, 84-month share, APRs) as opposed to GM Authority's report of them; settled by reading Edmunds' release, which blocked this agent.
+  Follow-up 2026-12-02 (F8): still open (blocked); a snippet gives Edmunds Q3 2026 as $44,664 financed, $787 a month at 7.0% new, and used $30,703 over 70.4 months at 10.6%; snippet only, not opened.
 - Definitions of new at Visions FCU, OUCU and Allegacy (snippet only); settled by opening their pages.
+  Follow-up 2026-12-02 (F9): settled; the definitions finding above now quotes the pages, including Visions FCU's two conflicting pages.
 - How dealers mark up rates on dealer-arranged financing (dealer reserve) and typical size; settled by a current CFPB page or the CFPB's auto finance supervisory materials.
+  Follow-up 2026-12-02 (F10): mechanism settled from the CFPB (the lender's "buy rate", and "dealer markup" above it, shared with the dealer; the CFPB's 2013 bulletin was disapproved by Congress in 2018, Public Law 115-172); typical size not found in a primary source.
 
 ## Blocked or unread
 
