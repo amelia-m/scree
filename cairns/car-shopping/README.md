@@ -5,7 +5,7 @@ kind: gear
 started: 2026-12-01
 updated: 2026-12-05
 status: Plan drafted, scope decided and background research done 2026-12-01; no code yet.
-next: Decide the platform and the other open threads, then build the v0 cost engine with tests.
+next: Decide how R runs for agents, then build the v0 cost engine in R against the fixtures.
 tags: [cars, personal-finance, loans, leasing, depreciation, calculator]
 links:
   repo:
@@ -45,6 +45,8 @@ Made by Amelia on 2026-12-01:
 - **Repo:** stays in Scree for now (Amelia, 2026-12-02: "stay for now").
 - **Gas price default:** EIA's weekly Midwest (PADD 2) regular gasoline price, since EIA has no weekly Nebraska series (Amelia, 2026-12-02: "better than nothing").
   How it gets into the app (an EIA key or a dated value refreshed by hand) is still the open "EIA key" thread.
+- **Engine language:** R, for now (Amelia, 2026-12-05: "write it in R for now"); delivery and hosting still open.
+- **Engine conventions:** the four the fixtures assume (Amelia, 2026-12-05: "keep all four"): loan interest monthly at APR/12 rounded to cents with the last payment absorbing rounding; used-car depreciation scaled to the price paid; log-linear least squares with price new known; gas price growth from year 2.
 
 ## The cost model
 
@@ -215,6 +217,7 @@ The research note named in brackets has the evidence.
 **Platform and accounts**
 
 - **Platform.** Recommendation: a static web page (plain JavaScript, or R with Shiny compiled to run in the browser via Shinylive) so it can be hosted on GitHub Pages and land in the website's "fun" section.
+  Settled 2026-12-05, first half only: the engine is written in R for now (Amelia: "write it in R for now"); how the app is delivered and hosted (Shinylive static page or a regular Shiny app) is still open, after the three Shinylive checks.
   The research sharpens the trade-off: EPA and NHTSA lookups work from a static page, but the MarketCheck key, the FRED key (FRED sends no browser-access header) and an EIA key would need a small proxy, or the app ships those values as a dated settings table refreshed by hand.
   For the EIA key only, the platform memo adds a third route: a scheduled GitHub Actions build holds the key as a repository secret and refreshes a dated price file for the page, so no proxy is needed; in a public repository GitHub disables scheduled workflows after 60 days without activity.
   It does not fit MarketCheck or FRED, whose terms forbid storing or caching results.
@@ -294,10 +297,10 @@ The research note named in brackets has the evidence.
 
 **Engine conventions** [fixtures]
 
-- Loan interest: monthly at APR/12 rounded to cents, with the last payment absorbing rounding (the fixtures' assumption), or daily accrual like some lenders.
-- Used-car depreciation: scale the curve to the price actually paid (the fixtures' assumption), or take resale straight from the new-car curve.
-- Curve fitting: log-linear least squares with price new known (the fixtures' assumption), non-linear least squares, or price new as a third fitted parameter when unknown.
-- Gas price growth: start after year 1 (the fixtures' assumption) or from the purchase date.
+- Settled 2026-12-05: loan interest monthly at APR/12 rounded to cents, with the last payment absorbing rounding (Amelia: "keep all four").
+- Settled 2026-12-05: used-car depreciation scales the curve to the price actually paid (Amelia: "keep all four").
+- Settled 2026-12-05: curve fitting by log-linear least squares with price new known (Amelia: "keep all four").
+- Settled 2026-12-05: gas price growth starts after year 1 (Amelia: "keep all four").
 - Mileage adjustment form: linear in cents per mile around 15,000 miles a year (the depreciation note's suggestion), or another form; raised by the 2026-12-05 options review, which found no thread naming it. [options review]
 - Whether the fixtures keep the EPA cross-checks, whose published figures are dated 2026-12-02.
 - To do when v0 is built (not a decision): add fixtures for the cases outside this set, including a cash purchase with opportunity cost, a one-year holding period, 0% versus rebate, per-mile and per-month totals, break-even miles, the underwater check, insurance and maintenance lines, wheel tax and one-time fees, the mileage adjustment once its form is chosen, and Nebraska lease tax once the Department of Revenue questions are settled.
