@@ -3,7 +3,7 @@ title: Car shopping cost comparer
 stage: cairn
 kind: gear
 started: 2026-12-01
-updated: 2026-12-04
+updated: 2026-12-05
 status: Plan drafted, scope decided and background research done 2026-12-01; no code yet.
 next: Decide the platform and the other open threads, then build the v0 cost engine with tests.
 tags: [cars, personal-finance, loans, leasing, depreciation, calculator]
@@ -181,7 +181,7 @@ What changes the plan, in short:
 - **Lease formula:** the depreciation and rent charges use the *adjusted* cap cost (negotiated price minus cap cost reductions), not the negotiated price; the Federal Reserve's sample lease form gives a worked example for a v0 test.
 - **Nebraska:** sales tax is 5.5% state plus the registration city's rate (for example Omaha 7.0%, Lincoln 7.25% in total), on price minus trade-in minus any manufacturer rebate assigned to the dealer at sale; leases are taxed on each payment and on amounts due at signing, and a buyout is taxed as a sale.
   The yearly motor vehicle tax and fee come from statutory tables keyed to MSRP when new and model-year age, reaching zero tax at year 14; EVs pay $150 a year more, plug-in hybrids $75.
-- **EV tax credit:** the federal Clean Vehicle Credit ended for purchases after 2025-09-30, so the "EV tax credits" line in the plan likely goes.
+- **EV tax credit:** the federal Clean Vehicle Credit ended for vehicles acquired after 2025-09-30 (the IRS's wording; corrected 2026-12-05 from "purchases after"), so the "EV tax credits" line in the plan likely goes.
 - **Depreciation curve:** the first-drop-then-steady form fits published age data within about a point over five years; it overstates losses past about year 7.
 - **Data feeds:** EPA fuel economy and NHTSA vPIC are free, keyless and callable from a web page; FRED, EIA and MarketCheck need keys, and FRED and MarketCheck forbid caching, which bears on the platform choice.
 - **Rates:** Experian's quarterly table by credit tier (new and used) is the best published tier source; the Federal Reserve series covers new cars only.
@@ -197,6 +197,9 @@ Six more agents worked on what needed no decision; their outputs are in [`resear
 - **[Test fixtures](fixtures/fixtures.md):** 32 worked cases in `fixtures/fixtures.json` that a JavaScript or R test suite can load (loans, the Federal Reserve sample lease, money factor, Nebraska sales tax and yearly fees, depreciation and curve fitting, fuel); each formula group includes a case that fails on a named common mistake. Check with `python3 -I make_fixtures.py check` in that folder.
 
 How they were checked: two random citations per file re-opened and matched; every figure in the Nebraska pass checked against fresh raw downloads (62 of 63 matched; the one page-number slip is corrected); the fixture script run independently, three cases recomputed by hand, and the checker fed a wrong value to confirm it fails.
+
+**Options review (2026-12-05).** Three agents recommended an option for every open thread below and an order of next steps; nothing is decided.
+Start with the [summary](research/2026-12-05-options-review-summary.md): only five threads block the v0 cost engine (the engine's language and the four fixture conventions), and each has a ready default.
 
 ## Where it stands
 
@@ -227,6 +230,7 @@ The research note named in brackets has the evidence.
 - Whether a Posit account (shinyapps.io or Connect Cloud) is acceptable if a regular Shiny app is chosen. [platform memo]
 - How to handle vPIC's conflicting limits (its FAQ says no daily limit, its About page mentions quotas): a client-side throttle or its standalone database. [verify depreciation and running]
 - Not researched, to research if wanted: self-hosted Shiny Server, other static and proxy hosts, and JavaScript chart libraries and their sizes. [platform memo]
+- How R runs for agents: allow an install of R in cloud sessions, or agents write code and tests that Amelia runs in Positron (this cloud session had no R on its PATH, checked with `which` only); and whether v0 is plain sourced R files or a small package. [options review]
 
 **Financing** [financing]
 
@@ -260,7 +264,7 @@ The research note named in brackets has the evidence.
 - Whether to model the one-plate option ($50 a year extra through 2028), probably out of scope.
 - How to label the "MSRP when new" input: the statute means base MSRP with standard equipment, without options or destination, which users may not have to hand; and whether to warn near band edges.
 - Whether Amelia opens the Douglas County Treasurer page (refused agents) and Lincoln code 3.20.230 (script-only) herself, to settle Omaha's wheel tax and Lincoln's non-car rates.
-- Whether the plan's "EV tax credits where they apply" line stays, given the federal credit ended for purchases after 2025-09-30.
+- Whether the plan's "EV tax credits where they apply" line stays, given the federal credit ended for vehicles acquired after 2025-09-30.
 - Whether disabled-veteran and salvage-title reductions to the motor vehicle tax become inputs (LB650 widened the disabled-veteran exemption from 2026, which may change this call).
 
 **Depreciation** [depreciation]
@@ -275,6 +279,7 @@ The research note named in brackets has the evidence.
 - Segment defaults from AAA's 2025 nine categories (hybrid and EV separate) or its 2026 seven.
 - Whether to apply a dealer-versus-private price adjustment (Biglaiser and others, Pennsylvania 2007 to 2014: dealer prices up to about 30% above private at age 6) or leave it as a user input; and whether to research the trade-in gap further. [gap research]
 - Whether Amelia opens or saves pages that refused agents: the BLS Monthly Labor Review article on auto depreciation, Kelley Blue Book's EV and condition pages, and forcar.org.
+- What number goes in the asking-to-sale haircut, if one is used (only unchecked snippets seen: about 7% for one Edmunds model, "15% or 20%" from Autotrader). [options review]
 - Whether to research Storchmann (2004) and the BEA's auto depreciation profile further, for the third-parameter question.
 
 **Running costs** [running costs]
@@ -284,6 +289,8 @@ The research note named in brackets has the evidence.
 - Public charging default: AAA's Nebraska all-public average ($0.367 per kWh) or a DC fast figure ($0.41 to $0.43 at peak); whether to show a home and public split by default; and how the price gets in (a dated hand-refreshed value needs no key). [gap research]
 - Whether to add a Nebraska gas figure (AAA daily or the state energy office) alongside the EIA Midwest default, as a dated value or scraped at build time; and whether automated reading of AAA's pages is acceptable at all (no terms found, all rights reserved). [gap research]
 - Whether tires stay inside maintenance, as AAA counts them, or get their own line.
+- Which inflation index (vehicle maintenance and repair, or overall CPI) brings Argonne's 2019 dollars to today, if its age term is used. [options review]
+- The default share of EV charging done in public (no source; set from expected use). [options review]
 
 **Engine conventions** [fixtures]
 
@@ -291,6 +298,7 @@ The research note named in brackets has the evidence.
 - Used-car depreciation: scale the curve to the price actually paid (the fixtures' assumption), or take resale straight from the new-car curve.
 - Curve fitting: log-linear least squares with price new known (the fixtures' assumption), non-linear least squares, or price new as a third fitted parameter when unknown.
 - Gas price growth: start after year 1 (the fixtures' assumption) or from the purchase date.
+- Mileage adjustment form: linear in cents per mile around 15,000 miles a year (the depreciation note's suggestion), or another form; raised by the 2026-12-05 options review, which found no thread naming it. [options review]
 - Whether the fixtures keep the EPA cross-checks, whose published figures are dated 2026-12-02.
 - To do when v0 is built (not a decision): add fixtures for the cases outside this set, including a cash purchase with opportunity cost, a one-year holding period, 0% versus rebate, per-mile and per-month totals, break-even miles, the underwater check, insurance and maintenance lines, wheel tax and one-time fees, the mileage adjustment once its form is chosen, and Nebraska lease tax once the Department of Revenue questions are settled.
 
