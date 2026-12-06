@@ -46,6 +46,7 @@ Made by Amelia on 2026-12-01:
 - **Gas price default:** EIA's weekly Midwest (PADD 2) regular gasoline price, since EIA has no weekly Nebraska series (Amelia, 2026-12-02: "better than nothing").
   How it gets into the app (an EIA key or a dated value refreshed by hand) is still the open "EIA key" thread.
 - **Engine language:** R, for now (Amelia, 2026-12-05: "write it in R for now"); delivery and hosting still open.
+- **Defaults for totals and comparisons** (Amelia, 2026-12-06: "Y 1-9"): loan scenarios from the user's Experian tier, halfway to the neighbouring tiers; lease money factors from those APRs / 2400 unless quoted; depreciation defaults mean expected sale value near trade-in, with the BLS fit as typical (0.230, 0.125), slower (0.192, 0.096) and faster (0.268, 0.154); mileage adjustment linear around 15,000 miles a year at AAA 2026's 8.4 and 9.7 cents a mile; maintenance from AAA 2026 cents per mile plus Argonne's age term from year 6, brought from 2019 dollars by the CPI for motor vehicle maintenance and repair; a cash purchase's opportunity cost at a user-entered savings rate, default 4% (judgement, no source).
 - **Engine conventions:** the four the fixtures assume (Amelia, 2026-12-05: "keep all four"): loan interest monthly at APR/12 rounded to cents with the last payment absorbing rounding; used-car depreciation scaled to the price paid; log-linear least squares with price new known; gas price growth from year 2.
 
 ## The cost model
@@ -241,11 +242,11 @@ The research note named in brackets has the evidence.
 - Whether a Posit account (shinyapps.io or Connect Cloud) is acceptable if a regular Shiny app is chosen. [platform memo]
 - How to handle vPIC's conflicting limits (its FAQ says no daily limit, its About page mentions quotas): a client-side throttle or its standalone database. [verify depreciation and running]
 - Not researched, to research if wanted: self-hosted Shiny Server, other static and proxy hosts, and JavaScript chart libraries and their sizes. [platform memo]
-- How R runs for agents: allow an install of R in cloud sessions, or agents write code and tests that Amelia runs in Positron (this cloud session had no R on its PATH, checked with `which` only); and whether v0 is plain sourced R files or a small package. [options review]
+- Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): R installed in the cloud session (Amelia, 2026-12-06: "Install r here"); v0 is plain sourced R files.
 
 **Financing** [financing]
 
-- How to map Experian's tier averages to conservative / typical / generous: the next-worse tier, the user's own tier and the next-better tier, or a fixed spread around the user's tier.
+- Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): typical = the user's own Experian tier; conservative and generous halfway to the next-worse and next-better tier (the one available gap mirrored at the end tiers); every value editable.
 - Whether the app decides new-rate or used-rate eligibility by a default rule (model year, never titled, mileage cap; lenders differ) or asks the user.
 - Whether to add a used-car age surcharge, given that only one lender's rate sheet was read.
 - Whether to show the NCUA credit-union-versus-bank comparison while its latest quarter is 2025 Q4.
@@ -259,7 +260,7 @@ The research note named in brackets has the evidence.
 
 - Lease fee defaults: drop $475 (it is Ford's balloon-loan fee, not a lease fee), keep $395 as the default disposition fee (Stellantis; GM Chevrolet 2025 "up to $395"), and add Hyundai's $400 (2018 document).
 - Whether to ship a fallback residual value band at all, since only a secondary source gives a current range.
-- Whether lease money factor scenarios come from the loan APR scenarios divided by 2400, or by hand entry.
+- Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): money factor scenarios are the loan APR scenarios divided by 2400 by default, overridden by a quoted money factor or APR.
 - Used-car leases (0.26% of used purchases): hand entry only in v1, or left out.
 - Whether any of these belong in the model (not researched): early termination charges, security deposits, open-end leases, lease transfers, gap coverage, excess wear charges, and a dealer marking up the money factor.
 - How lessors' residual values relate to the depreciation curve (residuals are a lessor's forecast, may be wholesale, and may be propped up by manufacturer support). [leasing, depreciation]
@@ -281,13 +282,13 @@ The research note named in brackets has the evidence.
 
 **Depreciation** [depreciation]
 
-- Which price the defaults describe: trade-in, private-party sale or dealer asking price (sources differ by up to 20 points at five years largely because of this); and, if asking price, how large a reduction turns it into an expected sale value (no source found).
+- Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): the depreciation defaults describe expected sale value, close to a trade-in offer; curves from asking prices get a user-set haircut.
 - Whether the curve gets a third parameter, a slower rate after a break age, for 7 to 10 year holding periods.
-- Which slower / typical / faster band to adopt for the overall default.
+- Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): typical = BLS ages 1 to 5 fit (d1 0.230, d 0.125); slower (0.192, 0.096); faster (0.268, 0.154, judgement).
 - How to fill sedan and luxury segment defaults (no single-source percentage found).
 - How often to refresh the defaults table (AAA publishes each September; iSeeCars data runs March to February).
 - Whether depreciation is shown in nominal or inflation-adjusted terms.
-- Mileage adjustment default: AAA 2025 (about 7.6 and 8.8 cents per mile) or AAA 2026 (about 8.4 and 9.7); AAA says 2026 is not directly comparable with 2025.
+- Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): AAA 2026, about 8.4 cents a mile below and 9.7 above 15,000 miles a year, editable.
 - Segment defaults from AAA's 2025 nine categories (hybrid and EV separate) or its 2026 seven.
 - Whether to apply a dealer-versus-private price adjustment (Biglaiser and others, Pennsylvania 2007 to 2014: dealer prices up to about 30% above private at age 6) or leave it as a user input; and whether to research the trade-in gap further. [gap research]
 - Whether Amelia opens or saves pages that refused agents: the BLS Monthly Labor Review article on auto depreciation, Kelley Blue Book's EV and condition pages, and forcar.org.
@@ -296,12 +297,12 @@ The research note named in brackets has the evidence.
 
 **Running costs** [running costs]
 
-- Maintenance default: the Argonne model (2019 dollars; which inflation index, and its stated or fitted coefficients, which differ), AAA 2026's 11.7 cents a mile with an age multiplier, or a user input; and whether the higher fleet cost curve is shown as a "high" band. [gap research]
+- Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): AAA 2026 cents per mile by category as the base, plus Argonne's repair-by-age term from year 6; no fleet high band.
 - Which insurance figure to show as a hint (Nebraska average expenditure, Nebraska average premium, AAA national full coverage), or none.
 - Public charging default: AAA's Nebraska all-public average ($0.367 per kWh) or a DC fast figure ($0.41 to $0.43 at peak); whether to show a home and public split by default; and how the price gets in (a dated hand-refreshed value needs no key). [gap research]
 - Whether to add a Nebraska gas figure (AAA daily or the state energy office) alongside the EIA Midwest default, as a dated value or scraped at build time; and whether automated reading of AAA's pages is acceptable at all (no terms found, all rights reserved). [gap research]
 - Whether tires stay inside maintenance, as AAA counts them, or get their own line.
-- Which inflation index (vehicle maintenance and repair, or overall CPI) brings Argonne's 2019 dollars to today, if its age term is used. [options review]
+- Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): the CPI for motor vehicle maintenance and repair brings Argonne's 2019 dollars to today.
 - The default share of EV charging done in public (no source; set from expected use). [options review]
 
 **Engine conventions** [fixtures]
@@ -310,7 +311,7 @@ The research note named in brackets has the evidence.
 - Settled 2026-12-05: used-car depreciation scales the curve to the price actually paid (Amelia: "keep all four").
 - Settled 2026-12-05: curve fitting by log-linear least squares with price new known (Amelia: "keep all four").
 - Settled 2026-12-05: gas price growth starts after year 1 (Amelia: "keep all four").
-- Mileage adjustment form: linear in cents per mile around 15,000 miles a year (the depreciation note's suggestion), or another form; raised by the 2026-12-05 options review, which found no thread naming it. [options review]
+- Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): linear in cents per mile around 15,000 miles a year.
 - Whether the fixtures keep the EPA cross-checks, whose published figures are dated 2026-12-02.
 - To do when v0 is built (not a decision): add fixtures for the cases outside this set, including a cash purchase with opportunity cost, a one-year holding period, 0% versus rebate, per-mile and per-month totals, break-even miles, the underwater check, insurance and maintenance lines, wheel tax and one-time fees, the mileage adjustment once its form is chosen, and Nebraska lease tax once the Department of Revenue questions are settled.
 
