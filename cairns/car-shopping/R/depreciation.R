@@ -30,5 +30,12 @@ dep_fit <- function(price_new, ages, prices) {
   y <- log(prices / price_new)
   x <- ages - 1
   coefs <- stats::coef(stats::lm(y ~ x))
-  list(d1 = unname(1 - exp(coefs[1])), d = unname(1 - exp(coefs[2])))
+  fit <- list(d1 = unname(1 - exp(coefs[1])), d = unname(1 - exp(coefs[2])))
+  if (fit$d1 < 0 || fit$d1 >= 1 || fit$d < 0 || fit$d >= 1) {
+    stop(sprintf(
+      "dep_fit: the prices give d1 = %.4f and d = %.4f; both must be from 0 to below 1 (do the prices rise with age?)",
+      fit$d1, fit$d
+    ))
+  }
+  fit
 }

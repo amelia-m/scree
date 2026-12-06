@@ -8,9 +8,15 @@
 # monthly_tax_rate: sales tax on each payment, as a decimal (0 if none).
 lease_payment <- function(gross_cap_cost, cap_cost_reduction, residual_value,
                           term_months, money_factor, monthly_tax_rate = 0) {
-  stopifnot(term_months >= 1, money_factor >= 0, monthly_tax_rate >= 0)
+  stopifnot(
+    term_months >= 1, term_months == round(term_months),
+    money_factor >= 0, monthly_tax_rate >= 0, residual_value >= 0
+  )
   n <- term_months
   adjusted_cap_cost <- gross_cap_cost - cap_cost_reduction
+  if (adjusted_cap_cost < residual_value) {
+    stop("lease_payment: the residual is above the adjusted cap cost, so depreciation would be negative")
+  }
   depreciation <- adjusted_cap_cost - residual_value
   # Rent is charged on (adjusted cap cost + residual), about twice the average
   # balance, which is where the 2400 in the money factor conversion comes from.

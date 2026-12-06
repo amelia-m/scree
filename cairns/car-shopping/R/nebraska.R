@@ -19,6 +19,7 @@ ne_age_fraction <- c(
 ne_alternative_fuel_fee <- c(gas = 0, hybrid = 0, phev = 75, ev = 150)
 
 ne_base_tax <- function(msrp_when_new) {
+  stopifnot(is.numeric(msrp_when_new), length(msrp_when_new) == 1, msrp_when_new >= 0)
   i <- findInterval(msrp_when_new, ne_base_tax_table$msrp_from)
   ne_base_tax_table$base_tax[i]
 }

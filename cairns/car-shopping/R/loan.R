@@ -35,6 +35,12 @@ loan_schedule <- function(principal, apr, term_months) {
   total_interest <- total_interest + last_interest
   final_payment <- round_cents(balance[n] + last_interest)
   balance[n + 1] <- 0
+  if (final_payment < 0 || any(balance < 0)) {
+    stop(sprintf(
+      "loan_schedule: a payment of %.2f rounded to cents overpays $%.2f over %d months; use a shorter term",
+      payment, principal, n
+    ))
+  }
 
   list(
     payment = payment,

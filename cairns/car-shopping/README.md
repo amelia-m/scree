@@ -276,6 +276,7 @@ The research note named in brackets has the evidence.
 - How to label the "MSRP when new" input: the statute means base MSRP with standard equipment, without options or destination, which users may not have to hand; and whether to warn near band edges.
 - Whether Amelia opens the Douglas County Treasurer page (refused agents) and Lincoln code 3.20.230 (script-only) herself, to settle Omaha's wheel tax and Lincoln's non-car rates.
 - Whether the plan's "EV tax credits where they apply" line stays, given the federal credit ended for vehicles acquired after 2025-09-30.
+- How a car newer than the current model year is taxed after its second registration period: v0 applies 95% only in period 2 (60-3,187(6)) and the first-year fee through period 6 (60-3,190(9)), then the ordinary age tables by period number; whether the schedule should instead shift by one period was not read in the statutes. Check: the full text of both subsections, or the DMV estimator; then add fixtures for period 3 and period 7. Raised by the 2026-12-06 code review. [Nebraska taxes and fees]
 - Whether disabled-veteran and salvage-title reductions to the motor vehicle tax become inputs (LB650 widened the disabled-veteran exemption from 2026, which may change this call).
 
 **Depreciation** [depreciation]

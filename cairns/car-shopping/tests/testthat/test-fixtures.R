@@ -34,6 +34,12 @@ for (case in cases) {
         m <- m
         test_that(paste("fixture", case$id, "is not the mistake:", m$mistake), {
           actual <- run_case(case)
+          for (name in names(m$wrong_outputs)) {
+            expect_true(
+              !is.null(actual[[name]]),
+              info = sprintf("%s: engine gave no output '%s' named by a mistake", case$id, name)
+            )
+          }
           gaps <- vapply(names(m$wrong_outputs), function(name) {
             abs(actual[[name]] - m$wrong_outputs[[name]]) - tolerance_for(case, name)
           }, numeric(1))
