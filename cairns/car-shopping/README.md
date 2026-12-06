@@ -215,7 +215,7 @@ Every value is an input; the Nebraska tables are dated settings at the top of `n
 Tests in [`tests/testthat/`](tests/testthat/) read the 32 fixtures and check each expected output within its tolerance, plus a negative test for each named common mistake; run them from this folder with `Rscript tests/run-tests.R` (base R, testthat and jsonlite).
 On 2026-12-06 they passed (286 checks, R 4.3.3 in a cloud session), and three planted mistakes (the $5 fee scaled by age, rent on the adjusted cap cost alone, gas growth from year 1) each failed the test that names them.
 Not in v0: totals and comparisons across loan, lease and cash; the rate scenarios; any interface.
-The code is written in Air's style but has not been run through Air, which is not installed in the cloud session.
+The code is formatted with Air (0.13.0, 2026-12-06); `air format --check .` from the repository root reports no changes.
 
 ## Open threads
 
