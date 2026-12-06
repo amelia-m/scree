@@ -72,6 +72,9 @@ total_cost_buy <- function(
   savings_rate = default_savings_rate
 ) {
   stopifnot(holding_years >= 1, nrow(running) == holding_years)
+  if (resale_value < 0) {
+    stop("total_cost_buy: resale_value is negative; use dep_resale_value()")
+  }
   months <- 12 * holding_years
   if (is.null(loan)) {
     upfront_cash <- purchase_price + upfront_fees
@@ -126,9 +129,12 @@ total_cost_buy <- function(
 }
 
 # Leasing for the full term and returning the car.
-# lease: a result of lease_payment(). cash_down: the cap cost reduction paid
-# in cash. upfront_fees: fees and taxes paid at signing outside the payments.
+# lease: a result of lease_payment(). cash_down: the part of the lease's cap
+# cost reduction paid in cash (the rest is trade-in equity or rebates).
+# upfront_fees: fees and taxes paid at signing outside the payments.
 # The first payment is counted with the others, not in the up-front cash.
+# running: yearly_costs() for ceiling(term_months / 12) years; a final partial
+# year counts in proportion (a 39-month lease counts 3 months of year 4).
 total_cost_lease <- function(
   lease,
   term_months,
@@ -141,9 +147,22 @@ total_cost_lease <- function(
   overage_per_mile = 0,
   savings_rate = default_savings_rate
 ) {
-  stopifnot(term_months %% 12 == 0)
   holding_years <- term_months / 12
-  stopifnot(nrow(running) == holding_years)
+  if (nrow(running) != ceiling(holding_years)) {
+    stop(sprintf(
+      "total_cost_lease: running covers %d years; a %d-month lease needs %d",
+      nrow(running),
+      term_months,
+      ceiling(holding_years)
+    ))
+  }
+  if (cash_down > lease$cap_cost_reduction) {
+    stop(sprintf(
+      "total_cost_lease: cash_down %.2f is more than the lease's cap cost reduction %.2f",
+      cash_down,
+      lease$cap_cost_reduction
+    ))
+  }
   upfront_cash <- cash_down + upfront_fees
   payments <- round_cents(lease$total_monthly_payment * term_months)
   overage <- if (is.null(mileage_allowance_per_year)) {
@@ -161,7 +180,8 @@ total_cost_lease <- function(
     term_months,
     savings_rate
   )
-  running_total <- round_cents(sum(running$total))
+  year_share <- pmin(1, holding_years - (seq_len(nrow(running)) - 1))
+  running_total <- round_cents(sum(running$total * year_share))
   total <- round_cents(
     upfront_cash +
       payments +

@@ -66,3 +66,23 @@ dep_mileage_adjustment <- function(
   extra <- (miles_per_year - reference_miles) * holding_years
   round_cents(ifelse(extra >= 0, extra * rate_above, extra * rate_below))
 }
+
+# Expected sale value after holding_years: the curve value at the sale age,
+# less the mileage adjustment, never below zero (a heavily driven car is
+# worth little, not less than nothing).
+dep_resale_value <- function(
+  price_new,
+  d1,
+  d,
+  sale_age,
+  miles_per_year,
+  holding_years
+) {
+  max(
+    0,
+    round_cents(
+      dep_value(price_new, d1, d, sale_age) -
+        dep_mileage_adjustment(miles_per_year, holding_years)
+    )
+  )
+}

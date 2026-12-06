@@ -38,5 +38,5 @@ loan_rate_scenarios <- function(
 # Lease money factors from loan APR scenarios (percent), by APR / 2400.
 # A quoted money factor or APR replaces these.
 money_factor_scenarios <- function(apr_percent) {
-  apr_percent / 2400
+  apr_to_money_factor(apr_percent)
 }

@@ -38,6 +38,7 @@ lease_payment <- function(
   monthly_tax <- round_cents(base_monthly_payment * monthly_tax_rate)
 
   list(
+    cap_cost_reduction = cap_cost_reduction,
     adjusted_cap_cost = adjusted_cap_cost,
     depreciation_and_amortized = depreciation,
     average_monthly_rent_charge = round_cents(

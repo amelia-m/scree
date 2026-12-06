@@ -3,7 +3,7 @@ title: Car shopping cost comparer
 stage: cairn
 kind: gear
 started: 2026-12-01
-updated: 2026-12-05
+updated: 2026-12-06
 status: v0 cost engine in R with totals and comparisons, 2026-12-06; no interface yet.
 next: Fill the CPI ratio, add break-even miles, then decide delivery (Shinylive checks) and build the v1 interface.
 tags: [cars, personal-finance, loans, leasing, depreciation, calculator]
@@ -318,6 +318,7 @@ The research note named in brackets has the evidence.
 - Settled 2026-12-05: curve fitting by log-linear least squares with price new known (Amelia: "keep all four").
 - Settled 2026-12-05: gas price growth starts after year 1 (Amelia: "keep all four").
 - Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): linear in cents per mile around 15,000 miles a year.
+- Mileage baseline: the mileage adjustment is measured from AAA's 15,000 miles a year, but the typical depreciation band is the BLS fit, whose implied yearly mileage is not known; if BLS cars average nearer 12,000, a 12,000-mile driver's value bonus (about $754 over 3 years) is partly counted twice. Check: the BLS Monthly Labor Review article's data description, then match the baseline or note the gap. Raised by the 2026-12-06 code review. [depreciation]
 - Whether the fixtures keep the EPA cross-checks, whose published figures are dated 2026-12-02.
 - To do when v0 is built (not a decision): add fixtures for the cases outside this set, including a cash purchase with opportunity cost, a one-year holding period, 0% versus rebate, per-mile and per-month totals, break-even miles, the underwater check, insurance and maintenance lines, wheel tax and one-time fees, the mileage adjustment once its form is chosen, and Nebraska lease tax once the Department of Revenue questions are settled.
 

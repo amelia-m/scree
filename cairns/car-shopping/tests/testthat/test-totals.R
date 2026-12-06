@@ -184,7 +184,7 @@ test_that("the Fed sample lease totals to Regulation M's total of payments", {
   # Published form: $3,500 cap cost reduction, $135 other amounts due at
   # signing (4,241.94 - 3,500 - 256.94 first payment - 350 deposit), 48
   # payments of $256.94, $400 disposition fee: total of payments $16,368.12.
-  lease <- list(total_monthly_payment = 256.94)
+  lease <- list(total_monthly_payment = 256.94, cap_cost_reduction = 3500)
   r <- total_cost_lease(
     lease = lease,
     term_months = 48,
@@ -200,7 +200,7 @@ test_that("the Fed sample lease totals to Regulation M's total of payments", {
 
 test_that("a lease charges for miles over the allowance only", {
   # 15,000 a year against 12,000 allowed, 3 years, $0.15 a mile = $1,350.
-  lease <- list(total_monthly_payment = 300)
+  lease <- list(total_monthly_payment = 300, cap_cost_reduction = 0)
   over <- total_cost_lease(
     lease,
     36,
@@ -258,4 +258,52 @@ test_that("a loan costs more than cash above the savings rate and less below it"
   # interest, so a 5.28% loan came out cheaper than cash at 4% savings.
   expect_gt(loan_at(0.0528), cash)
   expect_lt(loan_at(0.02), cash)
+})
+
+# Regression tests for the 2026-12-06 review of e53bed3.
+
+test_that("resale never goes below zero, and totals refuse a negative one", {
+  # $20,000 car, faster band, 8 years at 30,000 miles: curve value about
+  # $4,550, mileage adjustment 15,000 x 8 x $0.0968 = $11,616.
+  expect_equal(dep_resale_value(20000, 0.268, 0.154, 8, 30000, 8), 0)
+  expect_error(
+    total_cost_buy(20000, 0, -1, 1, 12000, yearly_costs(1)),
+    "resale_value is negative"
+  )
+})
+
+test_that("the repair term deflates MSRP to 2019 dollars before inflating once", {
+  # CPI ratio 1.2: 0.020 x exp(0.00002 x 30,000 / 1.2) x 12,000 x 1.2
+  # = 288 x exp(0.5) = $474.83, plus AAA's $1,407.60 = $1,882.43.
+  m <- maintenance_by_year(6, 12000, 30000, cpi_ratio = 1.2)
+  expect_equal(m[6], 1882.43)
+})
+
+test_that("a 39-month lease counts 3 months of the fourth year's running costs", {
+  lease <- list(total_monthly_payment = 300, cap_cost_reduction = 0)
+  r <- total_cost_lease(
+    lease,
+    39,
+    0,
+    0,
+    0,
+    12000,
+    yearly_costs(4, insurance = 1200),
+    savings_rate = 0
+  )
+  # 39 x $300 = $11,700, plus 3.25 years x $1,200 = $3,900.
+  expect_equal(r$running_costs, 3900)
+  expect_equal(r$total_cost, 15600)
+  expect_error(
+    total_cost_lease(lease, 39, 0, 0, 0, 12000, yearly_costs(3)),
+    "needs 4"
+  )
+})
+
+test_that("a lease's cash down cannot exceed its cap cost reduction", {
+  lp <- lease_payment(30000, 2000, 18000, 36, 0.0025)
+  expect_error(
+    total_cost_lease(lp, 36, 4000, 0, 0, 12000, yearly_costs(3)),
+    "more than the lease's cap cost reduction"
+  )
 })

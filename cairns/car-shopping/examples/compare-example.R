@@ -50,10 +50,7 @@ rates <- loan_rate_scenarios("prime", "new")
 rows <- list()
 for (band in depreciation_bands$band) {
   b <- depreciation_bands[depreciation_bands$band == band, ]
-  resale <- round_cents(
-    dep_value(car$price, b$d1, b$d, years) -
-      dep_mileage_adjustment(miles, years)
-  )
+  resale <- dep_resale_value(car$price, b$d1, b$d, years, miles, years)
   cash <- total_cost_buy(car$price, upfront_fees, resale, years, miles, running)
   rows[[length(rows) + 1]] <- data.frame(
     option = "cash",

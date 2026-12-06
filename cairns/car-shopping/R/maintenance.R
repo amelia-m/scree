@@ -57,11 +57,19 @@ maintenance_by_year <- function(
       "argonne_cpi_ratio is not set; see settings.R"
     ))
   }
+  # Argonne's formula is in 2019 dollars throughout, MSRP included: deflate
+  # the MSRP to 2019 dollars, then inflate the result once.
+  ratio <- if (needs_repair_term) cpi_ratio else 1
   repair <- ifelse(
     ages >= repair_from_age,
-    argonne_repair_per_mile(ages, msrp_when_new, vehicle_type, powertrain) *
+    argonne_repair_per_mile(
+      ages,
+      msrp_when_new / ratio,
+      vehicle_type,
+      powertrain
+    ) *
       miles_per_year *
-      (if (needs_repair_term) cpi_ratio else 0),
+      ratio,
     0
   )
   round_cents(base + repair)
