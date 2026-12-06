@@ -4,8 +4,8 @@ stage: cairn
 kind: gear
 started: 2026-12-01
 updated: 2026-12-05
-status: Plan drafted, scope decided and background research done 2026-12-01; no code yet.
-next: Decide how R runs for agents, then build the v0 cost engine in R against the fixtures.
+status: v0 cost engine in R with fixture tests, 2026-12-06; no totals or interface yet.
+next: Add totals and comparisons (loan, lease, cash) and the rate scenarios, then the fixtures that need no other decision.
 tags: [cars, personal-finance, loans, leasing, depreciation, calculator]
 links:
   repo:
@@ -207,7 +207,15 @@ Start with the [summary](research/2026-12-05-options-review-summary.md): only fi
 
 Plan drafted 2026-12-01; scope decisions recorded above the same day; background research done the same day.
 Verification, gap research, a platform memo and test fixtures done 2026-12-02.
-No code yet.
+Options review done 2026-12-05; engine language (R, for now) and the four engine conventions decided the same day.
+
+**v0 cost engine (2026-12-06).**
+Plain R functions in [`R/`](R/), one file per formula group: `loan.R`, `lease.R`, `nebraska.R`, `depreciation.R`, `fuel.R`, and `money.R` for rounding to cents.
+Every value is an input; the Nebraska tables are dated settings at the top of `nebraska.R`.
+Tests in [`tests/testthat/`](tests/testthat/) read the 32 fixtures and check each expected output within its tolerance, plus a negative test for each named common mistake; run them from this folder with `Rscript tests/run-tests.R` (base R, testthat and jsonlite).
+On 2026-12-06 they passed (286 checks, R 4.3.3 in a cloud session), and three planted mistakes (the $5 fee scaled by age, rent on the adjusted cap cost alone, gas growth from year 1) each failed the test that names them.
+Not in v0: totals and comparisons across loan, lease and cash; the rate scenarios; any interface.
+The code is written in Air's style but has not been run through Air, which is not installed in the cloud session.
 
 ## Open threads
 
