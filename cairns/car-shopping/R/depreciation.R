@@ -51,3 +51,18 @@ dep_fit <- function(price_new, ages, prices) {
   }
   fit
 }
+
+# Mileage adjustment to a resale value, in dollars to subtract: positive when
+# the car is driven more than the reference miles a year, negative (value
+# kept) when driven less. Linear in miles (Amelia, 2026-12-06), at AAA 2026's
+# rates for an average car, not scaled by price.
+dep_mileage_adjustment <- function(
+  miles_per_year,
+  holding_years,
+  reference_miles = mileage_reference_miles,
+  rate_below = mileage_rate_below,
+  rate_above = mileage_rate_above
+) {
+  extra <- (miles_per_year - reference_miles) * holding_years
+  round_cents(ifelse(extra >= 0, extra * rate_above, extra * rate_below))
+}

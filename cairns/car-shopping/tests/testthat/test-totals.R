@@ -1,0 +1,261 @@
+# Rate scenarios, mileage adjustment, maintenance and totals.
+# Expected values are hand derivations, worked independently in
+# _scratch/v0-totals/expected.py (Python, Decimal, half-up cents) or by hand
+# in the comments; they are not produced by this R code.
+
+test_that("rate scenarios sit halfway to the neighbouring Experian tiers", {
+  # Prime new: 6.15; next-worse near prime 9.71, next-better super prime 4.41.
+  expect_equal(
+    loan_rate_scenarios("prime", "new"),
+    c(conservative = 7.93, typical = 6.15, generous = 5.28)
+  )
+})
+
+test_that("rate scenarios mirror the half-gap at the best and worst tiers", {
+  # Super prime new: 4.41, prime 6.15, half-gap 0.87 used on both sides.
+  expect_equal(
+    loan_rate_scenarios("super_prime", "new"),
+    c(conservative = 5.28, typical = 4.41, generous = 3.54)
+  )
+  # Deep subprime used: 21.62, subprime 19.10, half-gap 1.26.
+  expect_equal(
+    loan_rate_scenarios("deep_subprime", "used"),
+    c(conservative = 22.88, typical = 21.62, generous = 20.36)
+  )
+  expect_error(loan_rate_scenarios("excellent"), "unknown tier 'excellent'")
+})
+
+test_that("money factor scenarios are APR / 2400", {
+  expect_equal(money_factor_scenarios(c(6.15, 2.4)), c(0.0025625, 0.001))
+})
+
+test_that("mileage adjustment is linear at AAA's below and above rates", {
+  # 5,000 miles over x 3 years x $0.0968 = $1,452 less value.
+  expect_equal(dep_mileage_adjustment(20000, 3), 1452)
+  # 5,000 miles under x 2 years x $0.0838 = $838 more value (negative).
+  expect_equal(dep_mileage_adjustment(10000, 2), -838)
+  expect_equal(dep_mileage_adjustment(15000, 5), 0)
+})
+
+test_that("Argonne repair per mile matches the report's coefficients", {
+  # $30,000 gas car: exp(0.6) = 1.822119. The report's printed coefficients
+  # are 5/300 in year 5 and 6/300 (0.020) in year 6; 10/300 in year 10. Gap
+  # research worked $0.0304 and $0.0608 a mile (2019 dollars), which these
+  # round to.
+  expect_equal(argonne_age_coefficient(c(3, 4, 5, 6)), c(1, 3, 5, 6) / 300)
+  expect_equal(argonne_repair_per_mile(5, 30000), 0.030369, tolerance = 1e-6)
+  expect_equal(argonne_repair_per_mile(6, 30000), 0.036442, tolerance = 1e-6)
+  expect_equal(argonne_repair_per_mile(10, 30000), 0.060737, tolerance = 1e-6)
+  expect_equal(argonne_repair_per_mile(1:2, 30000), c(0, 0))
+  # Type and powertrain multipliers: SUV 0.91 x EV 0.67.
+  expect_equal(
+    argonne_repair_per_mile(6, 30000, "suv", "ev"),
+    0.036442 * 0.91 * 0.67,
+    tolerance = 1e-6
+  )
+})
+
+test_that("maintenance adds the repair term only from year 6", {
+  # AAA weighted 11.73 cents x 12,000 = $1,407.60; year 6 adds
+  # 0.020 x 1.822119 x 12,000 = $437.31 at a CPI ratio of 1.
+  m <- maintenance_by_year(
+    years = 6,
+    miles_per_year = 12000,
+    msrp_when_new = 30000,
+    cpi_ratio = 1
+  )
+  expect_equal(m, c(rep(1407.60, 5), 1844.91))
+  # Years 3 to 5 carry no repair term (the AAA base covers them).
+  expect_equal(m[3], 1407.60)
+})
+
+test_that("maintenance stops with a clear message while the CPI ratio is unset", {
+  expect_error(
+    maintenance_by_year(6, 12000, 30000, cpi_ratio = NA),
+    "argonne_cpi_ratio is not set"
+  )
+  # Holding periods that never reach year 6 do not need it.
+  expect_equal(
+    maintenance_by_year(5, 12000, 30000, cpi_ratio = NA),
+    rep(1407.60, 5)
+  )
+})
+
+test_that("a cash purchase totals cash out plus forgone interest minus resale", {
+  # $30,000 + $2,000 fees up front; 3 years at $2,000 a year; resale $18,000;
+  # 4% savings compounded monthly: 32,000 x ((1 + 0.04/12)^36 - 1) =
+  # $4,072.70; total $24,072.70.
+  r <- total_cost_buy(
+    purchase_price = 30000,
+    upfront_fees = 2000,
+    resale_value = 18000,
+    holding_years = 3,
+    miles_per_year = 12000,
+    running = yearly_costs(3, fuel = 1500, insurance = 500),
+    savings_rate = 0.04
+  )
+  expect_equal(r$opportunity_cost, 4072.70)
+  expect_equal(r$total_cost, 24072.70)
+  expect_equal(r$per_month, 24072.70 / 36)
+  expect_equal(r$per_mile, 24072.70 / 36000)
+  expect_false(r$underwater_at_sale)
+})
+
+test_that("a loan purchase sold early adds payments made and the payoff", {
+  # $25,000 financed at 6% for 60 months: $483.32 a month; 36 payments
+  # $17,399.52; balance after 36 months $10,905.10. Up front $5,000 down +
+  # $2,000 fees. Forgone interest at 4% monthly on the up-front cash and
+  # each payment to month 36: $1,945.30. Total $25,249.92.
+  r <- total_cost_buy(
+    purchase_price = 30000,
+    upfront_fees = 2000,
+    resale_value = 18000,
+    holding_years = 3,
+    miles_per_year = 12000,
+    running = yearly_costs(3, fuel = 2000),
+    loan = list(down_payment = 5000, apr = 0.06, term_months = 60),
+    savings_rate = 0.04
+  )
+  expect_equal(r$loan_payments, 17399.52)
+  expect_equal(r$loan_payoff_at_sale, 10905.10)
+  expect_equal(r$opportunity_cost, 1945.30)
+  expect_equal(r$total_cost, 25249.92)
+  expect_false(r$underwater_at_sale)
+})
+
+test_that("a long loan with almost nothing down can be underwater at sale", {
+  # $29,999 financed at 9% for 72 months; owed about $21,730 after 2 years,
+  # against a $20,000 resale value.
+  r <- total_cost_buy(
+    purchase_price = 30000,
+    upfront_fees = 0,
+    resale_value = 20000,
+    holding_years = 2,
+    miles_per_year = 12000,
+    running = yearly_costs(2),
+    loan = list(down_payment = 1, apr = 0.09, term_months = 72),
+    savings_rate = 0
+  )
+  expect_true(r$underwater_at_sale)
+})
+
+test_that("0% financing beats a $3,000 rebate at 6% on this example", {
+  # Nebraska tax at 7% (5.5% state + 1.5% Omaha). A: $30,000 at 0%, tax
+  # $2,100, payments $30,000. B: rebate assigned at sale, $27,000 at 6%,
+  # tax $1,890, payments $31,319.10 (59 x $521.99 + $521.69). Kept 5 years,
+  # resale $15,000, no running costs or savings rate.
+  tax_a <- ne_sales_tax(30000, 0.055, 0.015)$total_sales_tax
+  tax_b <- ne_sales_tax(
+    30000,
+    0.055,
+    0.015,
+    manufacturer_rebate = 3000,
+    rebate_assigned_to_dealer_at_sale = TRUE
+  )$total_sales_tax
+  expect_equal(c(tax_a, tax_b), c(2100, 1890))
+  a <- total_cost_buy(
+    30000,
+    tax_a,
+    15000,
+    5,
+    12000,
+    yearly_costs(5),
+    loan = list(down_payment = 0.01, apr = 0, term_months = 60),
+    savings_rate = 0
+  )
+  b <- total_cost_buy(
+    27000,
+    tax_b,
+    15000,
+    5,
+    12000,
+    yearly_costs(5),
+    loan = list(down_payment = 0.01, apr = 0.06, term_months = 60),
+    savings_rate = 0
+  )
+  # The 1 cent down payment keeps the loan path; it shifts each total by
+  # about a cent, inside the tolerance.
+  expect_equal(a$total_cost, 17100.00, tolerance = 0.02, scale = 1)
+  expect_equal(b$total_cost, 18209.10, tolerance = 0.02, scale = 1)
+  expect_lt(a$total_cost, b$total_cost)
+})
+
+test_that("the Fed sample lease totals to Regulation M's total of payments", {
+  # Published form: $3,500 cap cost reduction, $135 other amounts due at
+  # signing (4,241.94 - 3,500 - 256.94 first payment - 350 deposit), 48
+  # payments of $256.94, $400 disposition fee: total of payments $16,368.12.
+  lease <- list(total_monthly_payment = 256.94)
+  r <- total_cost_lease(
+    lease = lease,
+    term_months = 48,
+    cash_down = 3500,
+    upfront_fees = 135,
+    disposition_fee = 400,
+    miles_per_year = 15000,
+    running = yearly_costs(4),
+    savings_rate = 0
+  )
+  expect_equal(r$total_cost, 16368.12)
+})
+
+test_that("a lease charges for miles over the allowance only", {
+  # 15,000 a year against 12,000 allowed, 3 years, $0.15 a mile = $1,350.
+  lease <- list(total_monthly_payment = 300)
+  over <- total_cost_lease(
+    lease,
+    36,
+    0,
+    0,
+    0,
+    15000,
+    yearly_costs(3),
+    mileage_allowance_per_year = 12000,
+    overage_per_mile = 0.15,
+    savings_rate = 0
+  )
+  under <- total_cost_lease(
+    lease,
+    36,
+    0,
+    0,
+    0,
+    10000,
+    yearly_costs(3),
+    mileage_allowance_per_year = 12000,
+    overage_per_mile = 0.15,
+    savings_rate = 0
+  )
+  expect_equal(over$end_charges, 1350)
+  expect_equal(under$end_charges, 0)
+  expect_equal(over$total_cost, 300 * 36 + 1350)
+})
+
+test_that("yearly_costs refuses a vector of the wrong length", {
+  expect_error(yearly_costs(3, fuel = c(1, 2)), "fuel has 2 values for 3 years")
+})
+
+test_that("a loan costs more than cash above the savings rate and less below it", {
+  args <- list(
+    purchase_price = 30000,
+    upfront_fees = 0,
+    resale_value = 18000,
+    holding_years = 3,
+    miles_per_year = 12000,
+    running = yearly_costs(3),
+    savings_rate = 0.04
+  )
+  cash <- do.call(total_cost_buy, args)$total_cost
+  loan_at <- function(apr) {
+    do.call(
+      total_cost_buy,
+      c(
+        args,
+        list(loan = list(down_payment = 3000, apr = apr, term_months = 60))
+      )
+    )$total_cost
+  }
+  # Regression test for the 2026-12-06 finding: payments carried no forgone
+  # interest, so a 5.28% loan came out cheaper than cash at 4% savings.
+  expect_gt(loan_at(0.0528), cash)
+  expect_lt(loan_at(0.02), cash)
+})

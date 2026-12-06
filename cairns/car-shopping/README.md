@@ -4,8 +4,8 @@ stage: cairn
 kind: gear
 started: 2026-12-01
 updated: 2026-12-05
-status: v0 cost engine in R with fixture tests, 2026-12-06; no totals or interface yet.
-next: Add totals and comparisons (loan, lease, cash) and the rate scenarios, then the fixtures that need no other decision.
+status: v0 cost engine in R with totals and comparisons, 2026-12-06; no interface yet.
+next: Fill the CPI ratio, add break-even miles, then decide delivery (Shinylive checks) and build the v1 interface.
 tags: [cars, personal-finance, loans, leasing, depreciation, calculator]
 links:
   repo:
@@ -215,7 +215,13 @@ Plain R functions in [`R/`](R/), one file per formula group: `loan.R`, `lease.R`
 Every value is an input; the Nebraska tables are dated settings at the top of `nebraska.R`.
 Tests in [`tests/testthat/`](tests/testthat/) read the 32 fixtures and check each expected output within its tolerance, plus a negative test for each named common mistake; run them from this folder with `Rscript tests/run-tests.R` (base R, testthat and jsonlite).
 On 2026-12-06 they passed (286 checks, R 4.3.3 in a cloud session), and three planted mistakes (the $5 fee scaled by age, rent on the adjusted cap cost alone, gas growth from year 1) each failed the test that names them.
-Not in v0: totals and comparisons across loan, lease and cash; the rate scenarios; any interface.
+**Totals and comparisons (2026-12-06).**
+Added `settings.R` (dated defaults: Experian Q2 2026 tiers, depreciation bands, AAA 2026 mileage and maintenance figures, Argonne repair coefficients, a 4% savings rate), `scenarios.R` (conservative / typical / generous APRs and money factors), `maintenance.R`, the mileage adjustment in `depreciation.R`, and `totals.R` (total cost of buying with cash or a loan, or leasing, with per-month and per-mile figures and an underwater flag).
+Forgone interest at the savings rate applies to everything paid toward the car (up front and each payment, compounded monthly), so a loan costs more than cash whenever its rate is above the savings rate; running costs are left out of it, being the same however the car is paid for.
+[`examples/compare-example.R`](examples/compare-example.R) runs one made-up car through cash, a loan and a lease under every rate scenario and depreciation band; `Rscript examples/compare-example.R`.
+Tests: 426 checks pass, including hand-derived totals (worked independently in Python), the Federal Reserve sample lease reproducing Regulation M's published total of payments ($16,368.12), and a 0% financing versus $3,000 rebate case.
+Two gaps: the CPI ratio that brings Argonne's 2019 repair costs to today is not set (the BLS API refused an agent on 2026-12-06), so maintenance stops with a message for holding periods reaching the car's sixth year; and Argonne's printed coefficients disagree with its stated step (0.0167 + 0.00333 is not the printed 0.020), so the code uses the exact form, year / 300, which matches every printed value.
+Not yet: break-even miles, used-car totals from the curve's middle, the interface.
 The code is formatted with Air (0.13.0, 2026-12-06); `air format --check .` from the repository root reports no changes.
 
 ## Open threads
