@@ -11,9 +11,12 @@
 # and balance, the balance after each month (balance[k + 1] is after month k).
 loan_schedule <- function(principal, apr, term_months) {
   stopifnot(
-    is.numeric(principal), principal > 0,
-    is.numeric(apr), apr >= 0,
-    term_months >= 1, term_months == round(term_months)
+    is.numeric(principal),
+    principal > 0,
+    is.numeric(apr),
+    apr >= 0,
+    term_months >= 1,
+    term_months == round(term_months)
   )
   n <- term_months
   r <- apr / 12
@@ -38,7 +41,9 @@ loan_schedule <- function(principal, apr, term_months) {
   if (final_payment < 0 || any(balance < 0)) {
     stop(sprintf(
       "loan_schedule: a payment of %.2f rounded to cents overpays $%.2f over %d months; use a shorter term",
-      payment, principal, n
+      payment,
+      principal,
+      n
     ))
   }
 

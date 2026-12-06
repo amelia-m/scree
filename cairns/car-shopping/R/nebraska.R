@@ -12,14 +12,30 @@ ne_base_tax_table <- data.frame(
 # 60-3,187(2), read 2026-12-02: share of the base tax due in each registration
 # year (year 1 is the current model year). Year 14 and later pay nothing.
 ne_age_fraction <- c(
-  1.00, 0.90, 0.80, 0.70, 0.60, 0.51, 0.42, 0.33, 0.24, 0.15, 0.15, 0.07, 0.07
+  1.00,
+  0.90,
+  0.80,
+  0.70,
+  0.60,
+  0.51,
+  0.42,
+  0.33,
+  0.24,
+  0.15,
+  0.15,
+  0.07,
+  0.07
 )
 
 # Nebraska DMV registration page, read 2026-12-02: yearly alternative fuel fees.
 ne_alternative_fuel_fee <- c(gas = 0, hybrid = 0, phev = 75, ev = 150)
 
 ne_base_tax <- function(msrp_when_new) {
-  stopifnot(is.numeric(msrp_when_new), length(msrp_when_new) == 1, msrp_when_new >= 0)
+  stopifnot(
+    is.numeric(msrp_when_new),
+    length(msrp_when_new) == 1,
+    msrp_when_new >= 0
+  )
   i <- findInterval(msrp_when_new, ne_base_tax_table$msrp_from)
   ne_base_tax_table$base_tax[i]
 }
@@ -47,11 +63,14 @@ ne_motor_vehicle_fee <- function(msrp_when_new, registration_year_index) {
 # newer_than_current_model_year: a car registered before its model year is
 # current pays 95% of the first-year tax in its second period (60-3,187(6))
 # and the first-year fee for six periods (60-3,190(9)).
-ne_yearly_registration <- function(msrp_when_new, registration_year_index,
-                                   powertrain = c("gas", "hybrid", "phev", "ev"),
-                                   newer_than_current_model_year = FALSE,
-                                   registration_fee = 15,
-                                   per_registration_fund_fees = 5.5) {
+ne_yearly_registration <- function(
+  msrp_when_new,
+  registration_year_index,
+  powertrain = c("gas", "hybrid", "phev", "ev"),
+  newer_than_current_model_year = FALSE,
+  registration_fee = 15,
+  per_registration_fund_fees = 5.5
+) {
   powertrain <- match.arg(powertrain)
   year <- registration_year_index
   stopifnot(year >= 1, year == round(year))
@@ -85,11 +104,16 @@ ne_yearly_registration <- function(msrp_when_new, registration_year_index,
 # A trade-in reduces the base only if it is an owned vehicle, not a returned
 # lease. A manufacturer rebate reduces it only if assigned to the dealer at
 # the time of sale. State and local tax are each rounded to cents.
-ne_sales_tax <- function(vehicle_price, state_rate, local_rate,
-                         taxable_dealer_charges = 0, trade_in_allowance = 0,
-                         trade_in_is_returned_lease = FALSE,
-                         manufacturer_rebate = 0,
-                         rebate_assigned_to_dealer_at_sale = FALSE) {
+ne_sales_tax <- function(
+  vehicle_price,
+  state_rate,
+  local_rate,
+  taxable_dealer_charges = 0,
+  trade_in_allowance = 0,
+  trade_in_is_returned_lease = FALSE,
+  manufacturer_rebate = 0,
+  rebate_assigned_to_dealer_at_sale = FALSE
+) {
   trade <- if (trade_in_is_returned_lease) 0 else trade_in_allowance
   rebate <- if (rebate_assigned_to_dealer_at_sale) manufacturer_rebate else 0
   base <- max(0, vehicle_price + taxable_dealer_charges - trade - rebate)

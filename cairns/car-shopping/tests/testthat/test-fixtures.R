@@ -22,8 +22,10 @@ for (case in cases) {
           info = sprintf("%s: engine gave no output '%s'", case$id, name)
         )
         expect_equal(
-          actual[[name]], case$expected[[name]]$value,
-          tolerance = tolerance_for(case, name) + 1e-9, scale = 1,
+          actual[[name]],
+          case$expected[[name]]$value,
+          tolerance = tolerance_for(case, name) + 1e-9,
+          scale = 1,
           info = sprintf("%s: %s", case$id, name)
         )
       }
@@ -37,15 +39,28 @@ for (case in cases) {
           for (name in names(m$wrong_outputs)) {
             expect_true(
               !is.null(actual[[name]]),
-              info = sprintf("%s: engine gave no output '%s' named by a mistake", case$id, name)
+              info = sprintf(
+                "%s: engine gave no output '%s' named by a mistake",
+                case$id,
+                name
+              )
             )
           }
-          gaps <- vapply(names(m$wrong_outputs), function(name) {
-            abs(actual[[name]] - m$wrong_outputs[[name]]) - tolerance_for(case, name)
-          }, numeric(1))
+          gaps <- vapply(
+            names(m$wrong_outputs),
+            function(name) {
+              abs(actual[[name]] - m$wrong_outputs[[name]]) -
+                tolerance_for(case, name)
+            },
+            numeric(1)
+          )
           expect_true(
             any(gaps > 0),
-            info = sprintf("%s: result matches the mistake '%s'", case$id, m$mistake)
+            info = sprintf(
+              "%s: result matches the mistake '%s'",
+              case$id,
+              m$mistake
+            )
           )
         })
       })

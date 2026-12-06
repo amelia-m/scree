@@ -45,7 +45,10 @@ test_that("dep_fit stops when prices rise with age, naming the bad rates", {
 })
 
 test_that("a lease with the residual above the adjusted cap cost stops", {
-  expect_error(lease_payment(20000, 5000, 18000, 36, 0.002), "residual is above")
+  expect_error(
+    lease_payment(20000, 5000, 18000, 36, 0.002),
+    "residual is above"
+  )
 })
 
 test_that("a lease with a fractional term stops", {

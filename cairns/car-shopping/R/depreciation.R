@@ -10,12 +10,21 @@ dep_value <- function(price_new, d1, d, age) {
 # A used car bought at purchase_age and kept holding_years.
 # Convention (Amelia, 2026-12-05, "keep all four"): the curve's ratio
 # value(sale age) / value(purchase age) is applied to the price actually paid.
-dep_used_resale <- function(price_new, d1, d, purchase_age, holding_years,
-                            purchase_price) {
+dep_used_resale <- function(
+  price_new,
+  d1,
+  d,
+  purchase_age,
+  holding_years,
+  purchase_price
+) {
   ratio <- dep_value(price_new, d1, d, purchase_age + holding_years) /
     dep_value(price_new, d1, d, purchase_age)
   resale <- round_cents(purchase_price * ratio)
-  list(resale_value = resale, depreciation_cost = round_cents(purchase_price - resale))
+  list(
+    resale_value = resale,
+    depreciation_cost = round_cents(purchase_price - resale)
+  )
 }
 
 # Fit d1 and d to observed prices at ages >= 1, with price new known.
@@ -24,7 +33,9 @@ dep_used_resale <- function(price_new, d1, d, purchase_age, holding_years,
 # Needs at least two distinct ages.
 dep_fit <- function(price_new, ages, prices) {
   stopifnot(
-    length(ages) == length(prices), all(ages >= 1), all(prices > 0),
+    length(ages) == length(prices),
+    all(ages >= 1),
+    all(prices > 0),
     length(unique(ages)) >= 2
   )
   y <- log(prices / price_new)
@@ -34,7 +45,8 @@ dep_fit <- function(price_new, ages, prices) {
   if (fit$d1 < 0 || fit$d1 >= 1 || fit$d < 0 || fit$d >= 1) {
     stop(sprintf(
       "dep_fit: the prices give d1 = %.4f and d = %.4f; both must be from 0 to below 1 (do the prices rise with age?)",
-      fit$d1, fit$d
+      fit$d1,
+      fit$d
     ))
   }
   fit
