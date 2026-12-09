@@ -16,7 +16,7 @@ Summarised 2026-12-09 from `git log` and the root `TODO.md`; the rest of this fi
 - A headless check on 2026-12-04 found low contrast on the pressed buttons in dark mode and on two occupation bars; the colours were changed on 2026-12-09 (ea0669a), and a tick overlap at 320px width is still open.
 - Some sources were saved to Zotero (My Library > scree) on 2026-12-04 and 2026-12-08; the Zotero item in the root `TODO.md` has the list.
 - The 2026-12-09 sweep fixed stale text in this file, `README.md` and `TODO.md` (2e8f968) and qualified the page's "four and a half times" heading as holding at the default setting (b9d9ff1).
-- Open items: the "Skydiver infographic" items and "Save the skydiver sources to Zotero" in the root `TODO.md`, besides this cairn's `TODO.md`.
+- Open items: this cairn's `TODO.md`, which since 2026-12-09 also holds the "Skydiver infographic" items and "Save the skydiver sources to Zotero", moved from the root `TODO.md`.
 
 ## Goal for the next session
 
