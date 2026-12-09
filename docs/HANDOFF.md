@@ -1,6 +1,6 @@
 # Handoff: Scree
 
-Context for a local Claude Code session picking up this repo. Written 2026-12-01 at the end of the claude.ai session where Scree was named and scaffolded. Open items live in [`../TODO.md`](../TODO.md); this file explains what was decided and why.
+Context for a Claude Code session picking up this repo. Written 2026-12-01 at the end of the claude.ai session where Scree was named and scaffolded; updated 2026-12-09. Open items live in [`../TODO.md`](../TODO.md); this file explains what was decided and why. Where this file and `.agents/project-profile.md` differ, the profile wins.
 
 ## What Scree is
 
@@ -19,13 +19,15 @@ A home for Amelia's side projects: mostly nerdy, fun, and often unfinished. It i
   - **Rabbit Hole**: a random deep dive on something she found interesting. Example: the PhD x skydiving license x woman joint-probability project.
   - **Gear**: a tool built to solve a problem she stumbled across. Examples: recode-studio, table-explorer. Amelia rejected "Side Quest" for this because these tools "don't really feel adventurous enough to be 'quests'".
 
+- **Marginalia** is the writing layer for any stage (`marginalia/`) (Amelia, 2026-12-09: "Writing layer (Recommended)").
+- **Side Quests** is the public label for the website's "fun" section, not a kind in the repo (Amelia, 2026-12-09).
+
 ## Proposed but not yet confirmed
 
 See `TODO.md` for full wording and alternatives.
 
-- **Marginalia** as the writing layer for any stage (`marginalia/`). The skeleton assumes this.
-- **Side Quests**: role undecided (public website label, future third kind, or drop).
 - **Website mapping**: Trails as the projects page filterable by kind, Marginalia as notes.
+- **Gear or Tools**: Amelia, 2026-12-09: "I think keep tools instead of gear for now. can revisit later maybe". Whether that renames the kind is not yet confirmed.
 
 ## Names considered along the way
 
@@ -33,10 +35,9 @@ For reference if any naming gets revisited. Liked by Amelia: Side Quests, Rabbit
 
 ## Repo state
 
-- GitHub: `amelia-m/scree`, created by Amelia on 2026-12-01 (empty at creation; visibility not confirmed to Claude).
+- GitHub: `amelia-m/scree`, created by Amelia on 2026-12-01; public (Amelia, 2026-12-01: "leave it").
 - Local clone: on Amelia's machine, under her `git/aam` folder (full path removed 2026-12-09: it named her user account).
-- Files written into the clone by the claude.ai session: `README.md`, `TODO.md`, `ideas.md`, `docs/HANDOFF.md`, `templates/entry.md`, `cairns/phd-skydiver-woman/README.md`, `trails/.gitkeep`, `marginalia/.gitkeep`. **Not committed or pushed yet.**
-- The claude.ai session could not create or push to the repo (GitHub integration returned 403), which is why the files were written locally instead.
+- The first commit was pushed 2026-12-01 (34b9504). The car-shopping cairn is developed on branch `claude/laughing-lamport-3ddfyt` in cloud sessions.
 
 ## Conventions for agents working here
 
@@ -44,4 +45,4 @@ For reference if any naming gets revisited. Liked by Amelia: Side Quests, Rabbit
 - Promotion: idea line in `ideas.md` -> struck through and linked to `cairns/<slug>/` -> folder moved to `trails/<slug>/` with `stage` updated. Demotion back to scree is allowed, with a note on why.
 - Generate dates (for example `date +%F`) rather than typing them.
 - Keep `TODO.md` current, in full wording, and carry unaddressed items forward.
-- Follow Amelia's global rules: no em dashes anywhere; confirm before commits that go outward, pushes, adding remotes, or anything destructive; ask before reading outside this repo (including recode-studio, table-explorer, or sibling folders in `~/git/aam`).
+- Follow Amelia's global rules and `.agents/project-profile.md`: no em dashes anywhere; agents may push their own branches (the profile delegates this), but merging, force-pushing, repository settings, adding remotes and anything destructive wait for Amelia; ask before reading outside this repo (including recode-studio, table-explorer, or sibling folders in `~/git/aam`).

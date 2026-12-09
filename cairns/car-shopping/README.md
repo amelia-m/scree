@@ -219,7 +219,7 @@ On 2026-12-06 they passed (286 checks, R 4.3.3 in a cloud session), and three pl
 Added `settings.R` (dated defaults: Experian Q2 2026 tiers, depreciation bands, AAA 2026 mileage and maintenance figures, Argonne repair coefficients, a 4% savings rate), `scenarios.R` (conservative / typical / generous APRs and money factors), `maintenance.R`, the mileage adjustment in `depreciation.R`, and `totals.R` (total cost of buying with cash or a loan, or leasing, with per-month and per-mile figures and an underwater flag).
 Forgone interest at the savings rate applies to everything paid toward the car (up front and each payment, compounded monthly), so a loan costs more than cash whenever its rate is above the savings rate; running costs are left out of it, being the same however the car is paid for.
 [`examples/compare-example.R`](examples/compare-example.R) runs one made-up car through cash, a loan and a lease under every rate scenario and depreciation band; `Rscript examples/compare-example.R`.
-Tests: 426 checks pass, including hand-derived totals (worked independently in Python), the Federal Reserve sample lease reproducing Regulation M's published total of payments ($16,368.12), and a 0% financing versus $3,000 rebate case.
+Tests: 459 checks pass (2026-12-09, `Rscript tests/run-tests.R`), including hand-derived totals (worked independently in Python, `tests/derivations/expected_totals.py`), the Federal Reserve sample lease reproducing Regulation M's published total of payments ($16,368.12), and a 0% financing versus $3,000 rebate case.
 Two gaps: the CPI ratio that brings Argonne's 2019 repair costs to today is not set (the BLS API refused an agent on 2026-12-06), so maintenance stops with a message for holding periods reaching the car's sixth year; and Argonne's printed coefficients disagree with its stated step (0.0167 + 0.00333 is not the printed 0.020), so the code uses the exact form, year / 300, which matches every printed value.
 Not yet: break-even miles, used-car totals from the curve's middle, the interface.
 The code is formatted with Air (0.13.0, 2026-12-06); `air format --check .` from the repository root reports no changes.
@@ -249,7 +249,7 @@ The research note named in brackets has the evidence.
 - Whether a Posit account (shinyapps.io or Connect Cloud) is acceptable if a regular Shiny app is chosen. [platform memo]
 - How to handle vPIC's conflicting limits (its FAQ says no daily limit, its About page mentions quotas): a client-side throttle or its standalone database. [verify depreciation and running]
 - Not researched, to research if wanted: self-hosted Shiny Server, other static and proxy hosts, and JavaScript chart libraries and their sizes. [platform memo]
-- Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): R installed in the cloud session (Amelia, 2026-12-06: "Install r here"); v0 is plain sourced R files.
+- Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): R installed in the cloud session (Amelia, 2026-12-06: "Install r here"). v0 is plain sourced R files (the session's choice, not one Amelia stated).
 
 **Financing** [financing]
 

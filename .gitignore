@@ -2,3 +2,13 @@ _scratch/
 
 # Large public data extracts, regenerated locally rather than kept in history
 cairns/phd-skydiver-woman/data/acs2024_pums_prof_doct_25plus.csv
+
+# R and Python session leftovers
+.RData
+.Rhistory
+__pycache__/
+
+# Quarto output
+_freeze/
+_site/
+.quarto/
