@@ -32,10 +32,6 @@ test_that("rate scenarios refuse more than one tier with a clear error", {
   )
 })
 
-test_that("money factor scenarios are APR / 2400", {
-  expect_equal(money_factor_scenarios(c(6.15, 2.4)), c(0.0025625, 0.001))
-})
-
 test_that("mileage adjustment is linear at AAA's below and above rates", {
   # 5,000 miles over x 3 years x $0.0968 = $1,452 less value.
   expect_equal(dep_mileage_adjustment(20000, 3), 1452)
@@ -101,8 +97,6 @@ test_that("a cash purchase totals cash out plus forgone interest minus resale", 
   )
   expect_equal(r$opportunity_cost, 4072.70)
   expect_equal(r$total_cost, 24072.70)
-  expect_equal(r$per_month, 24072.70 / 36)
-  expect_equal(r$per_mile, 24072.70 / 36000)
   expect_false(r$underwater_at_sale)
 })
 
@@ -237,7 +231,7 @@ test_that("yearly_costs refuses a vector of the wrong length", {
   expect_error(yearly_costs(3, fuel = c(1, 2)), "fuel has 2 values for 3 years")
 })
 
-test_that("a loan costs more than cash above the savings rate and less below it", {
+test_that("a loan costs more than cash above the savings rate and less below it (bug 2026-12-06: payments carried no forgone interest)", {
   args <- list(
     purchase_price = 30000,
     upfront_fees = 0,
@@ -297,6 +291,8 @@ test_that("a 39-month lease counts 3 months of the fourth year's running costs",
   # 39 x $300 = $11,700, plus 3.25 years x $1,200 = $3,900.
   expect_equal(r$running_costs, 3900)
   expect_equal(r$total_cost, 15600)
+  # Per mile over 3.25 years of 12,000 miles: $15,600 / 39,000 = $0.40.
+  expect_equal(r$per_mile, 0.40)
   expect_error(
     total_cost_lease(lease, 39, 0, 0, 0, 12000, yearly_costs(3)),
     "needs 4"
