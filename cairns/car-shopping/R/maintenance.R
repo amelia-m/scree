@@ -7,8 +7,9 @@
 # The report, as quoted in research/2026-12-02-gap-research.md, prints 0 in
 # years 1 and 2, 0.00333 in 3, 0.010 in 4, 0.0167 in 5,
 # "then increases by 0.00333 for each subsequent year (e.g. 0.020 in year 6)".
-# Adding 0.00333 to 0.0167 gives 0.02003, not the printed 0.020; every printed
-# value is a multiple of 1/300 (1, 3, 5, 6 three-hundredths), so this uses the
+# Adding 0.00333 to 0.0167 gives 0.02003, not the printed 0.020; every value
+# quoted in the gap research for years 3 to 6 is a multiple of 1/300 (1, 3,
+# 5, 6 three-hundredths), so this uses the
 # exact form: 1/300 in year 3, 3/300 in year 4, age/300 from year 5
 # (interpretation, 2026-12-06). The report defines it to year 15; later years
 # keep the year 15 value.

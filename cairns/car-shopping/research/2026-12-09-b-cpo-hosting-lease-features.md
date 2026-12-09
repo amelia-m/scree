@@ -6,6 +6,7 @@ Paths are relative to `cairns/car-shopping/` unless they start with `/`.
 All pages were read on 2026-12-09.
 "Raw" means the wording was read from the downloaded page or PDF text (curl, then tag stripping or `pdftotext`); "search summary" means it comes only from a WebSearch result summary and is unconfirmed.
 Scratch files (download scripts, size measurements, downloaded pages) are under `/home/user/scree/_scratch/agents/b/`.
+The downloads and scripts named here stayed in the session's scratch folder and were not committed, so they are not in this repository.
 
 ## Question
 

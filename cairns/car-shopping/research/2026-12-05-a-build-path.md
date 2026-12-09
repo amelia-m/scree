@@ -355,7 +355,7 @@ Deferred by me:
 
 ## Files written
 
-- `/home/user/scree/_scratch/options-review/2026-12-05-a-build-path.md` (this file).
+- `/home/user/scree/_scratch/options-review/2026-12-05-a-build-path.md` (this file) (moved to `research/`).
 - No scratch files; `/home/user/scree/_scratch/options-review/a-scratch/` was not created.
 
 Claims I did not check directly, each with the check that would settle it:

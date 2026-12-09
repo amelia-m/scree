@@ -335,5 +335,5 @@ Claims I did not check directly, with the check that would settle each:
 
 ## Files written
 
-- `/home/user/scree/_scratch/options-review/2026-12-05-c-value-running.md` (this file).
+- `/home/user/scree/_scratch/options-review/2026-12-05-c-value-running.md` (this file) (moved to `research/`).
 - No scratch files; the arithmetic was a one-off `python3 -I -c` command with no file written.

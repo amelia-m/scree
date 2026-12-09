@@ -5,6 +5,7 @@ Researched 2026-12-02 by a Claude Code agent (Claude Opus 5.5) with curl, pdftot
 Every quotation below was read from raw text (statute HTML, PDFs turned to text with `pdftotext -layout`), not from a WebFetch summary.
 All sources were accessed 2026-12-02.
 Downloads are in `_scratch/followups/verify-nebraska-downloads/`; the small helper scripts are in `_scratch/followups/verify-nebraska-scripts/`.
+The downloads and scripts named here stayed in the session's scratch folder and were not committed, so they are not in this repository.
 No API was called, no form was submitted, and nobody was contacted.
 
 ## Summary

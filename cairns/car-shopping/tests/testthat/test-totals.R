@@ -37,7 +37,7 @@ test_that("mileage adjustment is linear at AAA's below and above rates", {
   expect_equal(dep_mileage_adjustment(15000, 5), 0)
 })
 
-test_that("Argonne repair per mile matches the report's coefficients", {
+test_that("Argonne repair per mile follows the year / 300 reading of the report's coefficients", {
   # $30,000 gas car: exp(0.6) = 1.822119. The report's printed coefficients
   # are 5/300 in year 5 and 6/300 (0.020) in year 6; 10/300 in year 10. Gap
   # research worked $0.0304 a mile in year 5 (2019 dollars); year 10 here is
