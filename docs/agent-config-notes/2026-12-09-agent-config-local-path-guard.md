@@ -1,7 +1,7 @@
 # Note for agent-config: a check that keeps local paths out of commits
 
 Drafted: 2026-12-09, by Claude Code (Claude Opus 5.5) in a Scree session, for Amelia to carry to agent-config.
-Status: draft; nothing in agent-config has been read or changed, so names below that refer to agent-config (scripts, folders) are guesses to check there.
+Status: sent to agent-config by Amelia on 2026-12-09; nothing in agent-config has been read or changed from here, so names below that refer to agent-config (scripts, folders) are guesses to check there.
 
 ## What happened
 
