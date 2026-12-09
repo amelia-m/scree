@@ -39,6 +39,7 @@ Pushing covers an agent's own branch, never `main`.
 - Forge: GitHub; PR means pull request.
 - Branch clean-up: both: the forge deletes merged head branches once Amelia switches that on, and agents delete local and remote branches that `cleanup-merged-branches.ps1` proves merged, one per call, each reported.
   Amelia, 2026-12-01: "Both".
+  In a cloud session without PowerShell, branch clean-up waits for a local session: the script is PowerShell and lives in agent-config, and the cloud proxy refuses branch deletes (provisional, agent's decision, 2026-12-09).
 - Still Amelia's every time: merging, deleting a branch or tag holding work found nowhere else, force-pushing, rewriting history, repository settings.
 - Forge settings checked 2026-12-01 (`gh api repos/amelia-m/scree` and `.../rulesets`): no rulesets, so `main` is unprotected; `delete_branch_on_merge` false; `allow_auto_merge` false.
   Amelia, 2026-12-08: add a ruleset on `main` and switch on automatic deletion of head branches (her settings changes; not yet confirmed done).
