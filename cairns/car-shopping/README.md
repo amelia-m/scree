@@ -158,11 +158,11 @@ What a web search on 2026-12-01 found (provider pages not all read; see the sour
 ## Proposed build phases
 
 1. **v0: cost engine.**
-   Pure functions for the loan, lease, depreciation (including curve fitting from price points), fuel and the totals, with tests on hand-checked examples: an amortization schedule checked against a known calculator result, a 0% loan, a cash purchase, a lease payment checked by hand, a curve fit on made-up price points with known `d1` and `d`, a one-year holding period.
+   Pure functions for the loan, lease, depreciation (including curve fitting from price points), fuel and the totals, with tests on hand-checked examples: an amortization schedule derived by hand and checked two ways, a 0% loan, a cash purchase, a lease payment checked by hand, a curve fit on made-up price points with known `d1` and `d`, a one-year holding period.
    Nebraska taxes and fees in a settings table once they are sourced.
    No interface.
    Built 2026-12-06 (see "Where it stands").
-   One of the listed tests does not exist yet: the loan cases rest on hand derivation checked two ways, not on an outside calculator.
+   No outside-calculator test is planned: the loan cases rest on hand derivation checked two ways (cent-rounded schedule and closed form), and `fixtures/fixtures.md` records that Regulation Z's published samples cannot check a standard monthly amortization.
   A one-year holding period is tested since 2026-12-09 (cash and a 60-month loan, in `tests/testthat/test-totals.R`).
 2. **v1: comparison interface.**
    Enter 2 to 4 cars side by side, each new or used, bought or leased; scenario toggles for rate, gas price and depreciation; a stacked bar of the cost breakdown and a table of the headline numbers.
