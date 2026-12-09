@@ -57,7 +57,11 @@ wheel_tax_amount <- function(city, other) {
   } else if (city == "none") {
     0
   } else {
-    ne_wheel_tax_cities$amount[ne_wheel_tax_cities$city == city]
+    amount <- ne_wheel_tax_cities$amount[ne_wheel_tax_cities$city == city]
+    if (length(amount) != 1) {
+      stop(sprintf("no wheel tax listed for '%s'; choose Other amount", city))
+    }
+    amount
   }
 }
 car_defaults <- function(i) {
@@ -316,8 +320,9 @@ ui <- fluidPage(
           ),
           "(read 2026-12-09). Omaha's and Hastings's come from search",
           "summaries, because their pages refused automated reading, and",
-          "Grand Island replaced its wheel tax with a higher sales tax",
-          "(Platte Institute); check these with your city or county treasurer.",
+          "according to the Platte Institute, Grand Island replaced its wheel",
+          "tax with a higher sales tax; check these with your city or county",
+          "treasurer.",
           "For any other city, choose Other amount."
         ),
         p(
@@ -365,8 +370,9 @@ ui <- fluidPage(
             "(under Military Personnel)."
           ),
           tags$li(
-            "Native Americans living in Indian country, for a car registered",
-            "there:",
+            "Cars \"owned by Indians who are members of an Indian tribe\"",
+            "(the statute's words). For a car registered in Indian country,",
+            "the claim form is",
             tags$a(
               "Department of Revenue Form 26",
               href = "https://revenue.nebraska.gov/sites/revenue.nebraska.gov/files/doc/tax-forms/f_26.pdf",
