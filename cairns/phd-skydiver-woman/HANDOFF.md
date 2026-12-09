@@ -17,7 +17,7 @@ The living version of the findings is a Claude doc: [Women with a doctorate and 
 | --- | --- | --- | --- | --- |
 | Licensed women (base) | ~3,900 (14%) | ~15,750 (15%) | ~10,200 (12%) | ~42,000 (14%) |
 | PhD + license + woman | ~58 to 70 | ~210 to 250 | ~150 to 180 | ~560 to 670 |
-| Any doctorate + license + woman | ~185 to 220 | ~600 to 710 | ~480 to 580 | ~1,600 to 2,000 |
+| Any doctorate + license + woman | ~185 to 220 | ~600 to 710 | ~480 to 580 | ~1,600 to 1,900 |
 | Rate per adult, PhD | 1 in 3.8 to 4.5M | 1 in 23 to 27M | | |
 | Rate per adult, any doctorate | 1 in 1.2 to 1.4M | 1 in 8 to 9.5M | | |
 
@@ -46,10 +46,10 @@ The Census "doctorate degree" category (ACS `SCHL = 24`) is self-reported and in
    - PROF (professional jobs reported as doctorate): 3090, 3100, 2100, 3010, 3250, 3000, 3040, 3050, 3120
    - PRACT (health practice doctorates): 3160, 3150, 3140, 3258, 3256, 3255, 3245
    - AMBIG (PhD vs EdD/PsyD/DMin): 0230, 2310, 2320, 1821, 1822, 1825, 2040
-   - REST: everything else; NONE (no occupation) allocated like the employed
+   - REST: everything else; NONE (no occupation code: last worked more than 5 years ago or never) allocated like those with one
 4. Scenarios: AMBIG 30/50/70% non-PhD; REST 3/7/12% non-PhD.
 
-| Occupation group, share of employed doctorate holders | Men | Women |
+| Occupation group, share of doctorate holders who worked in the last 5 years | Men | Women |
 | --- | --- | --- |
 | PROF | 16.9% | 18.2% |
 | PRACT | 3.1% | 10.9% |
@@ -87,7 +87,7 @@ Full list with URLs and verification status: `data/sources.csv`. Model inputs wi
 - She agreed that many people who start skydiving never join USPA; the license is the cutoff, so student dropout does not change the count.
 - She asked for research agents for: better skydiver counts and education data; per-federation data; skydiver surveys with doctorate or sex detail; federation gaps; women's share among students and lapsed holders. All five reports are in `reference/agent-reports.md`, and every figure used was checked in the main session.
 - She asked for all sources and findings to be logged (the Claude doc linked above), then for this handoff bundle.
-- Bundle choices: put it in this Scree cairn; Quarto for the report; include the ACS extract as a fallback; **do not commit anything yet**. Files were first written to the working tree only; the `/repo-workflow-setup` session then committed them on `main` as 7e075b1 and gitignored the ACS extract (c047a10). `main` was not pushed. Another agent was running `/repo-workflow-setup` in the repo at the same time, so no root files were edited and no git commands were run after the first look.
+- Bundle choices: put it in this Scree cairn; Quarto for the report; include the ACS extract as a fallback; **do not commit anything yet**. Files were first written to the working tree only; the `/repo-workflow-setup` session then committed them on `main` as 412ba04 and gitignored the ACS extract (571508c); both IDs are from after the 2026-12-09 history rewrite, and both are on `origin/main`. Another agent was running `/repo-workflow-setup` in the repo at the same time, so no root files were edited and no git commands were run after the first look.
 - She wants a message to USPA drafted later (see `TODO.md`).
 
 ## Conventions for this work
@@ -95,8 +95,8 @@ Full list with URLs and verification status: `data/sources.csv`. Model inputs wi
 - No em dashes anywhere (code, comments, report text, commit messages).
 - R scripts and Quarto documents must run both interactively (line by line, chunk by chunk) and via a full render or `Rscript`. Amelia's interactive sessions load `conflicted` at startup, so namespace calls or set `conflicts_prefer()`.
 - Generate dates in code; never type them.
-- Ask before reading outside this repo, and confirm before commits, pushes, or anything outward-facing.
-- Another agent was running `/repo-workflow-setup` in this repo when this bundle was written; check its changes (for example a CLAUDE.md or workflow files) before starting.
+- Ask before reading outside this repo.
+  Commits and pushes follow `.agents/project-profile.md` (agents push their own branch after a clean local review); merging, republishing the infographic and anything else outward-facing wait for Amelia.
 
 ## Files in this cairn
 
@@ -105,10 +105,13 @@ Full list with URLs and verification status: `data/sources.csv`. Model inputs wi
 | `README.md` | Entry header and summary |
 | `HANDOFF.md` | This file |
 | `TODO.md` | Open threads in full wording |
+| `infographic.html` | Interactive page of the estimates with references; also published as a public artifact |
 | `data/inputs.csv` | Model inputs with value, low, high, status, source |
 | `data/sources.csv` | Every source, the figure it supports, verification status |
 | `data/expected_outputs.csv` | Scenario outputs to check the R rebuild against |
+| `data/acs2024_educ_by_sex_age.csv` | ACS 2024 PUMS, adults 18+, weighted education level by sex and age band |
+| `data/acs2024_occ_by_sex.csv` | ACS 2024 PUMS, employed adults, weighted occupation group by sex |
 | `data/acs2024_pums_prof_doct_25plus.csv` | ACS 2024 extract, fallback if the R session cannot pull data (4.5 MB). **Local only:** gitignored, so a fresh clone will not have it; regenerate with `reference/python/extract.py` or pull with tidycensus |
-| `reference/python/` | `extract.py`, `classify.py`, `model_scenarios.py` |
+| `reference/python/` | `extract.py`, `classify.py`, `model_scenarios.py`, `aggregate_educ_occ.py` (education and occupation aggregates from the full PUMS zip) |
 | `reference/acs2024_occp_labels.json` | ACS 2018-based occupation code labels |
 | `reference/agent-reports.md` | Verbatim research agent reports |

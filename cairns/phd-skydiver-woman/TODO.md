@@ -2,7 +2,7 @@
 
 Open threads for this cairn, in full wording. Silence on an item means "not decided yet". Only remove an item when Amelia resolves it or says to drop it.
 
-Last updated: 2026-12-01
+Last updated: 2026-12-09
 
 ## Build (next Claude Code session)
 
@@ -14,6 +14,8 @@ Last updated: 2026-12-01
 
 - [ ] **TODO: draft a message to USPA** (membership/communications) introducing Amelia (PhD, UNL researcher, licensed USPA member) and expressing interest in the annual member survey: past results (2023 education answers cross-tabbed by sex from the membership database; how respondents compare with full membership on license level, age and sex, to gauge response bias) and future collections (e.g. separating master's, professional and doctoral degrees).
 - [ ] **Federation counts by email.** Options from the research agent: open CSPA's CanPara 2026 AGM report (https://www.cspa.ca/sites/default/files/CanPara%20-%202026%20AGM%20Report%20%28en%29.pdf); email Swiss Skydive (sport@swissskydive.org) and the CSPA office for member and license counts.
+  The CanPara option is settled: the 2026-12-03 citation check found it a "One-page report; holds no member counts." (`infographic.html`, update list).
+  The email options stay open.
 
 ## Research gaps
 
@@ -23,8 +25,8 @@ Last updated: 2026-12-01
 
 ## Repo housekeeping (waiting on Amelia)
 
-- [x] **Commit this cairn folder.** Done: the `/repo-workflow-setup` session committed it on `main` as 7e075b1 ("Add phd-skydiver-woman cairn work from another session", 2026-12-01 02:52 local) and gitignored the ACS extract in c047a10. Not pushed: when checked, local `main` was 7 commits ahead of `origin/main`. Under the repo's level-2 rules agents never push `main`; pushing it is Amelia's call.
-- [x] **Root `TODO.md` updates.** Part (1) was done by the `/repo-workflow-setup` session (first commit and push marked done). Part (2) was made afterwards in the working tree, uncommitted. Original note: Note drafted for Amelia to pass on: "In `TODO.md`: (1) the 'First commit and push' item looks resolved, since `git log` shows commit 34b9504 and `main` matched `origin/main` when checked; please confirm with Amelia before removing it. (2) Update the 'PhD x skydiving license x woman (first cairn)' item to say the first estimate is done and the cairn's open threads now live in `cairns/phd-skydiver-woman/TODO.md`."
+- [x] **Commit this cairn folder.** Done: the `/repo-workflow-setup` session committed it on `main` as 412ba04 ("Add phd-skydiver-woman cairn work from another session", 2026-12-01 02:52 local) and gitignored the ACS extract in 571508c. Since pushed: both commits are on `origin/main`.
+- [x] **Root `TODO.md` updates.** Part (1) was done by the `/repo-workflow-setup` session (first commit and push marked done). Part (2) was made afterwards in the working tree, uncommitted. Original note: Note drafted for Amelia to pass on: "In `TODO.md`: (1) the 'First commit and push' item looks resolved, since `git log` shows commit 6b19cd7 (34b9504 before the 2026-12-09 rewrite) and `main` matched `origin/main` when checked; please confirm with Amelia before removing it. (2) Update the 'PhD x skydiving license x woman (first cairn)' item to say the first estimate is done and the cairn's open threads now live in `cairns/phd-skydiver-woman/TODO.md`."
 - [ ] **Markdown snapshot of the findings doc (optional).** The living doc is https://claude.ai/artifact/JXazcGotwzxGG5V1nuCggx. A snapshot could be exported from its Export menu and saved here as `findings.md` if Amelia wants one in the repo.
 
 ## Decide
