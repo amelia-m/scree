@@ -1,0 +1,137 @@
+# compare_car() and the link encoding behind the trial app.
+
+example_shared <- list(
+  years = 3,
+  miles = 12000,
+  tier = "prime",
+  state_rate = 0.055,
+  local_rate = 0.015,
+  gas_price = 3.19,
+  gas_growth = 0.02,
+  elec_price = 0.13,
+  savings_rate = default_savings_rate,
+  doc_fee = 300,
+  disposition_fee = 395,
+  overage_per_mile = 0.15,
+  wheel_tax = 0
+)
+example_car <- list(
+  condition = "new",
+  age = 0,
+  price = 32000,
+  msrp = 32000,
+  powertrain = "gas",
+  mpg = 30,
+  kwh_per_100mi = 30,
+  method = "cash",
+  down = 3200,
+  term = 60,
+  residual_pct = 18500 / 32000,
+  allowance = 12000,
+  cash_down = 2000,
+  insurance = 1345
+)
+
+test_that("compare_car matches the worked example script's typical rows", {
+  # Same car through a second code path: examples/compare-example.R prints
+  # cash 33,082.81, loan (10% down, 60 months, 6.15%) 34,541.91 and the lease
+  # ($2,000 down, $18,500 residual) 35,100.24 for the typical case.
+  cash <- compare_car(example_car, example_shared)
+  expect_equal(cash$total, 33082.81)
+  loan <- compare_car(
+    modifyList(example_car, list(method = "loan")),
+    example_shared
+  )
+  expect_equal(loan$total, 34541.91)
+  expect_equal(loan$rate, "APR 6.15%")
+  lease <- compare_car(
+    modifyList(example_car, list(method = "lease")),
+    example_shared
+  )
+  expect_equal(lease$total, 35100.24)
+})
+
+test_that("an EV's running costs differ from the gas car's by fuel and the EV fee", {
+  # EV: 12,000 x 30 kWh/100 mi x $0.13 = $468 a year, plus the $150 yearly
+  # alternative fuel fee. Gas: 400 gallons at $3.19 rising 2% a year =
+  # 1,276.00 + 1,301.52 + 1,327.55 = $3,905.07. Difference over 3 years:
+  # 1,404 + 450 - 3,905.07 = -2,051.07.
+  gas <- compare_car(example_car, example_shared)
+  ev <- compare_car(
+    modifyList(example_car, list(powertrain = "ev")),
+    example_shared
+  )
+  expect_equal(ev$running - gas$running, -2051.07)
+})
+
+test_that("a used car borrows at the used rate and cannot be leased", {
+  used <- modifyList(
+    example_car,
+    list(
+      condition = "used",
+      age = 3,
+      price = 21000,
+      method = "loan",
+      down = 2000
+    )
+  )
+  # Prime used APR, Experian Q2 2026: 8.81%.
+  expect_equal(compare_car(used, example_shared)$rate, "APR 8.81%")
+  expect_error(
+    compare_car(modifyList(used, list(method = "lease")), example_shared),
+    "leases of used cars"
+  )
+})
+
+test_that("the range spans every scenario and band and contains the typical total", {
+  r <- compare_car_range(example_car, example_shared)
+  typical <- compare_car(example_car, example_shared)$total
+  expect_lte(r[["low"]], typical)
+  expect_gte(r[["high"]], typical)
+  # Cash has no rate, so its range is the depreciation bands alone.
+  expect_equal(
+    r[["low"]],
+    compare_car(example_car, example_shared, band = "slower")$total
+  )
+  expect_equal(
+    r[["high"]],
+    compare_car(example_car, example_shared, band = "faster")$total
+  )
+})
+
+link_defaults <- list(
+  yrs = 3,
+  mi = 12000,
+  c1n = "Car A",
+  c1on = TRUE,
+  c1dn = 3200
+)
+
+test_that("a link holds only the changed values and restores them", {
+  expect_equal(link_encode(link_defaults, link_defaults), "#v=1")
+  values <- modifyList(link_defaults, list(mi = 15000, c1on = FALSE))
+  h <- link_encode(values, link_defaults)
+  expect_equal(h, "#v=1&mi=15000&c1on=0")
+  expect_equal(link_decode(h, link_defaults), values)
+})
+
+test_that("a zero, text with & or spaces, and a long number survive the link", {
+  # A filter that treats 0 or "" as missing would drop the zero down payment.
+  values <- modifyList(
+    link_defaults,
+    list(c1dn = 0, c1n = "Ford & Co 2027", mi = 12345.5)
+  )
+  expect_equal(
+    link_decode(link_encode(values, link_defaults), link_defaults),
+    values
+  )
+})
+
+test_that("a bad or newer link opens with the defaults instead of failing", {
+  expect_equal(link_decode("", link_defaults), link_defaults)
+  expect_equal(link_decode("#v=2&mi=99", link_defaults), link_defaults)
+  expect_equal(link_decode("#mi=99", link_defaults), link_defaults)
+  # Unknown keys and values of the wrong type are skipped; good ones still apply.
+  got <- link_decode("#v=1&zz=5&yrs=abc&mi=9000&c1on=maybe", link_defaults)
+  expect_equal(got, modifyList(link_defaults, list(mi = 9000)))
+})

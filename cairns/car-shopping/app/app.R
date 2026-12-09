@@ -1,0 +1,412 @@
+# Trial app: compare up to four cars on total cost of ownership in Nebraska.
+# Run locally from the cairn folder: shiny::runApp("app")
+# Build the in-browser version: Rscript app/build-site.R
+#
+# The inputs are saved in the link (after "#"), so a bookmarked or shared
+# link reopens the same comparison. Input keys are short and fixed: never
+# rename one, or old links stop restoring it (see R/link_state.R).
+
+library(shiny)
+
+engine_dir <- if (dir.exists("R")) "R" else file.path("..", "R")
+for (f in list.files(engine_dir, pattern = "\\.R$", full.names = TRUE)) {
+  source(f, local = TRUE)
+}
+
+n_cars <- 4
+tiers <- experian_tiers$tier
+
+# Every input and its default. Example values, not recommendations.
+shared_defaults <- list(
+  yrs = 5,
+  mi = 12000,
+  tier = "prime",
+  lr = 0.015,
+  gp = 3.19,
+  ep = 0.13,
+  sr = 0.04,
+  scn = "typical",
+  band = "typical"
+)
+car_defaults <- function(i) {
+  examples <- list(
+    list(
+      on = TRUE,
+      n = "Car A",
+      cond = "new",
+      p = 32000,
+      m = 32000,
+      pt = "gas",
+      meth = "loan"
+    ),
+    list(
+      on = TRUE,
+      n = "Car B",
+      cond = "used",
+      p = 22000,
+      m = 32000,
+      pt = "gas",
+      meth = "loan"
+    ),
+    list(
+      on = FALSE,
+      n = "Car C",
+      cond = "new",
+      p = 41000,
+      m = 41000,
+      pt = "ev",
+      meth = "lease"
+    ),
+    list(
+      on = FALSE,
+      n = "Car D",
+      cond = "new",
+      p = 30000,
+      m = 30000,
+      pt = "hybrid",
+      meth = "cash"
+    )
+  )[[i]]
+  d <- c(
+    examples,
+    list(
+      age = 3,
+      mpg = 30,
+      kwh = 30,
+      dn = 3000,
+      tm = 60,
+      res = 58,
+      al = 12000,
+      cd = 2000,
+      ins = 1345
+    )
+  )
+  stats::setNames(d, paste0("c", i, names(d)))
+}
+defaults <- c(
+  shared_defaults,
+  do.call(c, lapply(seq_len(n_cars), car_defaults))
+)
+
+# Read the link's "#..." from the page Shinylive wraps the app in (same site),
+# or from this page when the app runs on its own; write it back the same way.
+hash_bridge <- tags$script(HTML(
+  "
+  function linkWin() {
+    try { return window.parent.location.href ? window.parent : window; }
+    catch (e) { return window; }
+  }
+  $(document).on('shiny:connected', function() {
+    Shiny.setInputValue('link_hash', linkWin().location.hash, {priority: 'event'});
+  });
+  Shiny.addCustomMessageHandler('set_link_hash', function(h) {
+    var w = linkWin();
+    w.history.replaceState(null, '', w.location.pathname + w.location.search + h);
+  });
+  "
+))
+
+car_panel <- function(i) {
+  k <- function(x) paste0("c", i, x)
+  d <- car_defaults(i)
+  v <- function(x) d[[k(x)]]
+  ns_cond <- function(field, value) sprintf("input.%s == '%s'", k(field), value)
+  column(
+    3,
+    wellPanel(
+      checkboxInput(k("on"), "Include", v("on")),
+      textInput(k("n"), "Name", v("n")),
+      radioButtons(k("cond"), NULL, c("new", "used"), v("cond"), inline = TRUE),
+      conditionalPanel(
+        ns_cond("cond", "used"),
+        numericInput(k("age"), "Age when bought (years)", v("age"), 1, 15, 1)
+      ),
+      numericInput(k("p"), "Price you pay ($)", v("p"), 0, step = 500),
+      numericInput(k("m"), "MSRP when new ($)", v("m"), 0, step = 500),
+      selectInput(k("pt"), "Powertrain", c("gas", "hybrid", "ev"), v("pt")),
+      conditionalPanel(
+        sprintf("input.%s != 'ev'", k("pt")),
+        numericInput(k("mpg"), "Combined MPG", v("mpg"), 5, 150)
+      ),
+      conditionalPanel(
+        ns_cond("pt", "ev"),
+        numericInput(k("kwh"), "kWh per 100 miles", v("kwh"), 10, 80)
+      ),
+      selectInput(k("meth"), "Pay by", c("cash", "loan", "lease"), v("meth")),
+      conditionalPanel(
+        ns_cond("meth", "loan"),
+        numericInput(k("dn"), "Down payment ($)", v("dn"), 0, step = 500),
+        selectInput(
+          k("tm"),
+          "Loan term (months)",
+          c(36, 48, 60, 72, 84),
+          v("tm")
+        )
+      ),
+      conditionalPanel(
+        ns_cond("meth", "lease"),
+        numericInput(k("res"), "Residual (% of MSRP)", v("res"), 10, 90),
+        numericInput(
+          k("al"),
+          "Miles allowed a year",
+          v("al"),
+          5000,
+          step = 1000
+        ),
+        numericInput(k("cd"), "Cash down ($)", v("cd"), 0, step = 500)
+      ),
+      numericInput(k("ins"), "Insurance a year ($)", v("ins"), 0, step = 50)
+    )
+  )
+}
+
+ui <- fluidPage(
+  hash_bridge,
+  titlePanel("Car cost comparer (trial)"),
+  p(
+    "Total cost of owning or leasing each car over the years you keep it,",
+    "in Nebraska: price, tax and fees, loan or lease payments, fuel,",
+    "registration, maintenance and insurance, interest your cash could have",
+    "earned, minus what the car is worth when you sell it.",
+    "Your inputs are saved in this page's link: bookmark it to come back."
+  ),
+  fluidRow(
+    column(
+      2,
+      numericInput("yrs", "Years you keep it", shared_defaults$yrs, 1, 10, 1),
+      numericInput("mi", "Miles a year", shared_defaults$mi, 1000, step = 1000),
+      selectInput("tier", "Credit tier", tiers, shared_defaults$tier)
+    ),
+    column(
+      2,
+      numericInput(
+        "lr",
+        "Local sales tax rate",
+        shared_defaults$lr,
+        0,
+        0.03,
+        0.0025
+      ),
+      numericInput(
+        "gp",
+        "Gas price ($/gal)",
+        shared_defaults$gp,
+        0,
+        step = 0.05
+      ),
+      numericInput(
+        "ep",
+        "Electricity ($/kWh)",
+        shared_defaults$ep,
+        0,
+        step = 0.01
+      )
+    ),
+    column(
+      2,
+      numericInput("sr", "Savings rate", shared_defaults$sr, 0, 0.2, 0.005),
+      selectInput(
+        "scn",
+        "Rate scenario",
+        c("conservative", "typical", "generous"),
+        shared_defaults$scn
+      ),
+      selectInput(
+        "band",
+        "Depreciation",
+        depreciation_bands$band,
+        shared_defaults$band
+      )
+    )
+  ),
+  fluidRow(lapply(seq_len(n_cars), car_panel)),
+  h3("Results"),
+  tableOutput("results"),
+  plotOutput("totals_plot", height = "260px"),
+  p(
+    class = "text-muted",
+    "Rates: Experian Q2 2026 averages by tier; conservative and generous are",
+    "halfway to the next tier. Depreciation bands: BLS-based. Nebraska state",
+    "tax 5.5% plus the local rate. Lease term equals the years you keep it.",
+    "A trial: plug-in hybrids and leases of used cars are not here yet."
+  )
+)
+
+server <- function(input, output, session) {
+  restored <- reactiveVal(FALSE)
+
+  observeEvent(
+    input$link_hash,
+    {
+      vals <- link_decode(input$link_hash, defaults)
+      for (key in names(vals)) {
+        val <- vals[[key]]
+        if (identical(val, defaults[[key]])) {
+          next
+        }
+        if (is.logical(val)) {
+          updateCheckboxInput(session, key, value = val)
+        } else if (grepl("cond$", key)) {
+          updateRadioButtons(session, key, selected = val)
+        } else if (
+          key %in% c("tier", "scn", "band") || grepl("(pt|meth|tm)$", key)
+        ) {
+          updateSelectInput(session, key, selected = as.character(val))
+        } else if (is.numeric(defaults[[key]])) {
+          updateNumericInput(session, key, value = val)
+        } else {
+          updateTextInput(session, key, value = val)
+        }
+      }
+      restored(TRUE)
+    },
+    once = TRUE
+  )
+
+  current <- reactive({
+    vals <- lapply(names(defaults), function(key) input[[key]])
+    names(vals) <- names(defaults)
+    # Select inputs arrive as text; the loan terms are numbers.
+    for (key in grep("tm$", names(vals), value = TRUE)) {
+      vals[[key]] <- suppressWarnings(as.numeric(vals[[key]]))
+    }
+    vals
+  })
+
+  observe({
+    req(restored())
+    session$sendCustomMessage("set_link_hash", link_encode(current(), defaults))
+  })
+
+  results <- reactive({
+    req(restored())
+    v <- current()
+    shared <- list(
+      years = v$yrs,
+      miles = v$mi,
+      tier = v$tier,
+      state_rate = 0.055,
+      local_rate = v$lr,
+      gas_price = v$gp,
+      gas_growth = 0.02,
+      elec_price = v$ep,
+      savings_rate = v$sr,
+      doc_fee = 300,
+      disposition_fee = 395,
+      overage_per_mile = 0.15,
+      wheel_tax = 0
+    )
+    rows <- list()
+    for (i in seq_len(n_cars)) {
+      g <- function(x) v[[paste0("c", i, x)]]
+      if (!isTRUE(g("on"))) {
+        next
+      }
+      car <- list(
+        condition = g("cond"),
+        age = g("age"),
+        price = g("p"),
+        msrp = g("m"),
+        powertrain = g("pt"),
+        mpg = g("mpg"),
+        kwh_per_100mi = g("kwh"),
+        method = g("meth"),
+        down = g("dn"),
+        term = g("tm"),
+        residual_pct = g("res") / 100,
+        allowance = g("al"),
+        cash_down = g("cd"),
+        insurance = g("ins")
+      )
+      r <- tryCatch(
+        {
+          one <- compare_car(car, shared, v$scn, v$band)
+          rng <- compare_car_range(car, shared)
+          data.frame(
+            Car = g("n"),
+            How = g("meth"),
+            Rate = one$rate,
+            `Monthly payment` = if (is.na(one$monthly_payment)) {
+              "-"
+            } else {
+              sprintf(
+                "$%s",
+                format(one$monthly_payment, big.mark = ",", nsmall = 2)
+              )
+            },
+            `Total cost` = sprintf(
+              "$%s",
+              format(round(one$total), big.mark = ",")
+            ),
+            `Range (all scenarios)` = sprintf(
+              "$%s to $%s",
+              format(round(rng[["low"]]), big.mark = ","),
+              format(round(rng[["high"]]), big.mark = ",")
+            ),
+            `Per month` = sprintf(
+              "$%s",
+              format(round(one$per_month), big.mark = ",")
+            ),
+            `Per mile` = sprintf("$%.2f", one$per_mile),
+            `Sold for` = if (one$resale > 0) {
+              sprintf("$%s", format(round(one$resale), big.mark = ","))
+            } else {
+              "-"
+            },
+            check.names = FALSE,
+            total_value = one$total
+          )
+        },
+        error = function(e) {
+          data.frame(
+            Car = g("n"),
+            How = g("meth"),
+            Rate = "-",
+            `Monthly payment` = "-",
+            `Total cost` = paste("Cannot compute:", conditionMessage(e)),
+            `Range (all scenarios)` = "-",
+            `Per month` = "-",
+            `Per mile` = "-",
+            `Sold for` = "-",
+            check.names = FALSE,
+            total_value = NA_real_
+          )
+        }
+      )
+      rows[[length(rows) + 1]] <- r
+    }
+    if (length(rows) == 0) {
+      return(NULL)
+    }
+    do.call(rbind, rows)
+  })
+
+  output$results <- renderTable(
+    {
+      r <- results()
+      req(r)
+      r[, setdiff(names(r), "total_value")]
+    },
+    striped = TRUE
+  )
+
+  output$totals_plot <- renderPlot({
+    r <- results()
+    req(r)
+    ok <- !is.na(r$total_value)
+    req(any(ok))
+    par(mar = c(4, 8, 1, 1))
+    # Horizontal bars are drawn bottom-up; reverse so the first car is on top.
+    barplot(
+      rev(r$total_value[ok]),
+      names.arg = rev(r$Car[ok]),
+      horiz = TRUE,
+      las = 1,
+      col = "#4C78A8",
+      border = NA,
+      xlab = sprintf("Total cost over %s years ($)", input$yrs)
+    )
+  })
+}
+
+shinyApp(ui, server)

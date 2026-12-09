@@ -243,6 +243,12 @@ Two gaps: the CPI ratio that brings Argonne's 2019 repair costs to today is not 
 Not yet: break-even miles, used-car totals from the curve's middle, the interface.
 The code is formatted with Air (0.13.0, 2026-12-06); `air format --check .` from the repository root reports no changes.
 
+## Trial app (2026-12-09)
+
+`app/app.R` is a first trial interface: up to four cars side by side, with totals, a range across the rate scenarios and depreciation bands, and a chart.
+Run it locally from this folder with `shiny::runApp("app")`, or build the in-browser version with `Rscript app/build-site.R` (writes `_site/`, ignored by git).
+Its inputs are saved in the page's link after "#", so a bookmark reopens the same comparison; the link logic is in `R/link_state.R`, and the per-car calculation in `R/compare.R`.
+
 ## Open threads
 
 Each is Amelia's decision unless it says otherwise.
