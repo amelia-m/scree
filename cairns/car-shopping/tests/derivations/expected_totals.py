@@ -48,3 +48,9 @@ print("signing tax", c((D(2000) + 300) * D("0.07")))
 # Loan paid off before sale: 25,000 at 6% for 60 months, kept 6 years.
 pmt, fin, bal = sched(25000, "0.06", 60)
 print("loan total of payments", c(pmt * 59 + fin))
+# 2026-12-09 sweep: the same short loan at 4% savings, horizon 72 months.
+# Down $5,000 at month 0; payments at the end of months 1 to 59, the final
+# payment at month 60; then the money sits to the sale at month 72.
+M = 72; g = 1 + D("0.04") / 12
+opp = c(D(5000) * (g ** M - 1) + sum(pmt * (g ** (M - k) - 1) for k in range(1, 60)) + fin * (g ** (M - 60) - 1))
+print("short loan opp", opp, "total", c(5000 + c(pmt * 59 + fin) + opp - 10000))

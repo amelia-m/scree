@@ -453,6 +453,25 @@ test_that("a loan paid off before the sale has no payoff", {
   )
 })
 
+test_that("a loan paid off before the sale earns forgone interest to the sale", {
+  # The loan above at 4% savings, kept 6 years: down $5,000 at month 0,
+  # payments at the end of months 1 to 60 (the last one the final payment),
+  # then nothing to month 72. Forgone interest $5,703.64 (expected_totals.py,
+  # "short loan opp"); total 5,000 + 28,999.23 + 5,703.64 - 10,000.
+  r <- total_cost_buy(
+    30000,
+    0,
+    10000,
+    6,
+    12000,
+    yearly_costs(6),
+    loan = list(down_payment = 5000, apr = 0.06, term_months = 60),
+    savings_rate = 0.04
+  )
+  expect_equal(r$opportunity_cost, 5703.64)
+  expect_equal(r$total_cost, 29702.87)
+})
+
 test_that("the default CPI ratio is October 2026 over the 2019 average", {
   # 471.387 / 296.000 = 1.592524. Year 6: 6/300 x exp(0.00002 x 30,000 /
   # 1.592524) x 12,000 x 1.592524 = $557.09, plus AAA's $1,407.60 = $1,964.69.
