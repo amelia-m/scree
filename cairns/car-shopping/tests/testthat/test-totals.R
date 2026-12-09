@@ -412,6 +412,11 @@ test_that("loan_schedule refuses an APR given in percent", {
   expect_error(loan_schedule(25000, 6.15, 60), "looks like a percent")
 })
 
+test_that("loan_schedule warns on an APR above 50%, a likely small percent", {
+  expect_warning(loan_schedule(25000, 0.9, 60), "percent")
+  expect_no_warning(loan_schedule(25000, 0.25, 60))
+})
+
 test_that("a loan paid off before the sale has no payoff", {
   # $25,000 at 6% for 60 months: total of payments $28,999.23.
   r <- total_cost_buy(
