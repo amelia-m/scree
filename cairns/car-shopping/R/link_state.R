@@ -40,7 +40,9 @@ link_encode <- function(values, defaults) {
 # key in the link applied, each converted to its default's type. Unknown keys,
 # values that do not convert, and links from a newer version are ignored, so
 # a bad link opens with the defaults rather than failing.
-link_decode <- function(hash, defaults) {
+# choices: optional named list of allowed values for keys that must be one of
+# a set (select inputs); a value outside its set keeps the default.
+link_decode <- function(hash, defaults, choices = list()) {
   out <- defaults
   hash <- sub("^#", "", hash)
   if (!nzchar(hash)) {
@@ -74,6 +76,14 @@ link_decode <- function(hash, defaults) {
       suppressWarnings(as.numeric(x))
     } else {
       x
+    }
+    allowed <- choices[[k]]
+    if (
+      !is.null(allowed) &&
+        !format_link_value(val) %in%
+          vapply(as.list(allowed), format_link_value, character(1))
+    ) {
+      next
     }
     if (length(val) == 1 && !is.na(val)) {
       out[[k]] <- val

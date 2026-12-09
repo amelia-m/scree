@@ -21,10 +21,10 @@ shared_defaults <- list(
   yrs = 5,
   mi = 12000,
   tier = "prime",
-  lr = 0.015,
+  lr = 1.5,
   gp = 3.19,
   ep = 0.13,
-  sr = 0.04,
+  sr = 4,
   scn = "typical",
   band = "typical"
 )
@@ -86,6 +86,30 @@ car_defaults <- function(i) {
 defaults <- c(
   shared_defaults,
   do.call(c, lapply(seq_len(n_cars), car_defaults))
+)
+
+# Allowed values for the inputs that must be one of a set, so a link with any
+# other value keeps the default instead of blanking the input.
+link_choices <- c(
+  list(
+    tier = tiers,
+    scn = c("conservative", "typical", "generous"),
+    band = depreciation_bands$band
+  ),
+  do.call(
+    c,
+    lapply(seq_len(n_cars), function(i) {
+      stats::setNames(
+        list(
+          c("new", "used"),
+          c("gas", "hybrid", "ev"),
+          c("cash", "loan", "lease"),
+          c(36, 48, 60, 72, 84)
+        ),
+        paste0("c", i, c("cond", "pt", "meth", "tm"))
+      )
+    })
+  )
 )
 
 # Read the link's "#..." from the page Shinylive wraps the app in (same site),
@@ -181,11 +205,11 @@ ui <- fluidPage(
       2,
       numericInput(
         "lr",
-        "Local sales tax rate",
+        "Local sales tax (%)",
         shared_defaults$lr,
         0,
-        0.03,
-        0.0025
+        3,
+        0.25
       ),
       numericInput(
         "gp",
@@ -204,7 +228,7 @@ ui <- fluidPage(
     ),
     column(
       2,
-      numericInput("sr", "Savings rate", shared_defaults$sr, 0, 0.2, 0.005),
+      numericInput("sr", "Savings rate (%)", shared_defaults$sr, 0, 20, 0.5),
       selectInput(
         "scn",
         "Rate scenario",
@@ -234,11 +258,19 @@ ui <- fluidPage(
 
 server <- function(input, output, session) {
   restored <- reactiveVal(FALSE)
+  # The link is written back only once the restored values have reached the
+  # inputs (or after a few seconds), so restoring never overwrites the link
+  # with the defaults.
+  target <- NULL
+  restored_at <- NULL
+  synced <- FALSE
 
   observeEvent(
     input$link_hash,
     {
-      vals <- link_decode(input$link_hash, defaults)
+      vals <- link_decode(input$link_hash, defaults, link_choices)
+      target <<- vals
+      restored_at <<- Sys.time()
       for (key in names(vals)) {
         val <- vals[[key]]
         if (identical(val, defaults[[key]])) {
@@ -275,22 +307,68 @@ server <- function(input, output, session) {
 
   observe({
     req(restored())
-    session$sendCustomMessage("set_link_hash", link_encode(current(), defaults))
+    cur <- current()
+    if (!synced) {
+      same <- vapply(
+        names(target),
+        function(k) {
+          identical(format_link_value(cur[[k]]), format_link_value(target[[k]]))
+        },
+        logical(1)
+      )
+      waited <- as.numeric(difftime(Sys.time(), restored_at, units = "secs"))
+      if (!all(same) && waited < 3) {
+        invalidateLater(250)
+        return()
+      }
+      synced <<- TRUE
+    }
+    session$sendCustomMessage("set_link_hash", link_encode(cur, defaults))
   })
 
   results <- reactive({
     req(restored())
     v <- current()
+    validate(
+      need(
+        is.numeric(v$yrs) &&
+          !is.na(v$yrs) &&
+          v$yrs >= 1 &&
+          v$yrs <= 10 &&
+          v$yrs == round(v$yrs),
+        "Years you keep it: a whole number from 1 to 10."
+      ),
+      need(
+        is.numeric(v$mi) && !is.na(v$mi) && v$mi > 0,
+        "Miles a year: a number above 0."
+      ),
+      need(
+        is.numeric(v$lr) && !is.na(v$lr) && v$lr >= 0 && v$lr <= 3,
+        "Local sales tax: a percent from 0 to 3 (for example 1.5)."
+      ),
+      need(
+        is.numeric(v$sr) && !is.na(v$sr) && v$sr >= 0 && v$sr <= 20,
+        "Savings rate: a percent from 0 to 20 (for example 4)."
+      ),
+      need(
+        is.numeric(v$gp) && !is.na(v$gp) && v$gp >= 0,
+        "Gas price: a number of dollars."
+      ),
+      need(
+        is.numeric(v$ep) && !is.na(v$ep) && v$ep >= 0,
+        "Electricity: a number of dollars per kWh."
+      )
+    )
     shared <- list(
       years = v$yrs,
       miles = v$mi,
       tier = v$tier,
       state_rate = 0.055,
-      local_rate = v$lr,
+      local_rate = v$lr / 100,
       gas_price = v$gp,
       gas_growth = 0.02,
       elec_price = v$ep,
-      savings_rate = v$sr,
+      savings_rate = v$sr / 100,
       doc_fee = 300,
       disposition_fee = 395,
       overage_per_mile = 0.15,

@@ -135,3 +135,25 @@ test_that("a bad or newer link opens with the defaults instead of failing", {
   got <- link_decode("#v=1&zz=5&yrs=abc&mi=9000&c1on=maybe", link_defaults)
   expect_equal(got, modifyList(link_defaults, list(mi = 9000)))
 })
+
+# Regression tests for the 2026-12-09 review of the trial app.
+
+test_that("a link value outside a select's choices keeps the default", {
+  # Before: tier=excellent or a 50-month term was applied and blanked the
+  # select, so the cars showed errors instead of the defaults.
+  d <- list(tier = "prime", c1tm = 60, mi = 12000)
+  ch <- list(tier = c("prime", "near_prime"), c1tm = c(36, 48, 60, 72, 84))
+  got <- link_decode("#v=1&tier=excellent&c1tm=50&mi=9000", d, ch)
+  expect_equal(got, list(tier = "prime", c1tm = 60, mi = 9000))
+  # A value in the set still applies.
+  expect_equal(
+    link_decode("#v=1&tier=near_prime&c1tm=72", d, ch),
+    list(tier = "near_prime", c1tm = 72, mi = 12000)
+  )
+})
+
+test_that("a down payment that covers the price says to choose cash", {
+  # Before: loan_schedule() stopped with "principal > 0 is not TRUE".
+  car <- modifyList(example_car, list(method = "loan", down = 32000))
+  expect_error(compare_car(car, example_shared), "choose cash")
+})

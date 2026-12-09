@@ -144,6 +144,9 @@ compare_car <- function(car, shared, scenario = "typical", band = "typical") {
   rate <- "-"
   monthly <- NA_real_
   if (car$method == "loan") {
+    if (car$down >= car$price) {
+      stop("the down payment covers the price; choose cash")
+    }
     apr <- loan_rate_scenarios(shared$tier, car$condition)[[scenario]]
     loan <- list(
       down_payment = car$down,

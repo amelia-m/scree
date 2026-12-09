@@ -8,11 +8,17 @@
 build <- file.path(tempdir(), "car-app")
 unlink(build, recursive = TRUE)
 dir.create(file.path(build, "R"), recursive = TRUE)
-file.copy("app/app.R", build)
-file.copy(
-  list.files("R", pattern = "\\.R$", full.names = TRUE),
-  file.path(build, "R")
+engine <- list.files("R", pattern = "\\.R$", full.names = TRUE)
+# file.copy() can fail without an error (it returns FALSE), so check each.
+ok <- c(
+  file.copy("app/app.R", build),
+  file.copy(engine, file.path(build, "R"))
 )
+if (!all(ok) || length(list.files(file.path(build, "R"))) != length(engine)) {
+  stop(
+    "build-site.R: copying the app or the engine into the build folder failed"
+  )
+}
 unlink("_site", recursive = TRUE)
 shinylive::export(build, "_site")
 if (!file.exists(file.path("_site", "index.html"))) {
