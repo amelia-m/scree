@@ -19,6 +19,12 @@ loan_schedule <- function(principal, apr, term_months) {
     term_months == round(term_months)
   )
   n <- term_months
+  if (apr > 1) {
+    stop(sprintf(
+      "loan_schedule: apr is a decimal (0.0615 for 6.15%%); %s looks like a percent",
+      format(apr)
+    ))
+  }
   r <- apr / 12
   payment <- if (r == 0) {
     round_cents(principal / n)

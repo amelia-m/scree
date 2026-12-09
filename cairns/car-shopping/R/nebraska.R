@@ -103,7 +103,9 @@ ne_yearly_registration <- function(
 # taxable_dealer_charges (a doc fee, for example) are taxed with the price.
 # A trade-in reduces the base only if it is an owned vehicle, not a returned
 # lease. A manufacturer rebate reduces it only if assigned to the dealer at
-# the time of sale. State and local tax are each rounded to cents.
+# the time of sale. Form 6 computes the state and local lines separately but
+# states no rounding rule; each is rounded to cents here (assumption, see
+# fixtures/fixtures.md, Still unverified). Vectorised over prices.
 ne_sales_tax <- function(
   vehicle_price,
   state_rate,
@@ -116,7 +118,7 @@ ne_sales_tax <- function(
 ) {
   trade <- if (trade_in_is_returned_lease) 0 else trade_in_allowance
   rebate <- if (rebate_assigned_to_dealer_at_sale) manufacturer_rebate else 0
-  base <- max(0, vehicle_price + taxable_dealer_charges - trade - rebate)
+  base <- pmax(0, vehicle_price + taxable_dealer_charges - trade - rebate)
   state_tax <- round_cents(base * state_rate)
   local_tax <- round_cents(base * local_rate)
   list(

@@ -45,6 +45,8 @@ maintenance_by_year <- function(
   repair_from_age = 6,
   cpi_ratio = argonne_cpi_ratio
 ) {
+  vehicle_type <- match.arg(vehicle_type, names(argonne_vehicle_type))
+  powertrain <- match.arg(powertrain, names(argonne_powertrain))
   if (!category %in% names(aaa_maintenance_cents_per_mile)) {
     stop(sprintf("maintenance_by_year: unknown category '%s'", category))
   }

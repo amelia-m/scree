@@ -4,6 +4,11 @@
 
 dep_value <- function(price_new, d1, d, age) {
   stopifnot(all(age >= 0), d1 >= 0, d1 < 1, d >= 0, d < 1)
+  # ifelse() takes its length from `age`, so a scalar age with several prices
+  # would return only the first; recycle both to the longer length first.
+  n <- max(length(price_new), length(age))
+  price_new <- rep_len(price_new, n)
+  age <- rep_len(age, n)
   ifelse(age == 0, price_new, price_new * (1 - d1) * (1 - d)^(age - 1))
 }
 
@@ -35,9 +40,11 @@ dep_fit <- function(price_new, ages, prices) {
   stopifnot(
     length(ages) == length(prices),
     all(ages >= 1),
-    all(prices > 0),
-    length(unique(ages)) >= 2
+    all(prices > 0)
   )
+  if (length(unique(ages)) < 2) {
+    stop("dep_fit: needs prices at two or more different ages")
+  }
   y <- log(prices / price_new)
   x <- ages - 1
   coefs <- stats::coef(stats::lm(y ~ x))
@@ -78,7 +85,7 @@ dep_resale_value <- function(
   miles_per_year,
   holding_years
 ) {
-  max(
+  pmax(
     0,
     round_cents(
       dep_value(price_new, d1, d, sale_age) -

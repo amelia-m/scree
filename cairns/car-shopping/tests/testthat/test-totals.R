@@ -1,6 +1,6 @@
 # Rate scenarios, mileage adjustment, maintenance and totals.
 # Expected values are hand derivations, worked independently in
-# _scratch/v0-totals/expected.py (Python, Decimal, half-up cents) or by hand
+# tests/derivations/expected_totals.py (Python, Decimal, half-up cents) or by hand
 # in the comments; they are not produced by this R code.
 
 test_that("rate scenarios sit halfway to the neighbouring Experian tiers", {
@@ -40,8 +40,8 @@ test_that("mileage adjustment is linear at AAA's below and above rates", {
 test_that("Argonne repair per mile matches the report's coefficients", {
   # $30,000 gas car: exp(0.6) = 1.822119. The report's printed coefficients
   # are 5/300 in year 5 and 6/300 (0.020) in year 6; 10/300 in year 10. Gap
-  # research worked $0.0304 and $0.0608 a mile (2019 dollars), which these
-  # round to.
+  # research worked $0.0304 a mile in year 5 (2019 dollars); year 10 here is
+  # $0.060737, which rounds to $0.0607.
   expect_equal(argonne_age_coefficient(c(3, 4, 5, 6)), c(1, 3, 5, 6) / 300)
   expect_equal(argonne_repair_per_mile(5, 30000), 0.030369, tolerance = 1e-6)
   expect_equal(argonne_repair_per_mile(6, 30000), 0.036442, tolerance = 1e-6)
@@ -65,8 +65,6 @@ test_that("maintenance adds the repair term only from year 6", {
     cpi_ratio = 1
   )
   expect_equal(m, c(rep(1407.60, 5), 1844.91))
-  # Years 3 to 5 carry no repair term (the AAA base covers them).
-  expect_equal(m[3], 1407.60)
 })
 
 test_that("maintenance stops with a clear message while the CPI ratio is unset", {
@@ -160,7 +158,7 @@ test_that("0% financing beats a $3,000 rebate at 6% on this example", {
     5,
     12000,
     yearly_costs(5),
-    loan = list(down_payment = 0.01, apr = 0, term_months = 60),
+    loan = list(down_payment = 0, apr = 0, term_months = 60),
     savings_rate = 0
   )
   b <- total_cost_buy(
@@ -170,13 +168,11 @@ test_that("0% financing beats a $3,000 rebate at 6% on this example", {
     5,
     12000,
     yearly_costs(5),
-    loan = list(down_payment = 0.01, apr = 0.06, term_months = 60),
+    loan = list(down_payment = 0, apr = 0.06, term_months = 60),
     savings_rate = 0
   )
-  # The 1 cent down payment keeps the loan path; it shifts each total by
-  # about a cent, inside the tolerance.
-  expect_equal(a$total_cost, 17100.00, tolerance = 0.02, scale = 1)
-  expect_equal(b$total_cost, 18209.10, tolerance = 0.02, scale = 1)
+  expect_equal(a$total_cost, 17100.00)
+  expect_equal(b$total_cost, 18209.10)
   expect_lt(a$total_cost, b$total_cost)
 })
 
@@ -305,5 +301,116 @@ test_that("a lease's cash down cannot exceed its cap cost reduction", {
   expect_error(
     total_cost_lease(lp, 36, 4000, 0, 0, 12000, yearly_costs(3)),
     "more than the lease's cap cost reduction"
+  )
+})
+
+# Regression tests for the 2026-12-09 repository review.
+
+test_that("lease payments earn forgone interest from the start of each month", {
+  # $300 x 36 plus $2,000 cash down, 4% savings: start-of-month timing gives
+  # $947.19 (end of month would give $909.01). Total $13,747.19.
+  lp <- list(total_monthly_payment = 300, cap_cost_reduction = 2000)
+  r <- total_cost_lease(lp, 36, 2000, 0, 0, 12000, yearly_costs(3))
+  expect_equal(r$opportunity_cost, 947.19)
+  expect_equal(r$total_cost, 13747.19)
+})
+
+test_that("a lease taxes cash down and taxable fees at signing", {
+  # ($2,000 + $300 doc fee) x 7% = $161.00, added to the up-front cash.
+  lp <- list(total_monthly_payment = 300, cap_cost_reduction = 2000)
+  r <- total_cost_lease(
+    lp,
+    36,
+    2000,
+    300,
+    0,
+    12000,
+    yearly_costs(3),
+    savings_rate = 0,
+    signing_tax_rate = 0.07,
+    taxable_signing_fees = 300
+  )
+  expect_equal(r$signing_tax, 161.00)
+  expect_equal(r$upfront_cash, 2461.00)
+  expect_equal(r$total_cost, 2461.00 + 10800)
+})
+
+test_that("trade-in equity and manufacturer cash are taxed on a lease unless switched off", {
+  # Cap cost reduction $5,000: $1,000 cash, $2,500 trade-in, $1,500 maker cash.
+  lp <- list(total_monthly_payment = 300, cap_cost_reduction = 5000)
+  tax <- function(...) {
+    total_cost_lease(
+      lp,
+      36,
+      1000,
+      0,
+      0,
+      12000,
+      yearly_costs(3),
+      savings_rate = 0,
+      trade_in_equity = 2500,
+      manufacturer_lease_cash = 1500,
+      signing_tax_rate = 0.07,
+      ...
+    )
+  }
+  expect_equal(tax()$signing_tax, 350.00)
+  expect_equal(tax(tax_trade_in_equity = FALSE)$signing_tax, 175.00)
+  expect_equal(tax(tax_manufacturer_cash = FALSE)$signing_tax, 245.00)
+  # Manufacturer cash is not money out; trade-in equity is.
+  expect_equal(tax()$upfront_cash, 1000 + 2500 + 350)
+  expect_error(
+    total_cost_lease(
+      lp,
+      36,
+      4000,
+      0,
+      0,
+      12000,
+      yearly_costs(3),
+      trade_in_equity = 2000
+    ),
+    "more than the lease's cap cost reduction"
+  )
+})
+
+test_that("resale and sales tax work element by element on vectors", {
+  v <- dep_resale_value(c(30000, 20000), 0.230, 0.125, 3, 12000, 0)
+  expect_equal(v[2], dep_resale_value(20000, 0.230, 0.125, 3, 12000, 0))
+  expect_equal(v[1], dep_resale_value(30000, 0.230, 0.125, 3, 12000, 0))
+  t <- ne_sales_tax(c(30000, 20000), 0.055, 0.015)$total_sales_tax
+  expect_equal(t, c(2100, 1400))
+})
+
+test_that("loan_schedule refuses an APR given in percent", {
+  expect_error(loan_schedule(25000, 6.15, 60), "looks like a percent")
+})
+
+test_that("a loan paid off before the sale has no payoff", {
+  # $25,000 at 6% for 60 months: total of payments $28,999.23.
+  r <- total_cost_buy(
+    30000,
+    0,
+    10000,
+    6,
+    12000,
+    yearly_costs(6),
+    loan = list(down_payment = 5000, apr = 0.06, term_months = 60),
+    savings_rate = 0
+  )
+  expect_equal(r$loan_payments, 28999.23)
+  expect_equal(r$loan_payoff_at_sale, 0)
+  expect_equal(r$total_cost, 5000 + 28999.23 - 10000)
+  expect_error(
+    total_cost_buy(
+      30000,
+      0,
+      10000,
+      3,
+      12000,
+      yearly_costs(3),
+      loan = list(down_payment = 30000, apr = 0.06, term_months = 60)
+    ),
+    "use loan = NULL"
   )
 })

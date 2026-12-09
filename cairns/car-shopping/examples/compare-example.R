@@ -106,7 +106,9 @@ for (scenario in names(rates)) {
     miles_per_year = miles,
     running = running,
     mileage_allowance_per_year = 12000,
-    overage_per_mile = 0.15
+    overage_per_mile = 0.15,
+    signing_tax_rate = state_rate + local_rate,
+    taxable_signing_fees = doc_fee
   )
   rows[[length(rows) + 1]] <- data.frame(
     option = "lease 36 mo, $2,000 down",
