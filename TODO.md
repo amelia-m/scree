@@ -112,7 +112,7 @@ Research results to decide on (agents B and C; recommendations are the agents', 
 
 ## Guard against local paths (suggested, not decided)
 
-- [ ] Add a check that refuses Windows user-folder paths (and similar machine identifiers) in tracked files: a pre-commit hook or a CI step. The path scrubbed on 2026-12-09 came in with the first commit from a file the claude.ai session wrote locally, and nothing checked for it. Amelia decides whether and where (this repository, or agent-config for every repository).
+- [ ] Add a check that refuses Windows user-folder paths (and similar machine identifiers) in tracked files: a pre-commit hook or a CI step. The path scrubbed on 2026-12-09 came in with the first commit from a file the claude.ai session wrote locally, and nothing checked for it. Amelia, 2026-12-09: "y draft note for agent-config". Drafted at `docs/agent-config-notes/2026-12-09-agent-config-local-path-guard.md`, with five open points (scope, fork repositories, a one-time history scan, where patterns live, cloud sessions); she carries it to agent-config.
 
 ## Naming and structure decisions still open
 
