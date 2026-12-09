@@ -25,7 +25,7 @@ p, f, b = sched(30000, "0.09", 72); print("underwater balance after 24", b[24])
 # Argonne
 import math
 e = D(str(math.exp(0.6)))
-for a, coef in [(5, "0.0167"), (6, "0.020"), (10, "0.03335")]:
+for a, coef in [(5, D(5) / 300), (6, D(6) / 300), (10, D(10) / 300)]:
     print("argonne", a, (D(coef) * e).quantize(D("0.000001")))
 print("maint y1", c(D("11.73") / 100 * 12000), "y6", c(D("11.73") / 100 * 12000 + D("0.02") * e * 12000))
 # Opportunity cost, monthly compounding (2026-12-06 change).

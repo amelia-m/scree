@@ -5,10 +5,12 @@
 dep_value <- function(price_new, d1, d, age) {
   stopifnot(all(age >= 0), d1 >= 0, d1 < 1, d >= 0, d < 1)
   # ifelse() takes its length from `age`, so a scalar age with several prices
-  # would return only the first; recycle both to the longer length first.
-  n <- max(length(price_new), length(age))
+  # or rates would return only the first; recycle all to the longest first.
+  n <- max(length(price_new), length(age), length(d1), length(d))
   price_new <- rep_len(price_new, n)
   age <- rep_len(age, n)
+  d1 <- rep_len(d1, n)
+  d <- rep_len(d, n)
   ifelse(age == 0, price_new, price_new * (1 - d1) * (1 - d)^(age - 1))
 }
 

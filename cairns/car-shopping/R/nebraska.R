@@ -105,7 +105,8 @@ ne_yearly_registration <- function(
 # lease. A manufacturer rebate reduces it only if assigned to the dealer at
 # the time of sale. Form 6 computes the state and local lines separately but
 # states no rounding rule; each is rounded to cents here (assumption, see
-# fixtures/fixtures.md, Still unverified). Vectorised over prices.
+# fixtures/fixtures.md, Still unverified). Vectorised over prices and
+# amounts; the three yes/no switches are single values.
 ne_sales_tax <- function(
   vehicle_price,
   state_rate,

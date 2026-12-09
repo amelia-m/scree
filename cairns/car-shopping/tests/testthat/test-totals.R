@@ -382,6 +382,32 @@ test_that("resale and sales tax work element by element on vectors", {
   expect_equal(t, c(2100, 1400))
 })
 
+test_that("dep_value returns one value per depreciation band", {
+  # Regression: rates as vectors with a scalar price and age returned one value.
+  v <- dep_value(30000, c(0.192, 0.230), c(0.096, 0.125), 3)
+  expect_equal(
+    v,
+    c(dep_value(30000, 0.192, 0.096, 3), dep_value(30000, 0.230, 0.125, 3))
+  )
+})
+
+test_that("a lease refuses negative trade-in equity", {
+  lp <- list(total_monthly_payment = 300, cap_cost_reduction = 2000)
+  expect_error(
+    total_cost_lease(
+      lp,
+      36,
+      2000,
+      0,
+      0,
+      12000,
+      yearly_costs(3),
+      trade_in_equity = -3000
+    ),
+    "trade_in_equity is negative"
+  )
+})
+
 test_that("loan_schedule refuses an APR given in percent", {
   expect_error(loan_schedule(25000, 6.15, 60), "looks like a percent")
 })

@@ -82,6 +82,14 @@ test_that("maintenance for a used car starts at its age and caps the repair age 
 
 test_that("maintenance names a bad category, vehicle type or powertrain", {
   expect_error(maintenance_by_year(1, 12000, 30000, category = "boat"), "boat")
-  expect_error(maintenance_by_year(1, 12000, 30000, vehicle_type = "van"))
-  expect_error(maintenance_by_year(1, 12000, 30000, powertrain = "diesel"))
+  expect_error(
+    maintenance_by_year(1, 12000, 30000, vehicle_type = "van"),
+    "van"
+  )
+  expect_error(
+    maintenance_by_year(1, 12000, 30000, powertrain = "diesel"),
+    "diesel"
+  )
+  # Regression: match.arg() accepted "p" as "phev".
+  expect_error(maintenance_by_year(1, 12000, 30000, powertrain = "p"), "'p'")
 })

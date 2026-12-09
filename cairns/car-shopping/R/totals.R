@@ -143,7 +143,8 @@ total_cost_buy <- function(
 # taxable charges on a lease (research/2026-12-01-nebraska-taxes-fees.md);
 # pass the state plus local rate. Whether trade-in equity and manufacturer
 # lease cash are taxed is open with the Department of Revenue; both are taxed
-# by default (Amelia, 2026-12-09, interim default), each behind a switch.
+# by default, each behind a switch. That default is the plan's recommendation
+# (open thread N5), not yet confirmed by Amelia.
 # The first payment is counted with the others, not in the up-front cash.
 # running: yearly_costs() for ceiling(term_months / 12) years; a final partial
 # year counts in proportion (a 39-month lease counts 3 months of year 4).
@@ -172,6 +173,12 @@ total_cost_lease <- function(
       nrow(running),
       term_months,
       ceiling(holding_years)
+    ))
+  }
+  if (trade_in_equity < 0) {
+    stop(paste(
+      "total_cost_lease: trade_in_equity is negative; add negative equity",
+      "to the lease's cap cost instead"
     ))
   }
   parts <- cash_down + trade_in_equity + manufacturer_lease_cash
