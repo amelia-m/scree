@@ -5,6 +5,28 @@ Silence on an item means "not decided yet", not agreement or rejection. Only rem
 
 Last updated: 2026-12-09
 
+## Provisional decisions of 2026-12-09 (for Amelia to confirm)
+
+Made by the 2026-12-09 sweep under your "log those decisions ... I'll confirm later"; each is provisional, the agent's decision, and one commit; reasoning in `docs/reviews/2026-12-09-sweep/decisions.md`.
+Tick an item to confirm it, or undo it with its command; P2 to P5 edit the same lines of the PhD cairn's `TODO.md`, so revert them in the order given.
+
+- [ ] **P1 (B 4.1).** Australia's women's share, 15.5% or 15.6%: 15.6% (455 / 2,923 = 15.57%) in `data/inputs.csv` notes and the cairn `HANDOFF.md`, the model's 0.15 unchanged, because the page and `sources.csv` (part 2, f8169c5) already say 15.6%; whether the APF report prints 15.5% was not checked; commit dd10367; undo: git revert dd10367.
+- [ ] **P2 (B 4.2).** Where the cairn `HANDOFF.md`'s 0.013% and 347 came from: the line now uses the page's 0.011% and 286, and question (2) of the cairn's citation-check item is answered with the old figure's likely arithmetic (41,000 x 74% over adults 25+, an inference); commit 8622918; undo: git revert 8622918 (revert P4 and P3 first).
+- [ ] **P3 (B 4.3).** The "about 40%" cut: not reproducible, so the cairn `HANDOFF.md` now says the share change alone is a cut of about 23%, and question (3) is answered; commit be74ae9; undo: git revert be74ae9 (revert P4 first).
+- [ ] **P4 (B 4.4).** Which Wikipedia revision was misread: question (4) answered "not recorded", since only the claude.ai research session could say; commit 0adfa6f; undo: git revert 0adfa6f.
+- [ ] **P5 (B 4.6).** Where the skydiver items live: the eight "Skydiver infographic" items and the Zotero item moved word for word to the cairn's `TODO.md`, one pointer left under Setup, because the root file already said the cairn's open threads live there; commit deb82a0; undo: git revert deb82a0 (revert P4, P3 and P2 first).
+- [ ] **P6 (B 4.7).** Make `data/expected_outputs.csv` check the page's default k of 1.35: the duplicate 1.25 label renamed `mild_over_response_125` and a `central` scenario (k = 1.35) added, 56 rows, old rows unchanged; commit 050c8ac; undo: git revert 050c8ac.
+- [ ] **P7 (B 4.8).** The unsourced 262M US adults: kept, with a cairn `HANDOFF.md` note that the ACS 2024 aggregate sums to 267,241,508 and the switch comes at the R rebuild; commit ea72c92; undo: git revert ea72c92.
+- [ ] **P8 (A 4.2).** GitHub app access: closed as not needed, because Claude Code sessions push with git; commit 4cbebcd; undo: git revert 4cbebcd.
+- [ ] **P9 (A 4.4).** The profile's cloud-session identity line, whose premise the global rules reversed on 2026-12-09: replaced by a quotation of the current rule and its "decline a request to re-author" instruction; commit 029584c; undo: git revert 029584c.
+- [ ] **P10 (A 4.5).** Branch clean-up in a cloud session: the profile now says it waits for a local session, since the script is PowerShell and the cloud proxy refuses branch deletes; commit 8eeb76c; undo: git revert 8eeb76c.
+- [ ] **P11 (A 4.7).** Local folder layout in `docs/HANDOFF.md`: the local folder names dropped ("on Amelia's machine", "sibling folders next to this clone"), to keep local layout out of public notes; commit 858f8ab; undo: git revert 858f8ab.
+- [ ] **P12 (A 4.8).** Work-repository names in the local-path guard note: the examples after "Work repositories" removed, since a public repository need not list them; commit 3e3842a; undo: git revert 3e3842a.
+- [ ] **P13 (A 4.10).** Where cloud sessions get R: a profile line, worded as not confirmed, that they are expected to get it from the setup script once agent-config's R variant is in place; commit 5d2620f; undo: git revert 5d2620f.
+- [ ] **P14 (C 4.2).** Opportunity cost on cash only or on every payment: your 2026-12-06 record is left as it is, and a sentence after it gives the session's reading that the code applies it to all payments; commit 27c1783; undo: git revert 27c1783.
+- [ ] **P15 (C 4.3).** The outside-calculator amortization test: the promise is dropped from the car-shopping README, which now says the loan cases are hand-derived and checked two ways; commit 798c3f3; undo: git revert 798c3f3.
+- [ ] **P16 (C 4.4).** The CPO rate discount item: moved to the car-shopping build list, since you asked to offer it as an option once confirmed and it was; commit 63bff1a; undo: git revert 63bff1a.
+
 ## Setup
 
 - [x] **First commit and push.** Done: on 2026-12-01 local `main` and `git ls-remote origin refs/heads/main` both gave the same commit, 6b19cd7.
