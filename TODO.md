@@ -125,7 +125,9 @@ Threads the README marks provisional or still open (agent A):
 - [ ] Unexpired-month refund: "Leave out for whole years" rested on whole-year periods; the engine already prorates a 39-month lease, so does the refund need revisiting for lease terms that are not whole years?
 - [ ] Lease extras: gap coverage and dealer money factor markup were in "Research them first" but not in agent B's brief. Research them too, or take the options review's recommendation (no separate lines)?
 - [ ] Answer dates (review finding I2): the answer file dates the batch 2026-12-06 to 2026-12-09 and the README cites 2026-12-09; which day each batch was answered is Amelia's to confirm.
-- [ ] Agent, no decision: the README's v0 phase promised two tests that do not exist (an amortization schedule checked against an outside calculator, and a one-year holding period total); add them or drop the promise. Later test cases: break-even miles once built, one-time fees (title, lien, plates), a Nebraska lease tax fixture once the Department of Revenue questions are settled.
+- [x] Settled (sweep 2026-12-09): the one-year holding-period tests were added in `a2b702a`, and the outside-calculator promise was dropped by P15 (`798c3f3`, provisional).
+  Was: "Agent, no decision: the README's v0 phase promised two tests that do not exist (an amortization schedule checked against an outside calculator, and a one-year holding period total); add them or drop the promise."
+- [ ] Later test cases: break-even miles once built, one-time fees (title, lien, plates), a Nebraska lease tax fixture once the Department of Revenue questions are settled.
 
 Research results to decide on (agents B and C; recommendations are the agents', not Amelia's):
 - [ ] Lease features, agent B's order: deposit opportunity cost; expected excess-wear charge default $0; an "end the lease at month k" estimate; transfer fee by hand; leave out open-end leases. The early-end estimate and transfer need a lease-balance-by-month function in `R/lease.R`.
@@ -294,3 +296,17 @@ Open checks and deferrals from the stage-1 reports, and what part 1 of the sweep
 - [ ] (C 6) One sentence per line (review D6) also applies to the car-shopping README (for example its decisions record and the Argonne paragraph); a reflow would be its own commit.
 - [ ] (sweep part 1) Left out of the sweep: the R rebuild of the PhD cairn (B 3.6), a multi-day build that reads the local ACS extract; its own task.
 - [ ] (sweep part 1) Left out of the sweep: one sentence per line in root `TODO.md` (A 3.1), because other sessions edit it; do it last, as its own commit.
+- [ ] (sweep part 2) The five tradespeople rows added to the PhD cairn's `sources.csv` are not in the infographic's reference list, so the sweep's join check (kept outside the repository) flags them; adding them to the page is open work.
+- [ ] (sweep part 2) The `cspaf` row's "re-checked 2026-12-03 (old URL node/542)" infers that the citation check opened the old URL; not checked against the citation-check reports.
+- [ ] (sweep part 2) The `sudo apt-get update` lines added to `.github/workflows/car-shopping.yml` are untested until the branch is pushed; read the first CI run of both jobs.
+- [ ] (sweep part 2) `argonne_cpi_ratio_as_of` in `cairns/car-shopping/R/settings.R` is still unused (review A15 named it with `experian_as_of`, which the trial app now uses).
+- [ ] (sweep part 2) The PhD infographic's contrast fixes and its qualified heading are committed but not on the public artifact; republishing is Amelia's call (see the questions above).
+  The lead checked the rendered file on 2026-12-09: pressed buttons 5.18 in dark mode and 5.91 in light mode; the heading ends "at the default setting".
+- [ ] (sweep part 3) Question (6) of the cairn's "questions from the citation check" item is settled in substance by P1 (Australia 15.6%) but not marked answered; mark it answered if P1 is confirmed.
+- [ ] (sweep part 3) Lines in the sweep's question and deferral sections still say "under Setup" for the skydiver items that P5 moved to the cairn's `TODO.md`; the pointer under Setup leads there.
+- [ ] (sweep part 3) Whether the APF 2022 Annual Report itself prints 15.5% was not checked (no network); if it does, P1's lines could add "(15.5% as printed)".
+- [ ] (sweep part 3) P9 replaced the profile's instruction to set the four `GIT_*` variables to the Claude identity on each commit with a quotation of the global cloud-identity rule; whether that instruction should stay is for Amelia.
+- [ ] (sweep part 3) P11's commit message quotes the old folder phrase it removed (the local `git/aam` folder name); the branch is not pushed, and removing it from the message needs an amend or rewrite, which is Amelia's call; push waits for her answer.
+- [ ] (sweep lead) The sweep branch's first commit, the PhD cairn infographic carried over from the pre-rewrite history, is authored as Amelia, unlike the profile's rule for agent commits; re-authoring needs an amend (see the questions above).
+- [ ] (sweep lead) The local branch `agents/2026-12-08-review` holds the same PhD cairn commit on the pre-rewrite history; its change is now on `sweep-2026-12-09`; delete it once Amelia agrees (it is not in the remote's default branch, so the merged-branch exception does not cover it).
+- [ ] (sweep lead) Save the 57 remaining public sources of the PhD cairn's `sources.csv` to Zotero (scree), from the synced file: waits for Zotero to be open with scree selected.
