@@ -35,6 +35,7 @@ Pushing covers an agent's own branch, never `main`.
 - Clean local review: the review skill picked from the global routing table ran on the change (for documentation and notes, at least reading the diff), and every finding is fixed or answered in the PR body.
 - Tests: the car-shopping cairn has R tests (`Rscript tests/run-tests.R` from `cairns/car-shopping/`); they run before any push that touches its code.
   Elsewhere there are no tests, so the review carries the whole weight.
+  Cloud sessions are expected to get R from the environment's setup script once agent-config's R variant is in place (not confirmed here) (provisional, agent's decision, 2026-12-09).
 - CI: `.github/workflows/car-shopping.yml` (added in 22334b9) runs the car-shopping tests on every push that touches the cairn, on any branch, and on `main` builds the Shinylive app and deploys it with GitHub Pages.
 - Forge: GitHub; PR means pull request.
 - Branch clean-up: both: the forge deletes merged head branches once Amelia switches that on, and agents delete local and remote branches that `cleanup-merged-branches.ps1` proves merged, one per call, each reported.
