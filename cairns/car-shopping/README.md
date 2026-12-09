@@ -237,8 +237,7 @@ Forgone interest at the savings rate applies to everything paid toward the car (
 [`examples/compare-example.R`](examples/compare-example.R) runs one made-up car through cash, a loan and a lease under every rate scenario and depreciation band; `Rscript examples/compare-example.R`.
 **Review fixes (2026-12-09).**
 From the 2026-12-09 repository review: `total_cost_lease()` now taxes cash down and taxable signing fees, and trade-in equity and manufacturer lease cash behind the switches `tax_trade_in_equity` and `tax_manufacturer_cash` (both on by default: the plan's recommendation, not confirmed by Amelia; see the Nebraska threads); depreciation works on vectors of prices; a loan refuses an APR given in percent.
-Tests: 514 of 515 checks pass (2026-12-09, `Rscript tests/run-tests.R`).
-The one failure is `test-fixtures.R` still expecting 32 cases where there are now 34; the count change waits on Amelia.
+Tests: 515 checks pass (2026-12-09, `Rscript tests/run-tests.R`).
 The checks include hand-derived totals (worked independently in Python, `tests/derivations/expected_totals.py`), the Federal Reserve sample lease reproducing Regulation M's published total of payments ($16,368.12), and a 0% financing versus $3,000 rebate case.
 Two gaps: the CPI ratio that brings Argonne's 2019 repair costs to today is not set (the BLS API refused an agent on 2026-12-06; an agent retries once, Amelia, 2026-12-09: "Agent retries the API (Recommended)"), so maintenance stops with a message for holding periods reaching the car's sixth year; and Argonne's printed coefficients disagree with its stated step (0.0167 + 0.00333 is not the printed 0.020), so the code uses the exact form, year / 300, which matches every printed value.
 Not yet: break-even miles, used-car totals from the curve's middle, the interface.

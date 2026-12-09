@@ -3,8 +3,8 @@
 
 cases <- load_fixtures()
 
-test_that("the fixture file holds the 32 cases the harness expects", {
-  expect_length(cases, 32)
+test_that("the fixture file holds the 34 cases the harness expects", {
+  expect_length(cases, 34)
   expect_setequal(
     unique(vapply(cases, function(c) c$formula_group, character(1))),
     names(required_inputs)

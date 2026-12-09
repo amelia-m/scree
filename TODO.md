@@ -73,7 +73,7 @@ Four agents worked under `_scratch/contracts/2026-12-09-dispatch.md` (local, not
 Everything below waits on Amelia unless marked otherwise.
 
 Blocking the test suite:
-- [ ] **Fixture count.** `tests/testthat/test-fixtures.R` expects 32 cases; D added two (periods 3 and 7), so the suite gives FAIL 1, PASS 514. D was refused permission to edit that file (outside its list) and asked the integrating session to change 32 to 34 in the test title and `expect_length(cases, 32)`; that change waits on Amelia's yes.
+- [x] **Fixture count.** Done 2026-12-09 (Amelia: "yes change the fixture count to 34"); 515 checks pass. `tests/testthat/test-fixtures.R` expects 32 cases; D added two (periods 3 and 7), so the suite gives FAIL 1, PASS 514. D was refused permission to edit that file (outside its list) and asked the integrating session to change 32 to 34 in the test title and `expect_length(cases, 32)`; that change waits on Amelia's yes.
 
 Nebraska (agent D):
 - [ ] Confirm the reading for a car newer than the current model year: from period 3 the tax and fee use age category k - 1 (period 3 pays 0.90, period 7 pays 0.51 and the 0.70 fee), where v0 used the period number. The statute does not say so outright; check against the DMV estimator. Also unverified: that the current model year advances once per registration period.
