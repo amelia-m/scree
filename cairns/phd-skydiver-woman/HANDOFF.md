@@ -47,6 +47,8 @@ Count = licensed skydivers x women's share among them x doctorate rate among lic
 - **Doctorate rate among licensed women** = base rate x boost. Assumes the doctorate share of graduate degrees is the same among skydivers as in the population; no skydiving data separates doctorates.
 - **World rates** = US rate x 0.9 (PhD) or x 0.8 (any doctorate), because professional doctorates are mostly a US category.
 - **Denominators:** US adults 18+ ~262M; world adults 18+ ~5.7B.
+  The 262M (`us_adults_18plus` in `data/inputs.csv`) has no source; the ACS 2024 PUMS aggregate `data/acs2024_educ_by_sex_age.csv` sums to 267,241,508 adults 18+ (summed 2026-12-09).
+  Keep 262M until the R rebuild so the page and `data/expected_outputs.csv` agree, then switch to the ACS figure, which raises every "1 in N" by about 2% (provisional, agent's decision, 2026-12-09, sweep P7).
 
 `reference/python/model_scenarios.py` implements exactly this and wrote `data/expected_outputs.csv` (56 rows: 7 scenarios x 4 populations x 2 degree definitions; the `central` scenario, k = 1.35, is the page's default).
 
