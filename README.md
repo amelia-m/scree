@@ -36,8 +36,16 @@ scree/
   README.md
   TODO.md           # open threads, in full wording
   ideas.md          # the scree pile: one line per idea
+  air.toml          # R formatting (Air)
+  .agents/
+    project-profile.md  # rules for agents working here
+  .github/
+    workflows/      # car-shopping tests and Pages deploy
+    pages/          # index page of the Pages site
   docs/
     HANDOFF.md      # decisions and context for agents picking this up
+    reviews/        # dated repository reviews
+    agent-config-notes/  # notes carried to agent-config
   cairns/           # proto-projects, one folder each
   trails/           # built-out projects, one folder each
   marginalia/       # notes and write-ups, any stage
@@ -54,4 +62,4 @@ scree/
 
 ## On the website
 
-Trails are candidates for the "fun" section of [amelia-m.github.io](https://amelia-m.github.io), filterable by kind. Marginalia can feed a notes section.
+Trails are candidates for the "fun" section of [amelia-m.github.io](https://amelia-m.github.io), perhaps filterable by kind (not decided yet). Marginalia can feed a notes section.

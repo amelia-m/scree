@@ -23,7 +23,7 @@ How AI is used: no disclosure rule applies (personal project, not a work reposit
 Agent commits use the Claude identity (`Claude <noreply@anthropic.com>`) as author and committer.
 Amelia, 2026-12-02: asked "should they use the Claude identity by default, or keep your address unless you ask?", answered "claude".
 Cloud sessions set Amelia's name and address through `GIT_AUTHOR_*` and `GIT_COMMITTER_*` environment variables, which override git config, so set those four variables on each commit command.
-Commits made before 2026-12-02 stay under Amelia's address (her decision the same day: "leave them").
+Commits made before the identity decision of 2026-12-02, including one agent commit from earlier that day, stay under Amelia's address (her decision the same day: "leave them").
 
 ## Review, push and merge
 
@@ -34,7 +34,7 @@ Pushing covers an agent's own branch, never `main`.
 - Clean local review: the review skill picked from the global routing table ran on the change (for documentation and notes, at least reading the diff), and every finding is fixed or answered in the PR body.
 - Tests: the car-shopping cairn has R tests (`Rscript tests/run-tests.R` from `cairns/car-shopping/`); they run before any push that touches its code.
   Elsewhere there are no tests, so the review carries the whole weight.
-- CI: none; no Actions workflows.
+- CI: `.github/workflows/car-shopping.yml` (added in 22334b9) runs the car-shopping tests on every push that touches the cairn, on any branch, and on `main` builds the Shinylive app and deploys it with GitHub Pages.
 - Forge: GitHub; PR means pull request.
 - Branch clean-up: both: the forge deletes merged head branches once Amelia switches that on, and agents delete local and remote branches that `cleanup-merged-branches.ps1` proves merged, one per call, each reported.
   Amelia, 2026-12-01: "Both".

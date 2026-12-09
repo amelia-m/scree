@@ -13,7 +13,7 @@ Findings not marked reproduced rest on the agent's own evidence in its report.
 
 Exposure, in a public repository:
 1. A local Windows path naming Amelia's user account was in `docs/HANDOFF.md` (hygiene D1).
-   Reproduced, and removed on this branch in `019c467`; the value stays in the history of `main` since its first commit, and scrubbing that (history rewrite and force-push) is Amelia's decision.
+   Reproduced, and removed on this branch in `019c467`; the value stays in the history of `main` since its first commit, and scrubbing that (history rewrite and force-push) was Amelia's decision; she chose it and it was done 2026-12-09 (see `TODO.md`, "Repository review, 2026-12-09").
 2. Amelia's own USPA licence number and issue date are in the PhD cairn's files (hygiene D2).
    Presence reproduced (`git grep` lists the files; the number was not printed).
    That cairn belongs to another session; whether the number stays public is Amelia's decision.

@@ -37,7 +37,7 @@ For reference if any naming gets revisited. Liked by Amelia: Side Quests, Rabbit
 
 - GitHub: `amelia-m/scree`, created by Amelia on 2026-12-01; public (Amelia, 2026-12-01: "leave it").
 - Local clone: on Amelia's machine, under her `git/aam` folder (full path removed 2026-12-09: it named her user account).
-- The first commit was pushed 2026-12-01 (6b19cd7). The car-shopping cairn is developed on branch `claude/laughing-lamport-3ddfyt` in cloud sessions.
+- The first commit was pushed 2026-12-01 (6b19cd7). The car-shopping cairn was developed on branch `claude/laughing-lamport-3ddfyt` in cloud sessions; that branch is merged into `main` (2026-12-09).
 
 ## Conventions for agents working here
 

@@ -1,7 +1,7 @@
 # Note for agent-config: keyless and demo-key API calls in research
 
 Drafted: 2026-12-02, by Claude Code (Claude Opus 5.5) in a Scree session, for Amelia to carry to agent-config.
-Status: draft; nothing in agent-config has been read or changed.
+Status: agent-config's copy records it as received 2026-12-02 (read 2026-12-09); Amelia to confirm (see `TODO.md`).
 
 ## What happened
 
