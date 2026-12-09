@@ -980,6 +980,106 @@
       ]
     },
     {
+      "id": "ne_yearly_newer_than_current_model_year_period3",
+      "formula_group": "ne_yearly",
+      "description": "Gas car newer than the current model year, MSRP $34,500, third registration period: age category 2 (one behind the period), so 0.90 of the $580 base tax and the initial $20 fee.",
+      "inputs": {
+        "registration_fee": 15.0,
+        "per_registration_fund_fees": 5.5,
+        "msrp_when_new": 34500,
+        "registration_year_index": 3,
+        "newer_than_current_model_year": true,
+        "powertrain": "gas"
+      },
+      "expected": {
+        "motor_vehicle_tax": {
+          "value": 522.0,
+          "unit": "USD"
+        },
+        "motor_vehicle_fee": {
+          "value": 20.0,
+          "unit": "USD"
+        },
+        "alternative_fuel_fee": {
+          "value": 0.0,
+          "unit": "USD"
+        },
+        "total_yearly": {
+          "value": 562.5,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "tolerance_note": "Statute reading (age category by model year, current model year = first year), not checked against a county bill or the DMV estimator; see Still unverified.",
+      "source": "Neb. Rev. Stat. 60-3,187, https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C187, raw page read 2026-12-02 (subsections 2, 3(a), 5, 6) (subsections 2, 5 and 6, read 2026-12-09); Neb. Rev. Stat. 60-3,190, https://nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C190, raw page read 2026-12-02 (subsections 3, 4, 8, 9) (subsections 3, 8 and 9); Nebraska DMV, Registration Fees and Taxes (undated), https://dmv.nebraska.gov/node/514, raw HTML read 2026-12-02 ($15.00 registration; $.50 + $2.00 + $1.50 + $1.50 per-registration fund fees)",
+      "catches_mistakes": [
+        {
+          "mistake": "Looking the age fraction up by registration period (0.80) after period 2, the v0 engine's reading.",
+          "function": "_m_newer_age_by_period",
+          "wrong_outputs": {
+            "motor_vehicle_tax": 464.0,
+            "total_yearly": 504.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "ne_yearly_newer_than_current_model_year_period7",
+      "formula_group": "ne_yearly",
+      "description": "Gas car newer than the current model year, MSRP $34,500, seventh registration period: age category 6, so 0.51 of the base tax; the six periods of initial fee are over, so the $20 fee takes the sixth-year 0.70.",
+      "inputs": {
+        "registration_fee": 15.0,
+        "per_registration_fund_fees": 5.5,
+        "msrp_when_new": 34500,
+        "registration_year_index": 7,
+        "newer_than_current_model_year": true,
+        "powertrain": "gas"
+      },
+      "expected": {
+        "motor_vehicle_tax": {
+          "value": 295.8,
+          "unit": "USD"
+        },
+        "motor_vehicle_fee": {
+          "value": 14.0,
+          "unit": "USD"
+        },
+        "alternative_fuel_fee": {
+          "value": 0.0,
+          "unit": "USD"
+        },
+        "total_yearly": {
+          "value": 330.3,
+          "unit": "USD"
+        }
+      },
+      "tolerance": {
+        "default": 0.005
+      },
+      "tolerance_note": "Statute reading (age category by model year, current model year = first year), not checked against a county bill or the DMV estimator; see Still unverified.",
+      "source": "Neb. Rev. Stat. 60-3,187, https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C187, raw page read 2026-12-02 (subsections 2, 3(a), 5, 6) (subsections 2, 5 and 6, read 2026-12-09); Neb. Rev. Stat. 60-3,190, https://nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C190, raw page read 2026-12-02 (subsections 3, 4, 8, 9) (subsections 3, 8 and 9); Nebraska DMV, Registration Fees and Taxes (undated), https://dmv.nebraska.gov/node/514, raw HTML read 2026-12-02 ($15.00 registration; $.50 + $2.00 + $1.50 + $1.50 per-registration fund fees)",
+      "catches_mistakes": [
+        {
+          "mistake": "Looking the age fraction up by registration period (0.42) after period 2, the v0 engine's reading.",
+          "function": "_m_newer_age_by_period",
+          "wrong_outputs": {
+            "motor_vehicle_tax": 243.6,
+            "total_yearly": 278.1
+          }
+        },
+        {
+          "mistake": "Keeping the initial $20 fee after the six periods of 60-3,190(9).",
+          "function": "_m_newer_initial_fee_forever",
+          "wrong_outputs": {
+            "motor_vehicle_fee": 20.0,
+            "total_yearly": 336.3
+          }
+        }
+      ]
+    },
+    {
       "id": "dep_curve_new",
       "formula_group": "dep_curve",
       "description": "New car, price $40,000, d1 = 0.20, d = 0.10; values at ages 0 to 5.",

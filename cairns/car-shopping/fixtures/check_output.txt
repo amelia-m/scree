@@ -119,6 +119,17 @@ ok   ne_yearly_newer_than_current_model_year.motor_vehicle_fee: expected 20.0 US
 ok   ne_yearly_newer_than_current_model_year.alternative_fuel_fee: expected 0.0 USD, got 0.0, |diff| 0, tol 0.005
 ok   ne_yearly_newer_than_current_model_year.total_yearly: expected 591.5 USD, got 591.5, |diff| 0, tol 0.005
 ok   ne_yearly_newer_than_current_model_year: mistake '_m_newer_ignored' caught by ['motor_vehicle_tax', 'total_yearly']
+ok   ne_yearly_newer_than_current_model_year_period3.motor_vehicle_tax: expected 522.0 USD, got 522.0, |diff| 0, tol 0.005
+ok   ne_yearly_newer_than_current_model_year_period3.motor_vehicle_fee: expected 20.0 USD, got 20.0, |diff| 0, tol 0.005
+ok   ne_yearly_newer_than_current_model_year_period3.alternative_fuel_fee: expected 0.0 USD, got 0.0, |diff| 0, tol 0.005
+ok   ne_yearly_newer_than_current_model_year_period3.total_yearly: expected 562.5 USD, got 562.5, |diff| 0, tol 0.005
+ok   ne_yearly_newer_than_current_model_year_period3: mistake '_m_newer_age_by_period' caught by ['motor_vehicle_tax', 'total_yearly']
+ok   ne_yearly_newer_than_current_model_year_period7.motor_vehicle_tax: expected 295.8 USD, got 295.8, |diff| 0, tol 0.005
+ok   ne_yearly_newer_than_current_model_year_period7.motor_vehicle_fee: expected 14.0 USD, got 14.0, |diff| 0, tol 0.005
+ok   ne_yearly_newer_than_current_model_year_period7.alternative_fuel_fee: expected 0.0 USD, got 0.0, |diff| 0, tol 0.005
+ok   ne_yearly_newer_than_current_model_year_period7.total_yearly: expected 330.3 USD, got 330.3, |diff| 0, tol 0.005
+ok   ne_yearly_newer_than_current_model_year_period7: mistake '_m_newer_age_by_period' caught by ['motor_vehicle_tax', 'total_yearly']
+ok   ne_yearly_newer_than_current_model_year_period7: mistake '_m_newer_initial_fee_forever' caught by ['motor_vehicle_fee', 'total_yearly']
 ok   dep_curve_new.value_age_0: expected 40000.0 USD, got 40000.0, |diff| 0, tol 0.005
 ok   dep_curve_new.value_age_1: expected 32000.0 USD, got 32000.0, |diff| 0, tol 0.005
 ok   dep_curve_new.value_age_2: expected 28800.0 USD, got 28800.0, |diff| 0, tol 0.005
@@ -200,4 +211,4 @@ ok   base tax table: MSRP 99999 -> 1860 (statute 1860)
 ok   base tax table: MSRP 100000 -> 1900 (statute 1900)
 ok   base tax table: MSRP 250000 -> 1900 (statute 1900)
 
-32 cases checked, 0 failure(s)
+34 cases checked, 0 failure(s)

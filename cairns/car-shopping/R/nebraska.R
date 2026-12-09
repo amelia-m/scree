@@ -57,46 +57,131 @@ ne_motor_vehicle_fee <- function(msrp_when_new, registration_year_index) {
   round_cents(base * fraction)
 }
 
+# City of Lincoln, Wheel Tax page (https://lincoln.ne.gov/WheelTax), read
+# 2026-12-09: "A car owner pays $74 per year in Wheel Tax." Other cities differ
+# ($10 to $370 by the DMV's 2025 report) and have no table here: pass their
+# amount as wheel_tax. Amelia, 2026-12-09, chose "Input, Lincoln default"; the
+# engine argument defaults to 0 so that existing results do not change, and the
+# interface supplies this value as the input's default.
+ne_wheel_tax_lincoln <- 74
+
+# 60-3,187(8), read 2026-12-09: a car whose title must be branded previous
+# salvage has its motor vehicle tax "reduced by twenty-five percent".
+ne_salvage_tax_share <- 0.75
+
+# Share of the base tax and the age category for the fee in one registration
+# period. registration_year_index is the registration period: 1 is the first.
+# The schedules go by age category, and "Current model year vehicles are
+# designated as first-year motor vehicles" (60-3,187(5), 60-3,190(8)). For an
+# ordinary car the category equals the period. A car newer than the current
+# model year is one category behind: period 1 pays the initial tax (60-3,187(6)),
+# period 2 is its first-year (current model year) period, where (6) sets 95% of
+# the initial tax, and period k >= 3 is age category k - 1. The fee follows the
+# same shift, which gives the initial fee for periods 1 to 6 (60-3,190(9)) and
+# the sixth-year fraction from period 7. Reading of 2026-12-09; it assumes the
+# current model year advances once per registration period (see fixtures.md).
+ne_tax_fraction <- function(registration_year_index, newer = FALSE) {
+  year <- registration_year_index
+  if (newer && year <= 2) {
+    return(if (year == 1) 1.00 else 0.95)
+  }
+  category <- if (newer) year - 1 else year
+  if (category <= length(ne_age_fraction)) ne_age_fraction[category] else 0
+}
+
+ne_fee_age_category <- function(registration_year_index, newer = FALSE) {
+  if (newer) max(1, registration_year_index - 1) else registration_year_index
+}
+
 # One year's registration bill: motor vehicle tax and fee, alternative fuel
-# fee, registration fee and the per-registration fund fees. Wheel tax, plates,
-# title and the one-time tire fee are not included.
-# newer_than_current_model_year: a car registered before its model year is
-# current pays 95% of the first-year tax in its second period (60-3,187(6))
-# and the first-year fee for six periods (60-3,190(9)).
+# fee, registration fee, the per-registration fund fees and any city wheel tax.
+# Plates, title and the one-time tire fee are not included.
+# newer_than_current_model_year: see ne_tax_fraction() above.
+# salvage_title: the tax (not the fee) is cut by 25% (60-3,187(8)); the tax is
+# rounded to cents once, after the cut (no rounding rule is stated).
+# exempt_from_tax_and_fee: a car exempt under 60-3,185 (one car of a qualifying
+# disabled veteran, for example) pays no motor vehicle tax, and 60-3,190(1)
+# exempts it from the fee too. The registration fee, fund fees, alternative
+# fuel fee and wheel tax are still charged (assumption: neither statute
+# exempts them for a disabled veteran).
+# wheel_tax: yearly city wheel tax in dollars (ne_wheel_tax_lincoln for
+# Lincoln); added to the total as is.
 ne_yearly_registration <- function(
   msrp_when_new,
   registration_year_index,
   powertrain = c("gas", "hybrid", "phev", "ev"),
   newer_than_current_model_year = FALSE,
   registration_fee = 15,
-  per_registration_fund_fees = 5.5
+  per_registration_fund_fees = 5.5,
+  wheel_tax = 0,
+  salvage_title = FALSE,
+  exempt_from_tax_and_fee = FALSE
 ) {
   powertrain <- match.arg(powertrain)
   year <- registration_year_index
-  stopifnot(year >= 1, year == round(year))
+  stopifnot(
+    year >= 1,
+    year == round(year),
+    is.numeric(wheel_tax),
+    length(wheel_tax) == 1,
+    wheel_tax >= 0,
+    is.logical(salvage_title),
+    is.logical(exempt_from_tax_and_fee)
+  )
+  newer <- isTRUE(newer_than_current_model_year)
   base <- ne_base_tax(msrp_when_new)
 
-  fraction <- if (newer_than_current_model_year && year == 2) {
-    0.95
-  } else if (year <= length(ne_age_fraction)) {
-    ne_age_fraction[year]
-  } else {
-    0
+  fraction <- ne_tax_fraction(year, newer)
+  if (salvage_title) {
+    fraction <- fraction * ne_salvage_tax_share
   }
   tax <- round_cents(base * fraction)
-
-  fee_year <- if (newer_than_current_model_year && year <= 6) 1 else year
-  fee <- ne_motor_vehicle_fee(msrp_when_new, fee_year)
+  fee <- ne_motor_vehicle_fee(msrp_when_new, ne_fee_age_category(year, newer))
+  if (exempt_from_tax_and_fee) {
+    tax <- 0
+    fee <- 0
+  }
   alt <- unname(ne_alternative_fuel_fee[powertrain])
 
   list(
     motor_vehicle_tax = tax,
     motor_vehicle_fee = fee,
     alternative_fuel_fee = alt,
+    wheel_tax = wheel_tax,
     total_yearly = round_cents(
-      tax + fee + alt + registration_fee + per_registration_fund_fees
+      tax +
+        fee +
+        alt +
+        registration_fee +
+        per_registration_fund_fees +
+        wheel_tax
     )
   )
+}
+
+# Sales tax rates on a Nebraska lease. Normally the lessee pays state and local
+# tax on each payment and on taxable amounts at signing (Department of Revenue
+# guide 6-373). A lessor may instead, with Department approval (Form 15), pay
+# sales tax on the vehicle's cost up front, for leases of a year or more; then
+# no tax is charged on the payments (316 NAC 1-019.07). Pass the results as
+# lease_payment()'s monthly_tax_rate and the lease total's signing_tax_rate.
+# What the lessor paid is its own cost: when it is passed on, it is inside the
+# gross cap cost on the contract, which the user enters, so nothing is added
+# here. The yearly motor vehicle tax is paid by the lessee at registration
+# either way, so ne_yearly_registration() does not change.
+ne_lease_tax_rates <- function(
+  state_rate,
+  local_rate,
+  lessor_paid_tax_up_front = FALSE
+) {
+  stopifnot(
+    state_rate >= 0,
+    local_rate >= 0,
+    is.logical(lessor_paid_tax_up_front),
+    length(lessor_paid_tax_up_front) == 1
+  )
+  rate <- if (lessor_paid_tax_up_front) 0 else state_rate + local_rate
+  list(monthly_tax_rate = rate, signing_tax_rate = rate)
 }
 
 # Nebraska sales tax on a purchase, following Form 6 (Rev. 9-2025) lines 1-6.

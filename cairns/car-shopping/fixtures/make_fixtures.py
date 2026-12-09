@@ -196,16 +196,20 @@ def ne_yearly(inp):
     year = int(inp["registration_year_index"])
     newer = bool(inp["newer_than_current_model_year"])
     powertrain = inp["powertrain"]
-    if newer and year == 2:
-        # 60-3,187(6): 95% of the initial tax in the second registration period
+    # The schedules go by age category; the current model year is the first year
+    # (60-3,187(5), 60-3,190(8)). A car newer than the current model year is one
+    # category behind its registration period: period 1 pays the initial tax and
+    # period 2 pays 95% of it (60-3,187(6)); period k >= 3 is category k - 1.
+    # The fee shifts the same way, which is the initial fee for six periods
+    # (60-3,190(9)). Reading of 2026-12-09 (agent D); see fixtures.md.
+    if newer and year == 1:
+        tax = cents(ne_base_tax(msrp))
+    elif newer and year == 2:
         tax = cents(ne_base_tax(msrp) * D("0.95"))
     else:
-        tax = cents(ne_base_tax(msrp) * ne_age_fraction(year))
-    if newer and year <= 6:
-        # 60-3,190(9): initial fee for six registration periods
-        fee = cents(ne_fee_base(msrp) * ne_fee_fraction(msrp, 1))
-    else:
-        fee = cents(ne_fee_base(msrp) * ne_fee_fraction(msrp, year))
+        tax = cents(ne_base_tax(msrp) * ne_age_fraction(year - 1 if newer else year))
+    fee_category = max(1, year - 1) if newer else year
+    fee = cents(ne_fee_base(msrp) * ne_fee_fraction(msrp, fee_category))
     alt = {"gas": D(0), "hybrid": D(0), "phev": D(75), "ev": D(150)}[powertrain]
     reg = D(str(inp["registration_fee"]))
     funds = D(str(inp["per_registration_fund_fees"]))
@@ -453,6 +457,25 @@ def _m_ev_fee_for_phev(inp):
 
 def _m_newer_ignored(inp):
     return ne_yearly(dict(inp, newer_than_current_model_year=False))
+
+
+def _m_newer_age_by_period(inp):
+    # the v0 engine's reading (to 2026-12-09): after period 2, look the age
+    # fraction up by registration period, not by the shifted age category
+    year = int(inp["registration_year_index"])
+    o = ne_yearly(inp)
+    tax = cents(ne_base_tax(int(inp["msrp_when_new"])) * ne_age_fraction(year))
+    return {"motor_vehicle_tax": f(tax),
+            "total_yearly": f(D(str(o["total_yearly"])) - D(str(o["motor_vehicle_tax"])) + tax)}
+
+
+def _m_newer_initial_fee_forever(inp):
+    # keeping the initial (first-year) fee after the six periods of 60-3,190(9)
+    msrp = int(inp["msrp_when_new"])
+    o = ne_yearly(inp)
+    fee = cents(ne_fee_base(msrp) * ne_fee_fraction(msrp, 1))
+    return {"motor_vehicle_fee": f(fee),
+            "total_yearly": f(D(str(o["total_yearly"])) - D(str(o["motor_vehicle_fee"])) + fee)}
 
 
 def _m_fee_band_strict_gt(inp):
@@ -784,6 +807,29 @@ def build_cases():
         units=y_units, tolerance={"default": 0.005}, source=SRC_187 + " (subsection 6); " + SRC_190 + " (subsection 9); " + SRC_DMV,
         tolerance_note="Statute reading, not checked against a county bill or the DMV estimator; see Still unverified.",
         mistakes=[("_m_newer_ignored", "Ignoring 60-3,187(6) and applying the 0.90 second-year fraction.")])
+    add(id="ne_yearly_newer_than_current_model_year_period3", group="ne_yearly",
+        description=("Gas car newer than the current model year, MSRP $34,500, third registration period: "
+                     "age category 2 (one behind the period), so 0.90 of the $580 base tax and the "
+                     "initial $20 fee."),
+        inputs=dict(NE_COMMON, msrp_when_new=34500, registration_year_index=3, newer_than_current_model_year=True,
+                    powertrain="gas"),
+        units=y_units, tolerance={"default": 0.005},
+        source=SRC_187 + " (subsections 2, 5 and 6, read 2026-12-09); " + SRC_190 + " (subsections 3, 8 and 9); " + SRC_DMV,
+        tolerance_note=("Statute reading (age category by model year, current model year = first year), "
+                        "not checked against a county bill or the DMV estimator; see Still unverified."),
+        mistakes=[("_m_newer_age_by_period", "Looking the age fraction up by registration period (0.80) after period 2, the v0 engine's reading.")])
+    add(id="ne_yearly_newer_than_current_model_year_period7", group="ne_yearly",
+        description=("Gas car newer than the current model year, MSRP $34,500, seventh registration period: "
+                     "age category 6, so 0.51 of the base tax; the six periods of initial fee are over, "
+                     "so the $20 fee takes the sixth-year 0.70."),
+        inputs=dict(NE_COMMON, msrp_when_new=34500, registration_year_index=7, newer_than_current_model_year=True,
+                    powertrain="gas"),
+        units=y_units, tolerance={"default": 0.005},
+        source=SRC_187 + " (subsections 2, 5 and 6, read 2026-12-09); " + SRC_190 + " (subsections 3, 8 and 9); " + SRC_DMV,
+        tolerance_note=("Statute reading (age category by model year, current model year = first year), "
+                        "not checked against a county bill or the DMV estimator; see Still unverified."),
+        mistakes=[("_m_newer_age_by_period", "Looking the age fraction up by registration period (0.42) after period 2, the v0 engine's reading."),
+                  ("_m_newer_initial_fee_forever", "Keeping the initial $20 fee after the six periods of 60-3,190(9).")])
 
     # ---- Depreciation -----------------------------------------------------------------
     add(id="dep_curve_new", group="dep_curve",
