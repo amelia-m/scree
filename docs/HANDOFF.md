@@ -34,7 +34,7 @@ For reference if any naming gets revisited. Liked by Amelia: Side Quests, Rabbit
 ## Repo state
 
 - GitHub: `amelia-m/scree`, created by Amelia on 2026-12-01 (empty at creation; visibility not confirmed to Claude).
-- Local clone: `<local path removed 2026-12-09>`.
+- Local clone: on Amelia's machine, under her `git/aam` folder (full path removed 2026-12-09: it named her user account).
 - Files written into the clone by the claude.ai session: `README.md`, `TODO.md`, `ideas.md`, `docs/HANDOFF.md`, `templates/entry.md`, `cairns/phd-skydiver-woman/README.md`, `trails/.gitkeep`, `marginalia/.gitkeep`. **Not committed or pushed yet.**
 - The claude.ai session could not create or push to the repo (GitHub integration returned 403), which is why the files were written locally instead.
 
