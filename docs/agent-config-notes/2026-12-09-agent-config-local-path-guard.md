@@ -5,8 +5,9 @@ Status: draft; nothing in agent-config has been read or changed, so names below 
 
 ## What happened
 
-Scree's first commit (2026-12-01) included `docs/HANDOFF.md`, written into Amelia's local clone by the claude.ai session that set the repository up.
-Its "Repo state" section gave the clone's full Windows path, which names her user account.
+The path came from an agent-drafted handoff.
+The claude.ai session (Claude) that named and set up Scree wrote `docs/HANDOFF.md` into Amelia's local clone as its handoff to the next session, and its "Repo state" section gave the clone's full Windows path, which names her user account.
+That session could not push (GitHub returned 403), so the file went into Scree's first commit (2026-12-01), made by Amelia from the files the agent had left.
 The repository is public, and the line stayed in every commit until a repository review found it on 2026-12-09 (finding D1).
 It was removed by a history rewrite and force-push of `main` and the working branch on 2026-12-09 (Amelia: "y", then "fine, double check everything").
 GitHub still serves the old commits by ID until it garbage-collects them, and anyone who cloned before then keeps them.
@@ -39,6 +40,12 @@ It fails (exit non-zero) when an added line matches a local-path pattern, and na
 - Paths in a repository's own documentation of the check itself, through an allowlist file (for example `.agents/path-guard-allow.txt`) listing exact file and line patterns.
 - Amelia's commit identities, which the global rules already allow.
 
+### Handoffs written by agents
+
+Since the leak came from an agent writing a handoff, the check alone treats the symptom.
+Proposed addition to agent-config's rules or handoff guidance: a handoff, status or notes file says where something lives indirectly ("Amelia's local clone", "the repository root"), never by a full local path, and an agent re-reads its own handoff for paths, hostnames and account names before leaving it for a commit.
+The global rule on infrastructure identifiers already lists "the full local path of a confidential project"; this would name handoffs explicitly and cover any local path, not only confidential ones.
+
 ## How to test it (per the global rule on checks)
 
 - **Known-good first:** run it over the current history of a few of Amelia's repositories before switching it on; any hit is either a real leak to report or a pattern to narrow. A pattern that cannot tell the two apart is dropped, not tuned forever.
@@ -52,6 +59,7 @@ It fails (exit non-zero) when an added line matches a local-path pattern, and na
 3. Whether the CI step also scans the whole history once (to find any older leak), or only changed lines from now on.
 4. Where the patterns live: in agent-config only, or with a per-repository addition file.
 5. Whether a hit in a cloud session should stop the commit (hook installed by the setup script) or only be caught later by CI.
+6. Whether to add the handoff wording above to the global rules, a handoff template, or both.
 
 ## What this note does not cover
 
