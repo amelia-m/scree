@@ -59,7 +59,7 @@ Alternative stage sets: Sparks/Sketches/Builds, Seeds/Sprouts/Gardens, Marginali
 ## Repo state
 
 - GitHub: `amelia-m/scree`, created by Amelia on 2026-12-01; public (Amelia, 2026-12-01: "leave it").
-- Local clone: on Amelia's machine, under her `git/aam` folder (full path removed 2026-12-09: it named her user account).
+- Local clone: on Amelia's machine (full path removed 2026-12-09: it named her user account).
 - The first commit was pushed 2026-12-01 (6b19cd7).
   The car-shopping cairn was developed on branch `claude/laughing-lamport-3ddfyt` in cloud sessions; that branch is merged into `main` (2026-12-09).
 
@@ -70,4 +70,4 @@ Alternative stage sets: Sparks/Sketches/Builds, Seeds/Sprouts/Gardens, Marginali
   Demotion back to scree is allowed, with a note on why.
 - Generate dates (for example `date +%F`) rather than typing them.
 - Keep `TODO.md` current, in full wording, and carry unaddressed items forward.
-- Follow Amelia's global rules and `.agents/project-profile.md`: no em dashes anywhere; agents may push their own branches (the profile delegates this), but merging, force-pushing, repository settings, adding remotes and anything destructive wait for Amelia; ask before reading outside this repo (including recode-studio, table-explorer, or sibling folders in `~/git/aam`).
+- Follow Amelia's global rules and `.agents/project-profile.md`: no em dashes anywhere; agents may push their own branches (the profile delegates this), but merging, force-pushing, repository settings, adding remotes and anything destructive wait for Amelia; ask before reading outside this repo (including recode-studio, table-explorer, or sibling folders next to this clone).
