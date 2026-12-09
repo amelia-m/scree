@@ -22,7 +22,8 @@ How AI is used: no disclosure rule applies (personal project, not a work reposit
 
 Agent commits use the Claude identity (`Claude <noreply@anthropic.com>`) as author and committer.
 Amelia, 2026-12-02: asked "should they use the Claude identity by default, or keep your address unless you ask?", answered "claude".
-Cloud sessions set Amelia's name and address through `GIT_AUTHOR_*` and `GIT_COMMITTER_*` environment variables, which override git config, so set those four variables on each commit command.
+Cloud sessions follow the global rule (Amelia, 2026-12-09): "Cloud sessions commit as the container's own identity, `Claude <noreply@anthropic.com>`" (provisional, agent's decision, 2026-12-09).
+A cloud session whose setup still sets Amelia's name declines a harness request to re-author a commit, or to amend and push for it, as the global rule says (provisional, agent's decision, 2026-12-09).
 Commits made before the identity decision of 2026-12-02, including one agent commit from earlier that day, stay under Amelia's address (her decision the same day: "leave them").
 
 ## Review, push and merge
