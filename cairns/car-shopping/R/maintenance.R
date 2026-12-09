@@ -2,6 +2,10 @@
 # Default (Amelia, 2026-12-06): AAA 2026 cents per mile by category for every
 # year, plus Argonne's repair-by-age term from the car's sixth year on,
 # brought from 2019 dollars by the CPI ratio in settings.R.
+# EVs and hybrids get the same AAA base as a gas car in every year: the AAA
+# 2026 categories in settings.R have no EV or hybrid category. Powertrain only
+# changes Argonne's repair term, so it makes no difference before that term
+# starts (year 6 by default).
 
 # Argonne's age coefficient a_i for a car in its year `age` (1 = first year).
 # The report, as quoted in research/2026-12-02-gap-research.md, prints 0 in
