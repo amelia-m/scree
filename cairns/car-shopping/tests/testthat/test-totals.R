@@ -256,7 +256,7 @@ test_that("a loan costs more than cash above the savings rate and less below it"
   expect_lt(loan_at(0.02), cash)
 })
 
-# Regression tests for the 2026-12-06 review of e53bed3.
+# Regression tests for the 2026-12-06 review of 3047560.
 
 test_that("resale never goes below zero, and totals refuse a negative one", {
   # $20,000 car, faster band, 8 years at 30,000 miles: curve value about

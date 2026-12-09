@@ -1,5 +1,7 @@
 # Repository review, 2026-12-09
 
+Commit IDs in this folder were updated on 2026-12-09 after the history rewrite that removed the local path (finding D1); every commit got a new ID, and the IDs here are the new ones.
+
 Four agents (Claude Code, Claude Opus 5.5) reviewed the whole repository under [contract.md](contract.md), one dimension each, read-only.
 Reports: [code](2026-12-09-a-code.md), [tests](2026-12-09-b-tests.md), [documents](2026-12-09-c-docs.md), [hygiene](2026-12-09-d-hygiene.md).
 Counts: code 1 important, 6 minor, 8 nits; tests 1, 8, 5; documents 4, 9, 4; hygiene 3, 5, 6.
@@ -11,7 +13,7 @@ Findings not marked reproduced rest on the agent's own evidence in its report.
 
 Exposure, in a public repository:
 1. A local Windows path naming Amelia's user account was in `docs/HANDOFF.md` (hygiene D1).
-   Reproduced, and removed on this branch in `c19f95e`; the value stays in the history of `main` since its first commit, and scrubbing that (history rewrite and force-push) is Amelia's decision.
+   Reproduced, and removed on this branch in `019c467`; the value stays in the history of `main` since its first commit, and scrubbing that (history rewrite and force-push) is Amelia's decision.
 2. Amelia's own USPA licence number and issue date are in the PhD cairn's files (hygiene D2).
    Presence reproduced (`git grep` lists the files; the number was not printed).
    That cairn belongs to another session; whether the number stays public is Amelia's decision.

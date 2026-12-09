@@ -7,7 +7,7 @@ Last updated: 2026-12-09
 
 ## Setup
 
-- [x] **First commit and push.** Done: on 2026-12-01 local `main` and `git ls-remote origin refs/heads/main` both gave the same commit, 34b9504.
+- [x] **First commit and push.** Done: on 2026-12-01 local `main` and `git ls-remote origin refs/heads/main` both gave the same commit, 6b19cd7.
 - [ ] **GitHub app access (optional).** The Claude GitHub integration used in the claude.ai session got `403 Resource not accessible by integration` both when creating the repo and when pushing to it. If Amelia wants Claude to push directly in future, she would need to grant the Claude GitHub app access to this repo (or all repos) in GitHub settings under Applications.
 - [x] **Repo visibility.** Resolved: stays public. Amelia, 2026-12-01, asked whether to change it: "leave it". Amelia created `amelia-m/scree` herself; Claude suggested private as the safe default but did not see which she chose. Confirm, especially before linking it from the website.
   On 2026-12-01 `gh api repos/amelia-m/scree` reported it as public. Amelia to confirm that public is what she wants: under level 2, every push an agent makes is published.
@@ -21,15 +21,17 @@ Last updated: 2026-12-09
   Profile merged 2026-12-09 from the committed copy and the local copy Amelia pasted (she chose "Paste it here"); the committed `.agents/project-profile.md` is now the single copy. On her machine, remove its line from `.git/info/exclude` and move the local copy aside before pulling, or git refuses to overwrite the untracked file.
   Amelia, 2026-12-01: "maybe". Before the first cloud session, decide whether to commit the agent files (profile, `CLAUDE.md`, root `AGENTS.md` pointer) so the cloud clone gets the level-2 and attribution rules, or to keep them local and accept that a cloud session works without them.
   Found 2026-12-04: a cloud session has already run (the car-shopping work on branch `claude/laughing-lamport-3ddfyt`), and it committed its own `.agents/project-profile.md` on that branch (2026-12-01 and 2026-12-02: attribution trailer, Claude commit identity, pushing delegated). If that branch is merged, the profile is no longer local-only, and it may differ from the local one on your machine (not compared; this session cannot see that copy). Decide whether to keep the committed profile, reconcile it with the local one, or drop it from the branch before merging.
-  Amelia, 2026-12-05: "Commit the profile" (correcting an earlier reply that Claude had misread as deferring this). Decided: `.agents/project-profile.md` stays committed; it already is, on branch `claude/laughing-lamport-3ddfyt` (last changed in 4165af5). Still to do before that branch merges: compare it with the local copy on Amelia's machine and carry over anything missing (at least the Zotero standing permission), checking nothing private comes with it; a session on her machine can do that.
+  Amelia, 2026-12-05: "Commit the profile" (correcting an earlier reply that Claude had misread as deferring this). Decided: `.agents/project-profile.md` stays committed; it already is, on branch `claude/laughing-lamport-3ddfyt` (last changed in 3601eba). Still to do before that branch merges: compare it with the local copy on Amelia's machine and carry over anything missing (at least the Zotero standing permission), checking nothing private comes with it; a session on her machine can do that.
 - [x] **Zotero standing permission.** Amelia, 2026-12-01: "y". Agents may save new public items to My Library > scree and attach their files without asking; this is recorded in the local project profile.
 
 ## Repository review, 2026-12-09
 
 - [ ] **Act on the 2026-12-09 review findings.** Four agents reviewed the repository; 60 findings (9 important) are in `docs/reviews/2026-12-09/`, ranked in its `README.md`.
-  Done: the local path in `docs/HANDOFF.md` removed on this branch (`c19f95e`).
-  Done 2026-12-09 (Amelia: "fix 3-12"): items 3 to 7 in `7dac326` and `686e96a` (lease signing tax and its switches, vector inputs, APR guard, test gaps; 459 checks); items 9 to 12 in the docs commit that follows; item 8 (README threads) dispatched to an agent.
-  Amelia decides: whether to scrub that path from the history of `main` (a history rewrite and force-push), and whether her USPA licence number stays in the PhD cairn (that cairn belongs to another session).
+  Done: the local path in `docs/HANDOFF.md` removed on this branch (`019c467`).
+  Done 2026-12-09 (Amelia: "fix 3-12"): items 3 to 7 in `27a846d` and `2e36078` (lease signing tax and its switches, vector inputs, APR guard, test gaps; 459 checks); items 9 to 12 in the docs commit that follows; item 8 (README threads) dispatched to an agent.
+  History scrub done 2026-12-09 (Amelia: "y", then "fine, double check everything"): `main` and `claude/laughing-lamport-3ddfyt` rewritten with git filter-branch so `docs/HANDOFF.md` never holds the path (35 commits, one line each; authors, dates, messages and final files unchanged) and force-pushed with leases (`main` 7e075b1 to 412ba04, branch ed4cf1e to bbcc115). Checked: a fresh mirror clone of GitHub, 44 commits, no trace. Commit IDs cited in tracked files were updated to the new IDs, except `cairns/phd-skydiver-woman/TODO.md` (that cairn's own session; it cites 34b9504, now 6b19cd7).
+- [ ] **After the history rewrite (Amelia).** GitHub still serves the old commits to anyone with their IDs (checked 2026-12-09: 7e075b1, ed4cf1e and 34b9504 still answer) until it garbage-collects them; to purge them sooner, ask GitHub Support (their "removing sensitive data" process). Anyone who cloned the public repository before 2026-12-09 keeps the old history. On your machine: `git fetch`, then on a clean tree `git checkout main` and `git reset --hard origin/main`; delete or reset any local copy of `claude/laughing-lamport-3ddfyt` the same way.
+  Still Amelia's: whether her USPA licence number stays in the PhD cairn (that cairn belongs to another session).
   Each report's "Deferred or not checked" section lists what was not checked, with the check that would settle it.
 
 ## Follow-ups from the 2026-12-09 answers (car-shopping)
@@ -45,7 +47,7 @@ Research for agents (needs a task contract first):
 - [x] (First pass 2026-12-09, agent C) Research the discount from listing asking price to sale price.
 - [x] (First pass 2026-12-09, agent C) Research the mileage baseline: the BLS article (if reachable) and other sources; likely a switchable baseline with information on each option.
 - [x] (Done 2026-12-09, agent C: it does not; only the weighted average MSRP, $39,376) Find whether AAA 2026 gives each category's average price, needed to turn its dollars a year into a depreciation rate.
-- [x] (First pass 2026-12-09, agent D, `a9aefff`) Read Neb. Rev. Stat. 60-3,187(6) and 60-3,190(9) in full for a car newer than the current model year after its second period; fix the code if needed; add fixtures for periods 3 and 7.
+- [x] (First pass 2026-12-09, agent D, `bb96c42`) Read Neb. Rev. Stat. 60-3,187(6) and 60-3,190(9) in full for a car newer than the current model year after its second period; fix the code if needed; add fixtures for periods 3 and 7.
 - [x] Retry the BLS API once for the maintenance CPI ratio: done 2026-12-09, refused again (daily threshold); see the CPI item below.
 
 Build (decided; for the engine and v1 interface):
@@ -69,7 +71,7 @@ Answers that need no work, recorded so they are not asked again:
 
 ## Open after the 2026-12-09 first pass (car-shopping)
 
-Four agents worked under `_scratch/contracts/2026-12-09-dispatch.md` (local, not committed; Claude Opus 5.5 each): A reconciled the README's open threads, B and C wrote research notes (`research/2026-12-09-b-cpo-hosting-lease-features.md`, `research/2026-12-09-c-depreciation-mileage.md`), D built the Nebraska first pass (`a9aefff`).
+Four agents worked under `_scratch/contracts/2026-12-09-dispatch.md` (local, not committed; Claude Opus 5.5 each): A reconciled the README's open threads, B and C wrote research notes (`research/2026-12-09-b-cpo-hosting-lease-features.md`, `research/2026-12-09-c-depreciation-mileage.md`), D built the Nebraska first pass (`bb96c42`).
 Everything below waits on Amelia unless marked otherwise.
 
 Blocking the test suite:
