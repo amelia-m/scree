@@ -33,7 +33,8 @@ SCENARIOS = [
     ("educated_under_respond", 0.67, False),
     ("no_bias", 1.0, False),
     ("mild_over_response", 1.2, True),
-    ("mild_over_response", 1.25, True),
+    ("mild_over_response_125", 1.25, True),
+    ("central", 1.35, True),
     ("moderate_over_response", 1.5, True),
     ("strong_over_response", 2.0, False),
 ]

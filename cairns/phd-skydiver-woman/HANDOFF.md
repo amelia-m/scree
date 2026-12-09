@@ -48,7 +48,7 @@ Count = licensed skydivers x women's share among them x doctorate rate among lic
 - **World rates** = US rate x 0.9 (PhD) or x 0.8 (any doctorate), because professional doctorates are mostly a US category.
 - **Denominators:** US adults 18+ ~262M; world adults 18+ ~5.7B.
 
-`reference/python/model_scenarios.py` implements exactly this and wrote `data/expected_outputs.csv` (48 rows: 6 scenarios x 4 populations x 2 degree definitions).
+`reference/python/model_scenarios.py` implements exactly this and wrote `data/expected_outputs.csv` (56 rows: 7 scenarios x 4 populations x 2 degree definitions; the `central` scenario, k = 1.35, is the page's default).
 
 ## The ACS doctorate classification (the most important correction)
 
