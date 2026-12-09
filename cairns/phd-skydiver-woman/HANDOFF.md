@@ -80,7 +80,7 @@ Full list with URLs and verification status: `data/sources.csv`. Model inputs wi
 
 - USPA: 41,000+ members, 74% US residents; women 14% (2023, from membership records). 4,088 A licenses in 2025; 4,026 in 2016. A-100000 reported Aug 2021. **Amelia's own license, A-126055, was issued 2026-11-28**, implying ~4,900 A licenses a year since Aug 2021.
 - Women in the pipeline: ~50% of US tandem passengers; 10 to 12% of students entering licensing (unsourced advocacy figure); 13 to 14% of licensed members; 9% of instructors, 4% of tandem instructors (2018). USPA was 9.5% women in 1974.
-- Other federations: Germany ~11,000 jumpers, 466 first licenses (2024), 25,156 licenses ever issued; France 12,684 annual licences, 16.5% women (2025); UK 3,932 full members (2022); Australia 2,923 members, 15.5% women; Netherlands 3,141; Norway 6,866; Canada 14% women, no headcount. Switzerland, Russia, NZ, Poland and Czechia publish nothing usable.
+- Other federations: Germany ~11,000 jumpers, 466 first licenses (2024), 25,156 licenses ever issued; France 12,684 annual licences, 16.5% women (2025); UK 3,932 full members (2022); Australia 2,923 members, 15.6% women; Netherlands 3,141; Norway 6,866; Canada 14% women, no headcount. Switzerland, Russia, NZ, Poland and Czechia publish nothing usable.
 - Student completion: Germany 1,075 new students vs 466 first licenses (~43%). US ~4,000 to 4,900 A licenses vs ~26,000 non-tandem first jumps (~15 to 19%, different units).
 - No skydiving survey anywhere separates master's, professional and doctoral degrees or reports education by sex. USPA's 2024 survey dropped the education question.
 

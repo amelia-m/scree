@@ -4,7 +4,7 @@ world_licensed_active,105000,85000,135000,people,estimate,2023-2025,see sources.
 us_licensed_ever_alive,85000,75000,95000,people,estimate,2026,https://uspa.org/Discover/News/uspa-issues-a-100000-to-jeff-huang,A-126055 issued 2026-11-28 (Amelia's license); less deaths and non-US holders
 world_licensed_ever_alive,300000,200000,450000,people,estimate,2026,derived,Active x 2.5 to 4; Germany cumulative/active = 2.3
 women_share_us_active,0.14,0.13,0.15,proportion,published,2023,https://www.uspa.org/LinkClick.aspx?fileticket=NfjLUI_ciRk%3D&portalid=0,From USPA membership records (not survey)
-women_share_world_active,0.15,0.14,0.16,proportion,estimate,2019-2025,see sources.csv,US 14%; UK 16%; Australia 15.5%; Canada 14%; France annual licences 16.5%; Sweden 22% (survey)
+women_share_world_active,0.15,0.14,0.16,proportion,estimate,2019-2025,see sources.csv,US 14%; UK 16%; Australia 15.6%; Canada 14%; France annual licences 16.5%; Sweden 22% (survey)
 women_share_us_ever,0.12,0.11,0.13,proportion,estimate,1974-2026,https://parachutist.com/Article/skydiving-then-and-now50-years-of-change,USPA 9.5% in 1974 rising to 14% in 2023; earlier cohorts more male
 women_share_world_ever,0.14,0.12,0.16,proportion,estimate,,derived,
 survey_grad_share,0.26,,,proportion,published,2023,https://www.uspa.org/LinkClick.aspx?fileticket=NfjLUI_ciRk%3D&portalid=0,USPA 2023 member survey; graduate degree is one category
