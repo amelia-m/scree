@@ -161,7 +161,8 @@ What a web search on 2026-12-01 found (provider pages not all read; see the sour
    Nebraska taxes and fees in a settings table once they are sourced.
    No interface.
    Built 2026-12-06 (see "Where it stands").
-   Two of the listed tests do not exist yet: the loan cases rest on hand derivation checked two ways, not on an outside calculator, and no test computes a one-year holding period.
+   One of the listed tests does not exist yet: the loan cases rest on hand derivation checked two ways, not on an outside calculator.
+  A one-year holding period is tested since 2026-12-09 (cash and a 60-month loan, in `tests/testthat/test-totals.R`).
 2. **v1: comparison interface.**
    Enter 2 to 4 cars side by side, each new or used, bought or leased; scenario toggles for rate, gas price and depreciation; a stacked bar of the cost breakdown and a table of the headline numbers.
    Depreciation from the overall BLS band by default, with AAA category and iSeeCars segment figures as options (Amelia, 2026-12-09: "All three as options (Recommended)"), or semi-automated hand entry.
@@ -431,8 +432,8 @@ The research note named in brackets after a thread has the evidence.
 - **EPA cross-checks.** Whether the fixtures keep the EPA cross-checks, whose published figures are dated 2026-12-02.
   Settled 2026-12-09 (Amelia [EPA cross-checks]: "Keep, dated (Recommended)").
 - **Tests beyond the fixtures** (a to-do, not a decision).
-  Done as R tests in `tests/testthat/test-totals.R` (not as fixtures): a cash purchase with opportunity cost, 0% versus a rebate, per-mile and per-month totals, the underwater check, insurance and maintenance lines, the mileage adjustment, and lease signing tax with its switches.
-  Still to do: a one-year holding period, break-even miles (not built yet), wheel tax and one-time fees, and a Nebraska lease tax fixture once the Department of Revenue questions are settled.
+  Done as R tests in `tests/testthat/test-totals.R` (not as fixtures): a cash purchase with opportunity cost, 0% versus a rebate, per-mile and per-month totals, the underwater check, insurance and maintenance lines, the mileage adjustment, and lease signing tax with its switches, and (2026-12-09) a one-year holding period.
+  Still to do: break-even miles (not built yet), wheel tax and one-time fees, and a Nebraska lease tax fixture once the Department of Revenue questions are settled.
 
 Each research note's "Unverified" section lists claims still to check, each with the check that would settle it; those are research to-dos, not decisions.
 

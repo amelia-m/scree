@@ -472,6 +472,36 @@ test_that("a loan paid off before the sale earns forgone interest to the sale", 
   expect_equal(r$total_cost, 29702.87)
 })
 
+test_that("a one-year holding period works for cash and a 60-month loan", {
+  # Derived in expected_totals.py ("one-year cash", "one-year loan"), 4%
+  # savings compounded monthly to month 12, resale $24,000, running $2,000.
+  cash <- total_cost_buy(
+    purchase_price = 30000,
+    upfront_fees = 2000,
+    resale_value = 24000,
+    holding_years = 1,
+    miles_per_year = 12000,
+    running = yearly_costs(1, fuel = 1500, insurance = 500),
+    savings_rate = 0.04
+  )
+  expect_equal(cash$opportunity_cost, 1303.73)
+  expect_equal(cash$total_cost, 11303.73)
+  loan <- total_cost_buy(
+    purchase_price = 30000,
+    upfront_fees = 2000,
+    resale_value = 24000,
+    holding_years = 1,
+    miles_per_year = 12000,
+    running = yearly_costs(1, fuel = 2000),
+    loan = list(down_payment = 5000, apr = 0.06, term_months = 60),
+    savings_rate = 0.04
+  )
+  expect_equal(loan$loan_payments, 5799.84)
+  expect_equal(loan$loan_payoff_at_sale, 20579.93)
+  expect_equal(loan$opportunity_cost, 392.71)
+  expect_equal(loan$total_cost, 11772.48)
+})
+
 test_that("the default CPI ratio is October 2026 over the 2019 average", {
   # 471.387 / 296.000 = 1.592524. Year 6: 6/300 x exp(0.00002 x 30,000 /
   # 1.592524) x 12,000 x 1.592524 = $557.09, plus AAA's $1,407.60 = $1,964.69.
