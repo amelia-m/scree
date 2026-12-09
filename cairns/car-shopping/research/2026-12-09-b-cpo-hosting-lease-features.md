@@ -259,3 +259,9 @@ Leasing:
 - [GM Financial lease assumption](https://www.gmfinancial.com/en-us/resources/lease-customers/lease-assumption.html); [assumption program PDF](https://www.gmfinancial.com/content/dam/gmf/document-center/en-us/education/lease-assumption-program.pdf); [assumption process PDF](https://www.gmfinancial.com/content/dam/gmf/document-center/en-us/education/lease-assumption-process.pdf); [Cadillac Financial fact sheet](https://cadillacfinancial.com/content/dam/gmf/en-us/document-center/education/Lease-Assumption-Fact-Sheet_gmf.pdf)
 - [GM Financial wear and use](https://www.gmfinancial.com/en-us/resources/lease-end/wear-and-use.html)
 - [BMW of Grand Blanc, MSDs](https://www.bmwgrandblanc.com/msd) (dealer page)
+
+## Confirmed later on 2026-12-09 (from a page Amelia saved)
+
+- CPO discount confirmed from the lender's own page: Columbia Credit Union's auto loans page, saved by Amelia on 2026-12-08 (SingleFile), says "Certified Pre-Owned (CPO) vehicles purchased at a dealership of the same brand are eligible for a 0.25% APR discount on your auto loan down to our floor of 5.24% APR." Its disclosures say the APRs are "accurate as of November 19, 2026" and range from 5.24% to 14.99%.
+  The same page offers 0.25% off for a hybrid and 0.50% for a fully electric car (its Alternative Fuel Program), and 0.25% for automatic payments from its checking account, each down to the same floor.
+  One lender in Washington and Oregon, so it supports an optional field, not a default.

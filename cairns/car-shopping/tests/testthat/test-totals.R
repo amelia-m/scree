@@ -440,3 +440,11 @@ test_that("a loan paid off before the sale has no payoff", {
     "use loan = NULL"
   )
 })
+
+test_that("the default CPI ratio is October 2026 over the 2019 average", {
+  # 471.387 / 296.000 = 1.592524. Year 6: 6/300 x exp(0.00002 x 30,000 /
+  # 1.592524) x 12,000 x 1.592524 = $557.09, plus AAA's $1,407.60 = $1,964.69.
+  expect_equal(argonne_cpi_ratio, 1.592524, tolerance = 1e-6)
+  m <- maintenance_by_year(6, 12000, 30000)
+  expect_equal(m[6], 1964.69)
+})

@@ -49,11 +49,14 @@ argonne_vehicle_type <- c(car = 1.00, suv = 0.91, pickup = 0.70)
 argonne_powertrain <- c(gas = 1.00, hybrid = 0.91, phev = 0.86, ev = 0.67)
 
 # Ratio of the CPI for motor vehicle maintenance and repair (BLS series
-# CUUR0000SETD, US city average) now to its 2019 annual average. Not yet
-# filled: the BLS API refused an agent on 2026-12-06 (daily limit). Fill it
-# from the latest month divided by the 2019 annual average.
-argonne_cpi_ratio <- NA_real_
-argonne_cpi_ratio_as_of <- NA_character_
+# CUUR0000SETD, US city average, not seasonally adjusted) now to its 2019
+# annual average. From the BLS data page Amelia saved on 2026-12-08 (data
+# extracted December 8, 2026; the BLS API refused agents on 2026-12-06 and
+# 2026-12-09): October 2026 is 471.387; the 2019 months average 296.000 (the
+# page has no annual column; its two half-year averages, 293.750 and 298.250,
+# give the same). Refresh with the latest month.
+argonne_cpi_ratio <- 471.387 / 296.000
+argonne_cpi_ratio_as_of <- "2026-10"
 
 # Opportunity cost of cash tied up in a car (judgement, no source).
 default_savings_rate <- 0.04

@@ -97,17 +97,22 @@ Threads the README marks provisional or still open (agent A):
 - [ ] Agent, no decision: the README's v0 phase promised two tests that do not exist (an amortization schedule checked against an outside calculator, and a one-year holding period total); add them or drop the promise. Later test cases: break-even miles once built, one-time fees (title, lien, plates), a Nebraska lease tax fixture once the Department of Revenue questions are settled.
 
 Research results to decide on (agents B and C; recommendations are the agents', not Amelia's):
-- [ ] CPO: add an optional "CPO rate discount (percentage points)" field, default 0, with help text citing Columbia Credit Union's reported 0.25% for same-brand dealer purchases as unconfirmed? Confirming it needs Amelia to open Columbia CU's auto loans page or 2026-05-15 rate sheet in a browser (both answered 429 to agents).
+- [ ] CPO: add an optional "CPO rate discount (percentage points)" field, default 0, with help text citing Columbia Credit Union's 0.25% for same-brand dealer purchases? Confirmed 2026-12-09 from the auto loans page Amelia saved (0.25% down to a 5.24% floor, rates as of 2026-11-19); one lender, so an option, not a default. Amelia, 2026-12-09, earlier: "See if you can confirm the cpo discount and if so offer as an option", so this is now a build item unless she says otherwise.
 - [ ] Lease features, agent B's order: deposit opportunity cost; expected excess-wear charge default $0; an "end the lease at month k" estimate; transfer fee by hand; leave out open-end leases. The early-end estimate and transfer need a lease-balance-by-month function in `R/lease.R`.
 - [ ] Research (not done): does Nebraska tax a lease transfer fee or early-termination charge?
 - [ ] Hosting follow-ups agent B did not settle: Vercel Hobby's non-commercial term, Cloudflare Pages free bandwidth, Shiny Server's SSL section, whether Shiny and R fit in 1 GB; htmlwidgets chart packages and their Shinylive size, at the delivery decision.
-- [ ] Late-years depreciation rate, when added: about 7.6% a year from age 7 (BLS chart, ages 7 to 10), only after the BLS article has been read?
+- [ ] Late-years depreciation rate, when added: about 7.6% a year from age 7 (BLS chart, ages 7 to 10)? The article and chart data were read 2026-12-09 from pages Amelia saved: the chart matches, and BLS measured rates only to age 10 (11+ is its constant used-car rate).
 - [ ] Sedan and luxury: map segments onto the existing bands (small to slower, midsize and large to typical, luxury large to faster, luxury small and midsize to typical for now) rather than add numbers?
 - [ ] Asking-to-sale haircut: default 0, offered only for asking-price inputs, help text saying there is no national figure?
 - [ ] Mileage baseline: switchable (15,000 default, about 14,000, custom), with the draft help text in agent C's note?
+- [ ] Mileage baseline note: the BLS article (read 2026-12-09) states no yearly mileage, so whether its rates assume one stays unknown.
 - [ ] Is BEA's auto profile per surviving car or per cohort (agent C's note against the 2026-12-02 and 2026-12-05 notes)? Low priority; it changes no recommendation.
 - [ ] Sources Amelia might fetch, in agent C's priority order: the BLS article "A consumption measure for automobiles" (MLR 2024) and its chart-1 data (bls.gov answers 403 to agents); Huang (2020), DOI 10.1111/jems.12385; Storchmann (2004), DOI 10.1023/B:PORT.0000037087.10954.72; the iSeeCars luxury small and luxury midsize pages (429); FHWA VM-1 2024 (403); the Edmunds Q3 2026 used car report (403). Optional: Wykoff (1970), Fraumeni (1997).
-- [ ] CPI ratio: the BLS API refused again on 2026-12-09 with its daily-threshold message (one call, then stopped). Amelia reads series CUUR0000SETD's latest month and 2019 average, or an agent retries another day.
+- [x] CPI ratio: filled 2026-12-09 from the BLS page Amelia saved (October 2026 471.387 over the 2019 average 296.000 = 1.5925); maintenance from year 6 now runs by default. Refresh with the latest month (TODO when the v1 data refresh is set up).
+
+## Guard against local paths (suggested, not decided)
+
+- [ ] Add a check that refuses Windows user-folder paths (and similar machine identifiers) in tracked files: a pre-commit hook or a CI step. The path scrubbed on 2026-12-09 came in with the first commit from a file the claude.ai session wrote locally, and nothing checked for it. Amelia decides whether and where (this repository, or agent-config for every repository).
 
 ## Naming and structure decisions still open
 

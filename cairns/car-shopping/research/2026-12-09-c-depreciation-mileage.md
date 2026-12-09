@@ -218,3 +218,11 @@ Read raw on 2026-12-09 unless marked.
 - https://newsroom.aaa.com/wp-content/uploads/2025/09/AAA-Brochure-Your-Driving-Cost-9.2025.pdf
 - Refused or not found (see above): bls.gov article and chart data (403), fhwa.dot.gov VM-1 2024 (403), edmunds.com (403), onlinelibrary.wiley.com (403), autoremarketing.com (403), forcar.org (403), iseecars.com luxury small and midsize (429), nhts.ornl.gov 2009 age table (page shell only, no data), apps.bea.gov guessed Fraumeni URL (not found).
 - Search summaries only (WebSearch, 2026-12-09): FHWA VM-1 10,812; Edmunds Q3 2026; OAV.io; forcar.org; Edmunds seller advice; iSeeCars luxury large 46.7%.
+
+## Confirmed later on 2026-12-09 (from pages Amelia saved)
+
+From the BLS article "A consumption measure for automobiles" (Monthly Labor Review, 2024) and its chart 1 data page, both saved by Amelia on 2026-12-08 (SingleFile):
+- Chart 1, "Depreciation rate for new automobiles", by age: 0, 23.9; 1, 11.3; 2, 10.8; 3, 14.0; 4, 13.7; 5, 13.1; 6, 11.4; 7, 8.7; 8, 9.9; 9, 6.9; 10, 4.9; 11+, 10.3 (percent a year). Constant geometric rates: new 12.1, used 10.3. "The date range for this dataset is from the second quarter of 1996 to the first quarter of 2022."
+  These match the rates already recorded in `2026-12-01-depreciation.md`, so the 7.6% a year late rate (geometric mean of ages 7 to 10) stands.
+- The article: "After 5 years, the depreciation rate declines to 5 percent by 10 years of age", and "After 10 years of age, we assume the automobile follows constant geometric depreciation because of the limited sample size of old automobiles" (which is why 11+ shows 10.3, the used-car constant rate, not a measured late rate).
+- Mileage: the article does not state a yearly mileage. Its only mileage item is the share of mileage for business use, used to adjust market values. So whether the BLS rates assume a mileage stays unknown; the mileage baseline recommendation above does not depend on it.
