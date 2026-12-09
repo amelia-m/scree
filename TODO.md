@@ -37,16 +37,16 @@ Last updated: 2026-12-09
 Answers recorded verbatim in `cairns/car-shopping/research/2026-12-09-open-questions-answers.md`.
 
 Research for agents (needs a task contract first):
-- [ ] Confirm the certified pre-owned rate discount (one credit union, 0.25%, seen only in a snippet; its PDF returned 429); if confirmed, offer it as an option.
-- [ ] Research Storchmann (2004) and the BEA auto depreciation profile for a possible late depreciation rate, and list what agents cannot access that Amelia might fetch.
-- [ ] Research the unresearched hosting options: self-hosted Shiny Server, other static and proxy hosts, JavaScript chart libraries and their sizes.
-- [ ] Research the unresearched lease features (early termination, security deposits, open-end leases, lease transfers, excess wear) before deciding how to model them.
-- [ ] Research sedan and luxury depreciation figures (iSeeCars' luxury and sedan pages were not opened).
-- [ ] Research the discount from listing asking price to sale price.
-- [ ] Research the mileage baseline: the BLS article (if reachable) and other sources; likely a switchable baseline with information on each option.
-- [ ] Find whether AAA 2026 gives each category's average price, needed to turn its dollars a year into a depreciation rate.
-- [ ] Read Neb. Rev. Stat. 60-3,187(6) and 60-3,190(9) in full for a car newer than the current model year after its second period; fix the code if needed; add fixtures for periods 3 and 7.
-- [ ] Retry the BLS API once for the maintenance CPI ratio (series CUUR0000SETD, latest month over the 2019 average); stop on any refusal.
+- [x] (First pass 2026-12-09, agent B; see below) Confirm the certified pre-owned rate discount (one credit union, 0.25%, seen only in a snippet; its PDF returned 429); if confirmed, offer it as an option.
+- [x] (First pass 2026-12-09, agent C) Research Storchmann (2004) and the BEA auto depreciation profile for a possible late depreciation rate, and list what agents cannot access that Amelia might fetch.
+- [x] (First pass 2026-12-09, agent B) Research the unresearched hosting options: self-hosted Shiny Server, other static and proxy hosts, JavaScript chart libraries and their sizes.
+- [x] (First pass 2026-12-09, agent B) Research the unresearched lease features (early termination, security deposits, open-end leases, lease transfers, excess wear) before deciding how to model them.
+- [x] (First pass 2026-12-09, agent C) Research sedan and luxury depreciation figures (iSeeCars' luxury and sedan pages were not opened).
+- [x] (First pass 2026-12-09, agent C) Research the discount from listing asking price to sale price.
+- [x] (First pass 2026-12-09, agent C) Research the mileage baseline: the BLS article (if reachable) and other sources; likely a switchable baseline with information on each option.
+- [x] (Done 2026-12-09, agent C: it does not; only the weighted average MSRP, $39,376) Find whether AAA 2026 gives each category's average price, needed to turn its dollars a year into a depreciation rate.
+- [x] (First pass 2026-12-09, agent D, `a9aefff`) Read Neb. Rev. Stat. 60-3,187(6) and 60-3,190(9) in full for a car newer than the current model year after its second period; fix the code if needed; add fixtures for periods 3 and 7.
+- [x] Retry the BLS API once for the maintenance CPI ratio: done 2026-12-09, refused again (daily threshold); see the CPI item below.
 
 Build (decided; for the engine and v1 interface):
 - [ ] Optional used-car age adder, default 0, with Cobalt's bands as one lender's example in help text.
@@ -58,14 +58,54 @@ Build (decided; for the engine and v1 interface):
 - [ ] Nebraska city sales tax rates refreshed quarterly by a script from the Department of Revenue's rate table, local rate editable.
 - [ ] Depreciation options: overall BLS band (default), AAA category and iSeeCars segment, each labelled with basis and date; warning past year 7; dealer-versus-private input default 0; defaults refreshed each autumn; amounts in each year's dollars.
 - [ ] Public charging default AAA Nebraska $0.367 per kWh with a toggle to fast-charging prices; public share default 10%; Nebraska gas price as a dated hint beside EIA Midwest; insurance hint from the NAIC Nebraska average premium; tires inside maintenance, labelled so.
-- [ ] Remove the plan's "EV tax credits" line; help text only for tax paid in another state (a modelled credit may come later).
-- [ ] Settled with no build work: registration refund left out for whole years; no one-plate option; Fed rate by hand quarterly (both series, by term); Experian checked quarterly; no Posit account now; EPA cross-checks kept; delivery decided after a load test; dated tables by hand before v2; MarketCheck terms read strictly; VIN lookup on request only; rate class follows purchase type; residual kept separate from the curve, compared later.
+- [ ] (README half done 2026-12-09 by agent A) Remove the plan's "EV tax credits" line; help text only for tax paid in another state (a modelled credit may come later).
+- [x] (Marked settled in the README 2026-12-09 by agent A) Settled with no build work: registration refund left out for whole years; no one-plate option; Fed rate by hand quarterly (both series, by term); Experian checked quarterly; no Posit account now; EPA cross-checks kept; delivery decided after a load test; dated tables by hand before v2; MarketCheck terms read strictly; VIN lookup on request only; rate class follows purchase type; residual kept separate from the curve, compared later.
 
 Amelia's own actions: the ruleset, auto-delete and Copilot items are under Setup; the lease-tax questions under Content.
 
 Answers that need no work, recorded so they are not asked again:
 - Refused pages: "None for now" (no pages for Amelia to fetch at present).
 - PhD cairn: "Leave to its session".
+
+## Open after the 2026-12-09 first pass (car-shopping)
+
+Four agents worked under `_scratch/contracts/2026-12-09-dispatch.md` (local, not committed; Claude Opus 5.5 each): A reconciled the README's open threads, B and C wrote research notes (`research/2026-12-09-b-cpo-hosting-lease-features.md`, `research/2026-12-09-c-depreciation-mileage.md`), D built the Nebraska first pass (`a9aefff`).
+Everything below waits on Amelia unless marked otherwise.
+
+Blocking the test suite:
+- [ ] **Fixture count.** `tests/testthat/test-fixtures.R` expects 32 cases; D added two (periods 3 and 7), so the suite gives FAIL 1, PASS 514. D was refused permission to edit that file (outside its list) and asked the integrating session to change 32 to 34 in the test title and `expect_length(cases, 32)`; that change waits on Amelia's yes.
+
+Nebraska (agent D):
+- [ ] Confirm the reading for a car newer than the current model year: from period 3 the tax and fee use age category k - 1 (period 3 pays 0.90, period 7 pays 0.51 and the 0.70 fee), where v0 used the period number. The statute does not say so outright; check against the DMV estimator. Also unverified: that the current model year advances once per registration period.
+- [ ] Should the interface default wheel tax to Lincoln's $74 for every user? The engine argument defaults to 0 so existing totals do not change.
+- [ ] Unverified: that a car exempt under 60-3,185 still pays the registration fee, fund fees, alternative fuel fee and wheel tax (check 60-3,160 and the DMV exemption page); that salvage tax is rounded once after the 25% cut; that a lessor who pays tax up front charges none at signing (re-read 316 NAC 1-019.07 and Form 15).
+- [ ] Build (agent, no decision): wire `ne_lease_tax_rates()` into lease totals, and put `salvage_title`, `exempt_from_tax_and_fee` and `wheel_tax` on the yearly inputs when the interface is built.
+
+Threads the README marks provisional or still open (agent A):
+- [ ] Fed used-car adder: for the Federal Reserve rate option, which used-car adder applies, since the Fed has no used series: Experian's used-minus-new gap for the user's tier, a single all-borrower gap (4.84 points, Q2 2026), or the G.20 finance-company gap? The options review recommended the tier gap, or the single gap with no tier. "Fed series: Both, by term" did not cover it.
+- [ ] AAA year for segment depreciation: AAA's 2025 nine categories (hybrid and EV separate) or its 2026 seven? "All three as options" did not cover it.
+- [ ] Trade-in gap: should agents research the trade-in versus private-sale gap further? The options review recommended stopping, since the provider pages refused agents.
+- [ ] Does "Refused pages: None for now" also cover the Douglas County Treasurer page and Lincoln code 3.20.230? If not, the provisional answer is to open them when v1's wheel-tax defaults are built.
+- [ ] MarketCheck proxy: confirm or change the provisional answer (no public use through a proxy until the free tier works and automation is wanted); unclear whether "Strict reading" covered it.
+- [ ] Shinylive checks: confirm or change the provisional plan (run all three before v1 from an agent-written script, cold-load timing in a real browser), and who runs them now that R is in the cloud session.
+- [ ] Lease tax switches (thread N5): confirm or change the provisional default that taxes trade-in equity and manufacturer lease cash on a lease (`tax_trade_in_equity`, `tax_manufacturer_cash`, both TRUE) until the Department of Revenue answers.
+- [ ] Unexpired-month refund: "Leave out for whole years" rested on whole-year periods; the engine already prorates a 39-month lease, so does the refund need revisiting for lease terms that are not whole years?
+- [ ] Lease extras: gap coverage and dealer money factor markup were in "Research them first" but not in agent B's brief. Research them too, or take the options review's recommendation (no separate lines)?
+- [ ] Answer dates (review finding I2): the answer file dates the batch 2026-12-06 to 2026-12-09 and the README cites 2026-12-09; which day each batch was answered is Amelia's to confirm.
+- [ ] Agent, no decision: the README's v0 phase promised two tests that do not exist (an amortization schedule checked against an outside calculator, and a one-year holding period total); add them or drop the promise. Later test cases: break-even miles once built, one-time fees (title, lien, plates), a Nebraska lease tax fixture once the Department of Revenue questions are settled.
+
+Research results to decide on (agents B and C; recommendations are the agents', not Amelia's):
+- [ ] CPO: add an optional "CPO rate discount (percentage points)" field, default 0, with help text citing Columbia Credit Union's reported 0.25% for same-brand dealer purchases as unconfirmed? Confirming it needs Amelia to open Columbia CU's auto loans page or 2026-05-15 rate sheet in a browser (both answered 429 to agents).
+- [ ] Lease features, agent B's order: deposit opportunity cost; expected excess-wear charge default $0; an "end the lease at month k" estimate; transfer fee by hand; leave out open-end leases. The early-end estimate and transfer need a lease-balance-by-month function in `R/lease.R`.
+- [ ] Research (not done): does Nebraska tax a lease transfer fee or early-termination charge?
+- [ ] Hosting follow-ups agent B did not settle: Vercel Hobby's non-commercial term, Cloudflare Pages free bandwidth, Shiny Server's SSL section, whether Shiny and R fit in 1 GB; htmlwidgets chart packages and their Shinylive size, at the delivery decision.
+- [ ] Late-years depreciation rate, when added: about 7.6% a year from age 7 (BLS chart, ages 7 to 10), only after the BLS article has been read?
+- [ ] Sedan and luxury: map segments onto the existing bands (small to slower, midsize and large to typical, luxury large to faster, luxury small and midsize to typical for now) rather than add numbers?
+- [ ] Asking-to-sale haircut: default 0, offered only for asking-price inputs, help text saying there is no national figure?
+- [ ] Mileage baseline: switchable (15,000 default, about 14,000, custom), with the draft help text in agent C's note?
+- [ ] Is BEA's auto profile per surviving car or per cohort (agent C's note against the 2026-12-02 and 2026-12-05 notes)? Low priority; it changes no recommendation.
+- [ ] Sources Amelia might fetch, in agent C's priority order: the BLS article "A consumption measure for automobiles" (MLR 2024) and its chart-1 data (bls.gov answers 403 to agents); Huang (2020), DOI 10.1111/jems.12385; Storchmann (2004), DOI 10.1023/B:PORT.0000037087.10954.72; the iSeeCars luxury small and luxury midsize pages (429); FHWA VM-1 2024 (403); the Edmunds Q3 2026 used car report (403). Optional: Wykoff (1970), Fraumeni (1997).
+- [ ] CPI ratio: the BLS API refused again on 2026-12-09 with its daily-threshold message (one call, then stopped). Amelia reads series CUUR0000SETD's latest month and 2019 average, or an agent retries another day.
 
 ## Naming and structure decisions still open
 

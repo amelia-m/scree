@@ -4,15 +4,17 @@ Part E of the follow-up task contract v1.0 (2026-12-02), car shopping cost compa
 Written 2026-12-02 by a Claude Code agent (Claude Opus 5.5).
 Files in this folder:
 
-- `fixtures.json`: 32 cases, one object each (id, formula group, description, inputs, expected outputs with units, tolerance, published figures where any, source, and the common mistakes each case catches with the wrong values they produce).
+- `fixtures.json`: 34 cases (32 until 2026-12-09, when the period 3 and 7 cases were added), one object each (id, formula group, description, inputs, expected outputs with units, tolerance, published figures where any, source, and the common mistakes each case catches with the wrong values they produce).
 - `make_fixtures.py`: computes every case (`build`), writes `fixtures.json`, and checks it (`check`).
-- `build_output.txt` and `check_output.txt`: the script's full output from 2026-12-02.
-- `downloads/`: the raw source files read for this part (PDFs, statute pages, EPA JSON).
+- `check_output.txt`: the output of `check`.
+
+This file first also listed `build_output.txt` and a `downloads/` folder of the raw source files read (PDFs, statute pages, EPA JSON); neither was ever committed (no such path in `git log --all --name-only`, checked 2026-12-09), and where they went is not recorded, so the sources below are cited by URL only.
+Since 2026-12-06 the R tests in `../tests/testthat/test-fixtures.R` run every case here.
 
 ## Summary
 
 The fixtures cover every formula the contract lists: loan amortization (a normal loan, a 0% loan, a final-payment rounding case), the Federal Reserve sample lease (three cases), money factor to APR (three), Nebraska sales tax with trade-in and rebate (four), the Nebraska yearly motor vehicle tax and fee (six cars), the depreciation curve (two) and curve fitting (two), and fuel cost for gas, EV and plug-in hybrid (nine, including city/highway mixing, a rising gas price and three cross-checks against EPA's published annual fuel cost).
-`python3 -I make_fixtures.py check` reproduces every expected value: 32 cases checked, 0 failures (output in `check_output.txt`).
+`python3 -I make_fixtures.py check` reproduces every expected value: 34 cases checked, 0 failures (output in `check_output.txt`).
 The Federal Reserve lease matches the published form exactly on every line except the tax, where the form shows $12.25 and 5% of $244.69 is $12.23; the form states no rate, so tests on tax use a $0.03 tolerance.
 Every formula group has at least one case that fails if a common mistake is made, and the script proves each one by computing the mistake and checking it lands outside tolerance (for example the scaled $5 fee gives $3.50 against $5.00; the unadjusted cap cost gives a $330.00 base payment against $244.69).
 The check was shown to fail on purpose: a copy with the $5 fee changed to $3.50 failed naming the case and output, and a copy with a misspelled input name failed naming the missing input; both exited 1.
@@ -29,7 +31,7 @@ It exits 1 on any failure.
 
 Some inputs exist only to compute a mistake or a sanity check and are not engine inputs: `price_paid`, `city_mpg_for_mistake`, `mpge_for_mistake`, `combA08_for_mistake`, `true_d1`, `true_d`.
 
-### Conventions (assumed for these fixtures; see Deferred)
+### Conventions (assumed for these fixtures; the open ones were settled 2026-12-05, see Deferred)
 
 - Money in US dollars, rounded half up to cents where a calculator rounds.
 - Loans: payment `P * r / (1 - (1 + r)^-n)` with `r = APR / 12`, rounded to cents; each month's interest rounded to cents; payments 1 to n-1 equal the rounded payment; the final payment is the remaining balance plus its interest.
@@ -132,6 +134,8 @@ Sources, all raw pages read 2026-12-02: Neb. Rev. Stat. 60-3,187 (age fractions 
 | `ne_yearly_phev_40000_year14` | $40,000 | 14 | 700 x 0.00 = 0.00 | 30 x 0.35 = 10.50 | 75 | 106.00 |
 | `ne_yearly_boundary_20000_year6` | $20,000 | 6 | 300 x 0.51 = 153.00 | 20 x 0.70 = 14.00 | 0 | 187.50 |
 | `ne_yearly_newer_than_current_model_year` | $34,500 | 2 | 580 x 0.95 = 551.00 | 20 x 1.00 = 20.00 | 0 | 591.50 |
+| `ne_yearly_newer_than_current_model_year_period3` | $34,500 | 3 | 580 x 0.90 = 522.00 | 20 x 1.00 = 20.00 | 0 | 562.50 |
+| `ne_yearly_newer_than_current_model_year_period7` | $34,500 | 7 | 580 x 0.51 = 295.80 | 20 x 0.70 = 14.00 | 0 | 330.30 |
 
 Mistakes caught: the negotiated price ($32,000) used for MSRP (tax $540.00); a current-model-year car counted as second-year (tax $522.00); the $5 fee scaled by 0.70 ($3.50, total $109.80); the $30 fee never scaled ($30.00, total $341.50); a plug-in hybrid charged the $150 EV fee (total $181.00); "$20,000 through $39,999" read as "over $20,000" (fee $5.00); 60-3,187(6) ignored (tax $522.00).
 The last case rests on 60-3,187(6), "the motor vehicle is subject to the initial motor vehicle tax in the first registration period and ninety-five percent of the initial motor vehicle tax in the second registration period", and 60-3,190(9), "subject to the initial motor vehicle fee for six registration periods"; this is a reading of the statute, not checked against a county bill.
@@ -206,7 +210,7 @@ Seven calls to the EPA fueleconomy.gov web service, which needs no account, on 2
 - That counties round the state and local sales tax lines to cents half up, and separately: Form 6 computes lines 5 and 6 separately but does not state a rounding rule. Check: the Department of Revenue's Instructions for County Treasurers guide named on Form 6. The cases avoid half cents, so they do not depend on it.
 - That counties charge the motor vehicle tax and fee to the cent rather than rounding to whole dollars. Check: the DMV's eDMV Motor Vehicle Tax Estimator for the six cars above, or a county treasurer's registration notice.
 - Which model year is "current" in a given month, which sets `registration_year_index` for a car bought late in the year (for example a 2027 model in December 2026). Check: the DMV County Treasurer's Registration Manual (not opened; named in the Nebraska note).
-- The reading of 60-3,187(6) and 60-3,190(9) for cars newer than the current model year, including which fraction applies from the third period on (the statute is silent). Check: the Registration Manual or the eDMV estimator.
+- Cars newer than the current model year: read in full 2026-12-09 (60-3,187(2), (5), (6); 60-3,190(8), (9)). The schedules go by age category with the current model year as the first year, so such a car is one category behind its registration period: 1.00, then 0.95, then category k - 1 in period k; the fee shift matches 60-3,190(9)'s six periods. The statute does not say this outright for period 3 on; it is the agent's reading, for Amelia to confirm (Amelia, 2026-12-09: "Agent reads statutes (Recommended)"). Still unverified: that the current model year advances once per registration period (calendar-year model years). Check: the DMV estimator or the Registration Manual.
 - That the $5.50 fund fees apply once per yearly registration for a resident passenger car. The DMV page says they are collected "for every motor vehicle registration issued (including replacement registrations and decls)" (sic). Check: a county renewal notice.
 - That EPA rounds `fuelCost08` to the nearest $50 and used the `/fuelprices` values for it: inferred from three records. Check: the fueleconomy.gov fuel cost methodology page.
 - That EPA's kWh per 100 miles already includes charging losses, so the engine should add no loss factor: from the running-costs note, which says it came from a WebFetch summary. Check: the raw text of the fueleconomy.gov download page.
@@ -219,20 +223,32 @@ Seven calls to the EPA fueleconomy.gov web service, which needs no account, on 2
 - No fetch was refused (no 403, 429, login wall or empty body).
 - `https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C190`: the connection was reset three times (the session proxy reported the tunnel closing mid-exchange, a network failure, not a refusal by the site); the same page was read from `https://nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C190`, the host the Nebraska note already cites for 60-154.
 - Regulation Z Appendix H samples H-10 and H-11 (`https://www.consumerfinance.gov/rules-policy/regulations/1026/h/`, opened 2026-12-02) were considered as a published loan check: their figures are images, and they use add-on interest (H-10) or an odd first period (H-11), so they cannot check a standard monthly amortization. The loan cases rest on hand derivation checked two ways (cent-rounded schedule and closed form).
-- `downloads/statute-60-3_186.html` was downloaded but not needed.
+- The page for 60-3,186 was downloaded but not needed.
 
 ## Deferred and open questions
 
-Each is Amelia's decision unless it says otherwise.
+Each was Amelia's decision unless it says otherwise.
+Most are now settled; each item keeps its original question, followed by its outcome.
 
 - **Loan interest convention.** These fixtures assume monthly interest at APR / 12, rounded to cents each month, with the final payment absorbing rounding. Lenders using simple interest accrued daily on actual payment dates will differ by cents to dollars. Should the v0 engine model the monthly convention only?
+  Settled 2026-12-05: the monthly convention (Amelia: "keep all four").
 - **Depreciation for a used car.** The fixtures scale the curve's ratio to the price actually paid (`dep_curve_used_start`). The alternative is to take resale straight from the new-car curve, which ignores a good or bad purchase price. Which does the engine use?
+  Settled 2026-12-05: scaled to the price paid (Amelia: "keep all four").
 - **Fitting method.** The fixtures pin log-linear least squares with the price new known. Non-linear least squares on prices, or fitting the price new as a third parameter when it is unknown, give different results on noisy data. Which method does the engine use, and is price new always an input?
+  Settled 2026-12-05: log-linear least squares with price new known (Amelia: "keep all four").
 - **Mileage adjustment to depreciation.** No fixture: the README names a mileage adjustment but its form is not decided (the depreciation note suggests a linear cents-per-mile adjustment from AAA). A case can be added once the form is chosen.
+  Settled 2026-12-06: linear in cents per mile around 15,000 miles a year (Amelia: "Y 1-9"); tested in `../tests/testthat/test-totals.R`, not as a fixture.
+  Whether 15,000 miles is the right baseline for the BLS curve is being researched (Amelia, 2026-12-09: "likely we'll make it switchable but provide user info on options based on the research").
 - **Nebraska lease tax.** No fixture: Nebraska taxes each lease payment and amounts due at signing, but whether a trade-in or a manufacturer cap cost reduction is taxed on a lease is still open in the Nebraska note, and this agent did not reopen the lease guide. A case can be added once those are settled (part B or the Department of Revenue).
+  Still open: the question to the Department of Revenue waits (Amelia, 2026-12-05: "the lease tax thing can wait").
+  Since 2026-12-09 the engine taxes amounts due at signing and, behind two switches that are on by default, trade-in equity and manufacturer lease cash (the plan's recommendation, not confirmed by Amelia); `test-totals.R` tests that, and the fixture waits for the Department's answer.
 - **Not in this contract's list, so no fixtures:** 0% APR versus cash rebate at an opportunity-cost rate, cash purchase with opportunity cost, a one-year holding period, totals per mile and per month, break-even miles, the underwater check, insurance and maintenance lines, wheel tax and one-time title, lien, plate and tire fees. The README's v0 list names a cash purchase and a one-year holding period; adding them is a follow-up for whoever builds v0.
+  Partly done 2026-12-06 to 2026-12-09, as R tests in `../tests/testthat/test-totals.R` rather than fixtures: 0% versus a rebate, a cash purchase with opportunity cost, totals per mile and per month, the underwater check, and insurance and maintenance lines.
+  Still to do: a one-year holding period, break-even miles (not built yet), and wheel tax and one-time fees.
 - **Gas price growth timing.** The fixtures start the growth after year 1; an engine could instead grow from the purchase date. Which?
+  Settled 2026-12-05: growth starts after year 1 (Amelia: "keep all four").
 - **Whether fixtures should carry the EPA-based cross-checks** at all, since EPA data and its fuel prices change weekly: the inputs are frozen in the fixture, so the cases stay valid, but the `published` figures are dated 2026-12-02.
+  Settled 2026-12-09: kept, with their date (Amelia: "Keep, dated (Recommended)").
 
 ## For other parts
 
@@ -243,7 +259,7 @@ Each is Amelia's decision unless it says otherwise.
 
 ## Sources
 
-All accessed 2026-12-02; raw downloads are in `downloads/`.
+All accessed 2026-12-02; the raw downloads were not committed (see the top of this file).
 
 - https://www.govinfo.gov/content/pkg/GOVPUB-FT-PURL-LPS2150/pdf/GOVPUB-FT-PURL-LPS2150.pdf : Federal Reserve Board, Keys to Vehicle Leasing (form FRB1-899, PDF created 1999-10-20); read with pdftotext.
 - https://www.federalreserve.gov/pubs/Leasing/resource/consider/ongoing_info6.htm : Federal Reserve, More Information about the Rent Charge (undated); raw HTML.
