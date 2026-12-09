@@ -72,6 +72,8 @@ lease_total_of_payments <- function(
 }
 
 # Money factor and APR (in percent), by the industry rule APR = MF * 2400.
+# Source for the rule: Capital One, "What is a lease money factor?"
+# (https://www.capitalone.com/cars/learn/managing-your-money-wisely/what-is-the-lease-money-factor/1700).
 # It is an approximation, as the Federal Reserve cautions.
 money_factor_to_apr <- function(money_factor) round(money_factor * 2400, 6)
 apr_to_money_factor <- function(apr_percent) round(apr_percent / 2400, 8)

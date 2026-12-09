@@ -1,9 +1,10 @@
 # Nebraska sales tax and yearly registration costs for a passenger car.
 # Settings below are dated; refresh them by hand from the sources named.
 
-# Neb. Rev. Stat. 60-3,187(3)(a), read 2026-12-02: base motor vehicle tax by
-# MSRP when new. Each row is the lower bound of a band and its base tax; the
-# last row is "$100,000 and over".
+# Neb. Rev. Stat. 60-3,187(3)(a)
+# (https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C187),
+# read 2026-12-02: base motor vehicle tax by MSRP when new. Each row is the
+# lower bound of a band and its base tax; the last row is "$100,000 and over".
 ne_base_tax_table <- data.frame(
   msrp_from = c(0, 4000, 6000, 8000, 10000, 12000 + 2000 * (0:43), 100000),
   base_tax = c(25, 35, 45, 60, 100, 140 + 40 * (0:43), 1900)
@@ -27,7 +28,8 @@ ne_age_fraction <- c(
   0.07
 )
 
-# Nebraska DMV registration page, read 2026-12-02: yearly alternative fuel fees.
+# Nebraska DMV, "Registration Fees and Taxes" (https://dmv.nebraska.gov/node/514),
+# read 2026-12-02 and checked 2026-12-09: yearly alternative fuel fees.
 ne_alternative_fuel_fee <- c(gas = 0, hybrid = 0, phev = 75, ev = 150)
 
 ne_base_tax <- function(msrp_when_new) {

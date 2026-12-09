@@ -142,6 +142,18 @@ Research results to decide on (agents B and C; recommendations are the agents', 
 - [ ] Sources Amelia might fetch, in agent C's priority order: Huang (2020), DOI 10.1111/jems.12385; Storchmann (2004), DOI 10.1023/B:PORT.0000037087.10954.72; the iSeeCars luxury small and luxury midsize pages (429); FHWA VM-1 2024 (403); the Edmunds Q3 2026 used car report (403). Optional: Wykoff (1970), Fraumeni (1997). The BLS article and its chart 1 data were saved by Amelia on 2026-12-08 and read 2026-12-09 (note C, "Confirmed later").
 - [x] CPI ratio: filled 2026-12-09 from the BLS page Amelia saved (October 2026 471.387 over the 2019 average 296.000 = 1.5925); maintenance from year 6 now runs by default. Refresh with the latest month (TODO when the v1 data refresh is set up).
 
+## Sources and assumptions (car-shopping, 2026-12-09)
+
+The app now lists every outside figure with its link and labels every assumption (`cairns/car-shopping/R/sources.R`, shown in the app's "Sources and assumptions" section).
+Two defaults it surfaced, for Amelia to decide:
+- [ ] **Local sales tax default.**
+  The app's local sales tax defaults to 1.5%, which is Omaha's rate, while the wheel tax defaults to Lincoln ($74).
+  Lincoln's local rate is 1.75% (Department of Revenue rate chart effective 2027-01-01).
+  Should the local rate default to Lincoln's 1.75%, so both defaults describe the same city, or stay at 1.5%?
+- [ ] **Electricity price default.**
+  The default is $0.13 a kWh; EIA's Nebraska residential price was 13.87 cents in September 2026 (preliminary), so 0.13 cuts it down rather than rounding it.
+  Change the default to $0.14, or keep $0.13?
+
 ## Delivery: trial run (car-shopping)
 
 - [x] **Trial app built 2026-12-09** (Amelia: "y" to building `app.R` with fixed keys and four car columns, and testing the link in Shinylive first): `cairns/car-shopping/app/app.R`, with `R/compare.R` and `R/link_state.R` (tested in `tests/testthat/test-app-logic.R`). Inputs are saved in the link after "#". Checked here in a headless browser, locally and as a Shinylive export served from a local folder (`Rscript app/build-site.R`): a filled-in link restores every input, editing updates the address, the numbers match the worked example script, results appear after about 8 seconds from a local server, and a first visit downloads about 11 MB (the export is 67 MB).

@@ -21,10 +21,10 @@ shared_defaults <- list(
   yrs = 5,
   mi = 12000,
   tier = "prime",
-  lr = 1.5,
-  gp = 3.19,
-  ep = 0.13,
-  sr = 4,
+  lr = default_local_sales_rate * 100,
+  gp = default_gas_price,
+  ep = default_elec_price,
+  sr = default_savings_rate * 100,
   scn = "typical",
   band = "typical",
   wtc = "Lincoln",
@@ -114,7 +114,7 @@ car_defaults <- function(i) {
       res = 58,
       al = 12000,
       cd = 2000,
-      ins = 1345,
+      ins = default_insurance,
       sv = FALSE,
       ex = FALSE
     )
@@ -168,6 +168,73 @@ hash_bridge <- tags$script(HTML(
   });
   "
 ))
+
+# The "Sources and assumptions" section, built from cost_sources
+# (R/sources.R): every figure from outside links to where it came from, and
+# every assumption is labelled as one.
+source_link <- function(label, url, ...) {
+  tags$a(label, href = url, target = "_blank", rel = "noopener", ...)
+}
+
+# Turns any https:// address inside a note into a link.
+linkify <- function(text) {
+  hits <- gregexpr("https://[^ ]+[^ .,;)]", text)[[1]]
+  if (hits[1] == -1) {
+    return(text)
+  }
+  urls <- regmatches(text, list(hits))[[1]]
+  rest <- regmatches(text, list(hits), invert = TRUE)[[1]]
+  out <- list(rest[1])
+  for (k in seq_along(urls)) {
+    out <- c(out, list(source_link(urls[k], urls[k]), rest[k + 1]))
+  }
+  out
+}
+
+sources_section <- function(src = cost_sources) {
+  kind_label <- c(
+    source = "Source",
+    unconfirmed = "Unconfirmed source",
+    assumption = "Assumption"
+  )
+  rows <- lapply(seq_len(nrow(src)), function(i) {
+    r <- src[i, ]
+    where <- if (r$kind == "assumption") {
+      tags$td(tags$strong("Assumption."), r$note)
+    } else {
+      tags$td(
+        tags$strong(paste0(kind_label[[r$kind]], ":")),
+        if (nzchar(r$url)) {
+          source_link(r$source, r$url, .noWS = "after")
+        } else {
+          tags$span(r$source, .noWS = "after")
+        },
+        if (nzchar(r$checked)) paste0(" (checked ", r$checked, ").") else ".",
+        linkify(r$note)
+      )
+    }
+    tags$tr(tags$td(r$item), tags$td(r$value), where)
+  })
+  tags$details(
+    tags$summary("Sources and assumptions"),
+    p(
+      "Where each figure comes from. A source is linked; an assumption is",
+      "our own choice, with no outside source behind it, and is labelled.",
+      "Values called a default are inputs you can change above; the others",
+      "(sales tax rate, fees, gas price growth, lease term, rounding) are",
+      "fixed in this trial."
+    ),
+    tags$table(
+      class = "table table-condensed",
+      tags$thead(tags$tr(
+        tags$th("What"),
+        tags$th("Value used"),
+        tags$th("Where it comes from")
+      )),
+      tags$tbody(rows)
+    )
+  )
+}
 
 car_panel <- function(i) {
   k <- function(x) paste0("c", i, x)
@@ -395,10 +462,13 @@ ui <- fluidPage(
       experian_as_of,
       " averages by tier; conservative and generous are"
     ),
-    "halfway to the next tier. Depreciation bands: BLS-based. Nebraska state",
+    "halfway to the next tier. Typical depreciation: BLS-based; slower and",
+    "faster bands are assumptions. Nebraska state",
     "tax 5.5% plus the local rate. Lease term equals the years you keep it.",
-    "A trial: plug-in hybrids and leases of used cars are not here yet."
-  )
+    "A trial: plug-in hybrids and leases of used cars are not here yet.",
+    "Every figure's source, and every assumption, is listed below."
+  ),
+  sources_section()
 )
 
 server <- function(input, output, session) {
@@ -514,15 +584,15 @@ server <- function(input, output, session) {
       years = v$yrs,
       miles = v$mi,
       tier = v$tier,
-      state_rate = 0.055,
+      state_rate = ne_state_sales_rate,
       local_rate = v$lr / 100,
       gas_price = v$gp,
-      gas_growth = 0.02,
+      gas_growth = default_gas_growth,
       elec_price = v$ep,
       savings_rate = v$sr / 100,
-      doc_fee = 300,
-      disposition_fee = 395,
-      overage_per_mile = 0.15,
+      doc_fee = default_doc_fee,
+      disposition_fee = default_disposition_fee,
+      overage_per_mile = default_overage_per_mile,
       wheel_tax = wheel_tax_amount(v$wtc, v$wt)
     )
     rows <- list()
