@@ -25,6 +25,13 @@ loan_schedule <- function(principal, apr, term_months) {
       format(apr)
     ))
   }
+  # A small percent such as 0.9 (meant as 0.9%) passes the check above.
+  if (apr > 0.5) {
+    warning(sprintf(
+      "loan_schedule: apr %s is above 50%%; is it a percent? (0.009 for 0.9%%)",
+      format(apr)
+    ))
+  }
   r <- apr / 12
   payment <- if (r == 0) {
     round_cents(principal / n)

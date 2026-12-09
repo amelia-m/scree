@@ -5,6 +5,7 @@ Written 2026-12-02 by a Claude Code agent (Claude Opus 5.5).
 Every source below was accessed on 2026-12-02 unless it says otherwise.
 Pages were downloaded with curl and read as text converted from the raw HTML; WebSearch results are labelled "snippet only, not opened" where they were not opened.
 Downloads are in `_scratch/followups/platform-memo-downloads/`; the scripts that converted pages and measured package sizes are in `_scratch/followups/platform-memo-scripts/`.
+The downloads and scripts named here stayed in the session's scratch folder and were not committed, so they are not in this repository.
 The decision is Amelia's; this memo only lays out what bears on it.
 
 ## Summary

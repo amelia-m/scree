@@ -3,8 +3,8 @@ title: PhD x skydiving license x woman
 stage: cairn
 kind: rabbit-hole
 started: 2026-12-01
-updated: 2026-12-01
-status: First estimate done in a claude.ai research session; handoff bundle in this folder.
+updated: 2026-12-09
+status: First estimate done; interactive infographic in infographic.html, also published as an artifact.
 next: Rebuild the estimate in R from ACS data and write a short Quarto report (see HANDOFF.md).
 tags: [probability, base-rates, skydiving, acs, census]
 links:
@@ -31,7 +31,8 @@ The traits are far from independent: women are only 14 to 16% of licensed skydiv
 
 - [`HANDOFF.md`](HANDOFF.md): method, findings, corrections and the plan for the R rebuild
 - [`TODO.md`](TODO.md): open threads in full wording
-- [`data/`](data/): model inputs, sources, expected outputs, ACS 2024 extract
+- [`data/`](data/): model inputs, sources, expected outputs, ACS 2024 aggregates (the microdata extract is local only, gitignored)
+- [`infographic.html`](infographic.html): interactive page of the estimates, with every source and its check status
 - [`reference/`](reference/): Python scripts, occupation labels, research agent reports
 - Living findings doc: [Women with a doctorate and a skydiving license](https://claude.ai/artifact/JXazcGotwzxGG5V1nuCggx)
 

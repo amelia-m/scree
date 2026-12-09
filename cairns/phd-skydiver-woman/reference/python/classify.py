@@ -5,7 +5,7 @@ Groups (2018 OCC codes):
   PRACT = health practice doctorates (DPT, OTD, AuD, DNP, CRNA, other therapists)
   AMBIG = could be PhD or EdD/PsyD/DMin (education administrators, K-12 teachers, psychologists, clergy)
   REST  = all other occupations, assumed PhD except a small EdD/DBA allowance
-  NONE  = no occupation (not in labor force), allocated like the employed
+  NONE  = no occupation code (last worked more than 5 years ago or never), allocated like those with one
 """
 import csv
 import sys

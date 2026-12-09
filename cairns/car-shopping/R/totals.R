@@ -3,13 +3,15 @@
 #
 # Every total is "money out minus money back": what is paid up front and
 # along the way, plus what is still owed at the end, minus what the car is
-# worth when sold. Amounts are in dollars of each year, not adjusted for
-# inflation.
+# worth when sold. Amounts are not adjusted for inflation: gas rises by its
+# growth rate, but maintenance (AAA 2026) and insurance are held at today's
+# prices unless the caller passes rising values.
 #
 # Opportunity cost: money paid toward the car (cash up front, loan or lease
 # payments) could otherwise have earned savings_rate, compounded monthly,
-# until the end of the holding period. Without it, a loan looks cheaper than
-# cash even when its rate is above the savings rate. Running costs are left
+# until the end of the holding period. Counting it only on cash up front
+# would make a loan look cheaper than cash even when its rate is above the
+# savings rate. Running costs are left
 # out of this, since they are the same however the car is paid for.
 
 # Interest forgone, at the end of `months`, on amounts paid at the given month

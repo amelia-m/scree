@@ -390,7 +390,11 @@ ui <- fluidPage(
   plotOutput("totals_plot", height = "260px"),
   p(
     class = "text-muted",
-    "Rates: Experian Q2 2026 averages by tier; conservative and generous are",
+    paste0(
+      "Rates: Experian ",
+      experian_as_of,
+      " averages by tier; conservative and generous are"
+    ),
     "halfway to the next tier. Depreciation bands: BLS-based. Nebraska state",
     "tax 5.5% plus the local rate. Lease term equals the years you keep it.",
     "A trial: plug-in hybrids and leases of used cars are not here yet."

@@ -2,9 +2,11 @@
 # from the source named; every value can be overridden in a function call.
 # Decisions behind them: cairn README, "Decisions", Amelia 2026-12-06 ("Y 1-9").
 
-# Experian, State of the Automotive Finance Market, Q2 2026, average APR by
-# VantageScore 4.0 tier, as a percent (blog table dated 2026-11-13; see
-# research/2026-12-01-financing.md). Rows run from best to worst tier.
+# Experian's blog page "Average Car Loan Interest Rates by Credit Score"
+# (Q2 2026 data, from Experian's State of the Automotive Finance Market),
+# average APR by VantageScore 4.0 tier, as a percent (blog table dated
+# 2026-11-13; see research/2026-12-01-financing.md). Rows run from best to
+# worst tier.
 experian_tiers <- data.frame(
   tier = c("super_prime", "prime", "near_prime", "subprime", "deep_subprime"),
   score = c("781+", "661-780", "601-660", "501-600", "300-500"),

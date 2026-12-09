@@ -4,8 +4,8 @@ stage: cairn
 kind: gear
 started: 2026-12-01
 updated: 2026-12-09
-status: v0 cost engine in R with totals and comparisons (2026-12-06) and lease signing tax (2026-12-09); open threads answered 2026-12-09; no interface yet.
-next: First-pass research and the Nebraska inputs dispatched 2026-12-09 (for Amelia to confirm), retry the CPI ratio, add break-even miles, then the Shinylive load test, the delivery decision and the v1 interface.
+status: v0 cost engine in R with totals and comparisons (2026-12-06) and lease signing tax (2026-12-09); open threads answered 2026-12-09; trial Shiny app with inputs saved in the link (2026-12-09), not yet published.
+next: Amelia's decisions on the 2026-12-09 first-pass research (see TODO.md), Pages switched on and the first load measured over the internet, break-even miles, then the delivery decision and the v1 interface.
 tags: [cars, personal-finance, loans, leasing, depreciation, calculator]
 links:
   repo:
@@ -47,6 +47,7 @@ Made by Amelia on 2026-12-01:
   It gets into the app as a dated value refreshed by hand, with no EIA key, at least until v2 (Amelia, 2026-12-09: "Dated table by hand (Recommended)").
 - **Engine language:** R, for now (Amelia, 2026-12-05: "write it in R for now"); delivery and hosting are decided after a load test (Amelia, 2026-12-09: "Decide after load test (Recommended)").
 - **Defaults for totals and comparisons** (Amelia, 2026-12-06: "Y 1-9"): loan scenarios from the user's Experian tier, halfway to the neighbouring tiers; lease money factors from those APRs / 2400 unless quoted; depreciation defaults mean expected sale value near trade-in, with the BLS fit as typical (0.230, 0.125), slower (0.192, 0.096) and faster (0.268, 0.154); mileage adjustment linear around 15,000 miles a year at AAA 2026's 8.4 and 9.7 cents a mile; maintenance from AAA 2026 cents per mile plus Argonne's age term from year 6, brought from 2019 dollars by the CPI for motor vehicle maintenance and repair; a cash purchase's opportunity cost at a user-entered savings rate, default 4% (judgement, no source).
+  The session's reading, provisional, for Amelia to confirm: the code applies the opportunity cost to all payments, not only to a cash purchase (everything paid toward the car, up front and each payment, as "Totals and comparisons (2026-12-06)" under "Where it stands" describes).
 - **Engine conventions:** the four the fixtures assume (Amelia, 2026-12-05: "keep all four"): loan interest monthly at APR/12 rounded to cents with the last payment absorbing rounding; used-car depreciation scaled to the price paid; log-linear least squares with price new known; gas price growth from year 2.
 
 **Answers of 2026-12-06 to 2026-12-09**, in short; her words and the thread each settles are under "Open threads", and the verbatim record is the [answers file](research/2026-12-09-open-questions-answers.md):
@@ -57,7 +58,7 @@ Made by Amelia on 2026-12-01:
 - **Nebraska:** city rates refreshed quarterly by script; a switch for lessors who pay the tax up front; a wheel-tax input defaulting to Lincoln's $74; "base MSRP for this trim" with a band-edge warning; salvage-title and "exempt" checkboxes; help text only for tax paid in another state; no refund of unexpired months while holding periods are whole years; no one-plate option; the EV tax credit line removed.
 - **Depreciation:** the BLS band by default, with AAA category and iSeeCars segment figures as options; a warning past year 7 now, a late rate later; dealer-versus-private input, default 0; defaults refreshed each autumn; amounts in each year's dollars.
 - **Running costs:** public charging AAA Nebraska $0.367 per kWh with a fast-charging toggle and a 10% public share; a Nebraska gas hint by hand beside EIA Midwest; the NAIC Nebraska average premium as the insurance hint; tires inside maintenance; EPA cross-checks kept, dated.
-- **Research first:** the certified pre-owned discount, hosting options, lease features, sedan and luxury depreciation, the asking-to-sale discount, Storchmann and the BEA profile, the mileage baseline, and the statute rule for a car newer than the current model year; first passes dispatched 2026-12-09.
+- **Research first:** the certified pre-owned discount, hosting options, lease features, sedan and luxury depreciation, the asking-to-sale discount, Storchmann and the BEA profile, the mileage baseline, and the statute rule for a car newer than the current model year; first passes done 2026-12-09 ([B](research/2026-12-09-b-cpo-hosting-lease-features.md), [C](research/2026-12-09-c-depreciation-mileage.md), and the Nebraska reading in `R/nebraska.R`); their recommendations wait on Amelia (`TODO.md`).
 
 ## The cost model
 
@@ -91,7 +92,7 @@ Buying and leasing are compared over the same period.
 ### Leasing
 
 - Inputs: capitalized cost (negotiated price) and cap cost reductions, residual value (as a percent of MSRP), money factor (or the equivalent APR: `APR = money factor * 2400`), term, yearly mileage allowance, the charge per mile over, and acquisition and disposition fees.
-- Monthly payment = depreciation charge `(cap cost - residual) / term` plus rent charge `(cap cost + residual) * money factor`, plus tax.
+- Monthly payment = depreciation charge `(cap cost - residual) / term` plus rent charge `(adjusted cap cost + residual) * money factor`, where the adjusted cap cost is the cap cost minus cap cost reductions, plus tax.
 - Nebraska taxes a lease on each payment and on amounts due at signing (research, 2026-12-01); how it treats trade-in equity and manufacturer lease cash is still a question for the Department of Revenue (see the Nebraska threads).
 - Projected mileage overage cost, from the user's miles per year.
 - The money factor gets the same conservative / typical / generous treatment as loan APRs.
@@ -157,11 +158,12 @@ What a web search on 2026-12-01 found (provider pages not all read; see the sour
 ## Proposed build phases
 
 1. **v0: cost engine.**
-   Pure functions for the loan, lease, depreciation (including curve fitting from price points), fuel and the totals, with tests on hand-checked examples: an amortization schedule checked against a known calculator result, a 0% loan, a cash purchase, a lease payment checked by hand, a curve fit on made-up price points with known `d1` and `d`, a one-year holding period.
+   Pure functions for the loan, lease, depreciation (including curve fitting from price points), fuel and the totals, with tests on hand-checked examples: an amortization schedule derived by hand and checked two ways, a 0% loan, a cash purchase, a lease payment checked by hand, a curve fit on made-up price points with known `d1` and `d`, a one-year holding period.
    Nebraska taxes and fees in a settings table once they are sourced.
    No interface.
    Built 2026-12-06 (see "Where it stands").
-   Two of the listed tests do not exist yet: the loan cases rest on hand derivation checked two ways, not on an outside calculator, and no test computes a one-year holding period.
+   No outside-calculator test is planned: the loan cases rest on hand derivation checked two ways (cent-rounded schedule and closed form), and `fixtures/fixtures.md` records that Regulation Z's published samples cannot check a standard monthly amortization.
+  A one-year holding period is tested since 2026-12-09 (cash and a 60-month loan, in `tests/testthat/test-totals.R`).
 2. **v1: comparison interface.**
    Enter 2 to 4 cars side by side, each new or used, bought or leased; scenario toggles for rate, gas price and depreciation; a stacked bar of the cost breakdown and a table of the headline numbers.
    Depreciation from the overall BLS band by default, with AAA category and iSeeCars segment figures as options (Amelia, 2026-12-09: "All three as options (Recommended)"), or semi-automated hand entry.
@@ -239,7 +241,8 @@ Forgone interest at the savings rate applies to everything paid toward the car (
 From the 2026-12-09 repository review: `total_cost_lease()` now taxes cash down and taxable signing fees, and trade-in equity and manufacturer lease cash behind the switches `tax_trade_in_equity` and `tax_manufacturer_cash` (both on by default: the plan's recommendation, not confirmed by Amelia; see the Nebraska threads); depreciation works on vectors of prices; a loan refuses an APR given in percent.
 Tests: 515 checks pass (2026-12-09, `Rscript tests/run-tests.R`).
 The checks include hand-derived totals (worked independently in Python, `tests/derivations/expected_totals.py`), the Federal Reserve sample lease reproducing Regulation M's published total of payments ($16,368.12), and a 0% financing versus $3,000 rebate case.
-Two gaps: the CPI ratio that brings Argonne's 2019 repair costs to today is not set (the BLS API refused an agent on 2026-12-06; an agent retries once, Amelia, 2026-12-09: "Agent retries the API (Recommended)"), so maintenance stops with a message for holding periods reaching the car's sixth year; and Argonne's printed coefficients disagree with its stated step (0.0167 + 0.00333 is not the printed 0.020), so the code uses the exact form, year / 300, which matches every printed value.
+The CPI ratio that brings Argonne's 2019 repair costs to today is filled from the BLS data page Amelia saved (October 2026 over the 2019 average, 1.5925; the API refused agents on 2026-12-06 and 2026-12-09), so maintenance from year 6 runs by default.
+One gap: Argonne's printed coefficients disagree with its stated step (0.0167 + 0.00333 is not the printed 0.020), so the code uses the exact form, year / 300, which matches every printed value.
 Not yet: break-even miles, used-car totals from the curve's middle, the interface.
 The code is formatted with Air (0.13.0, 2026-12-06); `air format --check .` from the repository root reports no changes.
 
@@ -285,6 +288,7 @@ The research note named in brackets after a thread has the evidence.
   Provisional: run all three before v1 starts, from a script an agent writes, with the cold-load timing taken in a real browser (plan recommendation, 2026-12-09; Amelia to confirm).
   The delivery answer implies the load test runs; who runs the checks was not asked.
   The 2026-12-05 recommendation had Amelia run them in Positron because the cloud session had no R; R has been in the cloud session since 2026-12-06, so an agent could run the export and the two network calls there.
+  Partly run 2026-12-09 with the trial app: the export loads its packages, and a local cold load showed results after about 8 seconds with about 11 MB downloaded (export 67 MB); the EPA and vPIC `download.file()` calls and a load over the internet are not run yet (`TODO.md`).
 - **Scheduled EIA refresh.** Whether to add a scheduled GitHub Actions build that refreshes EIA prices with the key as a repository secret (scheduled workflows stop after 60 days without activity in a public repository). [platform memo]
   Settled 2026-12-09 by the data-feeds answer (Amelia [Data feeds before v2]: "Dated table by hand (Recommended)"): no scheduled build before v2; revisit then if the hand refresh becomes a chore.
   Mapped here from that answer, which also settles the EIA key thread.
@@ -297,7 +301,7 @@ The research note named in brackets after a thread has the evidence.
 - **vPIC limits.** How to handle vPIC's conflicting limits (its FAQ says no daily limit, its About page mentions quotas): a client-side throttle or its standalone database. [verify depreciation and running]
   Settled 2026-12-09 (Amelia [VIN lookup]: "On request only (Recommended)"): one decode per user request, never in a loop, and a failed decode means filling the car in by hand; no throttle or standalone database.
 - **Hosting options not researched.** Self-hosted Shiny Server, other static and proxy hosts, and JavaScript chart libraries and their sizes. [platform memo]
-  Answered: research first (2026-12-09) (Amelia [Unresearched hosting options]: "Research now"); a first pass was dispatched to an agent on 2026-12-09.
+  Answered: research first (2026-12-09) (Amelia [Unresearched hosting options]: "Research now"); first pass done 2026-12-09 ([note B](research/2026-12-09-b-cpo-hosting-lease-features.md)); its recommendation waits on Amelia, and its unsettled points are on `TODO.md`.
 - Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): R installed in the cloud session (Amelia, 2026-12-06: "Install r here"). v0 is plain sourced R files (the session's choice, not one Amelia stated).
 
 **Financing** [financing]
@@ -319,8 +323,7 @@ The research note named in brackets after a thread has the evidence.
   Settled 2026-12-09 (Amelia [Dealer markup]: "Help text only (Recommended)"): no field; help text explains the buy rate and dealer markup and advises comparing a dealer quote with a pre-approval.
   State caps on markup were not researched.
 - **Certified pre-owned.** Whether certified pre-owned stays "used" for rates by default (one credit union may discount CPO by 0.25%, unconfirmed).
-  Answered: research first (2026-12-09) (Amelia [CPO]: "See if you can confirm the cpo discount and if so offer as an option"); a first pass was dispatched on 2026-12-09.
-  Until then CPO stays "used" for rates.
+  Answered: research first (2026-12-09) (Amelia [CPO]: "See if you can confirm the cpo discount and if so offer as an option"); confirmed 2026-12-09 from Columbia Credit Union's page that Amelia saved (0.25% for a same-brand dealer CPO, down to a 5.24% floor; one lender), so per her answer it becomes an optional field, default 0 (build item on `TODO.md`); CPO stays "used" for rates.
 
 **Leasing** [leasing]
 
@@ -332,7 +335,7 @@ The research note named in brackets after a thread has the evidence.
 - **Used-car leases.** Used-car leases (0.26% of used purchases): hand entry only in v1, or left out.
   Settled 2026-12-09 (Amelia [Used lease]: "Allow, all by hand (Recommended)"): allowed through the same formula, with residual (in dollars or percent) and money factor entered by hand.
 - **Lease features not researched.** Whether any of these belong in the model: early termination charges, security deposits, open-end leases, lease transfers, gap coverage, excess wear charges, and a dealer marking up the money factor.
-  Answered: research first (2026-12-09) (Amelia [Lease extras]: "Research them first"); a first pass on early termination, security deposits, open-end leases, lease transfers and excess wear was dispatched on 2026-12-09.
+  Answered: research first (2026-12-09) (Amelia [Lease extras]: "Research them first"); a first pass on early termination, security deposits, open-end leases, lease transfers and excess wear was done 2026-12-09 (note B, section 3); the recommended order waits on Amelia (`TODO.md`).
   Gap coverage and money factor markup are not in that pass.
 - **Residuals and the depreciation curve.** How lessors' residual values relate to the depreciation curve (residuals are a lessor's forecast, may be wholesale, and may be propped up by manufacturer support). [leasing, depreciation]
   Settled 2026-12-09 (Amelia [Residual vs curve]: "Separate now, compare later (Recommended)"): the residual comes from the quote and drives the lease; the curve drives the buy side; a comparison of the buyout price with the curve's value comes later, in the sensitivity views.
@@ -342,9 +345,10 @@ The research note named in brackets after a thread has the evidence.
 - **Local rate refresh.** How often to refresh the local sales tax rates: quarterly from the Department of Revenue's rate file, or yearly by hand.
   Settled 2026-12-09 (Amelia [City rates]: "Why not quarterly?"; then [City rates (follow-up)]: "Quarterly, scripted (Recommended)"): refreshed quarterly by a script from the Department of Revenue's rate table, with the local rate editable.
 - **Lessor pays tax up front.** Whether to model leases where the lessor has elected to pay tax up front and build it into the price, or always assume tax on each payment.
-  Settled 2026-12-09 (Amelia [Lessor up-front tax]: "Add a switch (Recommended)"): a switch for a lease whose contract shows no sales tax on the payment, the lessor's tax being inside the cap cost the user enters; build dispatched 2026-12-09.
+  Settled 2026-12-09 (Amelia [Lessor up-front tax]: "Add a switch (Recommended)"): a switch for a lease whose contract shows no sales tax on the payment, the lessor's tax being inside the cap cost the user enters; built in the engine 2026-12-09 (`ne_lease_tax_rates()`, `lessor_paid_tax_up_front`), not yet offered in the trial app.
 - **Wheel taxes.** Include cities beyond Lincoln (Omaha's amount is not yet confirmed from a primary source), or leave it as a user input with a city default.
-  Settled 2026-12-09 (Amelia [Wheel tax]: "Input, Lincoln default (Recommended)"): a yearly input defaulting to Lincoln's $74; no table of other cities; build dispatched 2026-12-09.
+  Settled 2026-12-09 (Amelia [Wheel tax]: "Input, Lincoln default (Recommended)"): a yearly input defaulting to Lincoln's $74.
+  Then (Amelia, 2026-12-09: "find sources for as many of the biggest cities in nebraska as you can and then allow user to select or enter their own"): the trial app offers a city list (`ne_wheel_tax_cities`), none, or a typed amount, defaulting to Lincoln; only Lincoln's figure is confirmed.
 - **Tax paid in another state.** Whether credit for tax paid in another state matters.
   Settled 2026-12-09 (Amelia [Other-state tax credit]: "Help text only for now, might add model credit later"): help text only; a modelled credit may come later.
 - **Lease questions for the Department of Revenue.** Whether trading in an owned car reduces tax on a new lease, and whether a manufacturer-paid cap cost reduction is taxed.
@@ -367,9 +371,9 @@ The research note named in brackets after a thread has the evidence.
   Settled 2026-12-09 (Amelia [EV credit line]: "Remove it (Recommended)"): removed from the plan above.
 - **A car newer than the current model year.** How it is taxed after its second registration period: v0 applies 95% only in period 2 (60-3,187(6)) and the first-year fee through period 6 (60-3,190(9)), then the ordinary age tables by period number; whether the schedule should instead shift by one period was not read in the statutes.
   Raised by the 2026-12-06 code review.
-  Answered: research first (2026-12-09) (Amelia [Next-model-year car]: "Agent reads statutes (Recommended)"): an agent reads the full text of both subsections, fixes the code if needed, and adds fixtures for periods 3 and 7; dispatched 2026-12-09.
+  Answered: research first (2026-12-09) (Amelia [Next-model-year car]: "Agent reads statutes (Recommended)"): an agent reads the full text of both subsections, fixes the code if needed, and adds fixtures for periods 3 and 7; done 2026-12-09 (bb96c42): from period 3 the car uses age category k - 1, with fixtures for periods 3 and 7; that reading waits on Amelia (`TODO.md`).
 - **Disabled-veteran and salvage reductions.** Whether these reductions to the motor vehicle tax become inputs (LB650 widened the disabled-veteran exemption from 2026).
-  Settled 2026-12-09 (Amelia [Salvage / exemption]: "Both checkboxes (Recommended)"): a salvage-title checkbox (base tax reduced 25%, 60-3,187(8)) and an "exempt from motor vehicle tax and fee" checkbox, which covers the disabled-veteran exemption without asking about it; build dispatched 2026-12-09.
+  Settled 2026-12-09 (Amelia [Salvage / exemption]: "Both checkboxes (Recommended)"): a salvage-title checkbox (base tax reduced 25%, 60-3,187(8)) and an "exempt from motor vehicle tax and fee" checkbox, which covers the disabled-veteran exemption without asking about it; built 2026-12-09 in the engine (bb96c42) and the trial app (8a97b3c).
 
 **Depreciation** [depreciation]
 
@@ -378,7 +382,7 @@ The research note named in brackets after a thread has the evidence.
   Settled 2026-12-09 (Amelia [Late depreciation rate]: "Warn now, add later (Recommended)"): a warning past year 7 now; a late rate and break age are added later as optional inputs that leave existing calls unchanged.
 - Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): typical = BLS ages 1 to 5 fit (d1 0.230, d 0.125); slower (0.192, 0.096); faster (0.268, 0.154, judgement).
 - **Sedan and luxury defaults.** How to fill sedan and luxury segment defaults (no single-source percentage found).
-  Answered: research first (2026-12-09) (Amelia [Sedan/luxury]: "Research further"); a first pass was dispatched on 2026-12-09.
+  Answered: research first (2026-12-09) (Amelia [Sedan/luxury]: "Research further"); first pass done 2026-12-09 ([note C](research/2026-12-09-c-depreciation-mileage.md)); its recommendation waits on Amelia (`TODO.md`).
 - **Defaults refresh.** How often to refresh the defaults table (AAA publishes each September; iSeeCars data runs March to February).
   Settled 2026-12-09 (Amelia [Depreciation refresh]: "Yearly, each autumn (Recommended)"): once a year by hand after AAA's September release, each row carrying its source, data period and price basis.
 - **Nominal or inflation-adjusted.** Whether depreciation is shown in nominal or inflation-adjusted terms.
@@ -387,7 +391,7 @@ The research note named in brackets after a thread has the evidence.
 - **Segment defaults.** Segment defaults from AAA's 2025 nine categories (hybrid and EV separate) or its 2026 seven.
   Settled 2026-12-09, in part (Amelia [Segment depreciation defaults]: "I think Offer AAA, used cars. And curves as options. Args?"; then [Segments (follow-up)]: "All three as options (Recommended)"): the overall BLS band is the default, with AAA category and iSeeCars segment figures as options, each labelled with its basis and date.
   Open: which AAA year (2025's nine categories or 2026's seven).
-  AAA gives dollars a year with no category prices, so its figures become a rate only with an average price per category; whether AAA 2026 gives one is being researched (2026-12-09).
+  AAA gives dollars a year with no category prices, so its figures become a rate only with an average price per category; AAA 2026 gives none, only the weighted average MSRP (note C, section 5).
 - **Dealer versus private.** Whether to apply a dealer-versus-private price adjustment (Biglaiser and others, Pennsylvania 2007 to 2014: dealer prices up to about 30% above private at age 6) or leave it as a user input; and whether to research the trade-in gap further. [gap research]
   Settled 2026-12-09, first half (Amelia [Dealer vs private]: "Input, default 0 (Recommended)"): a user input defaulting to 0, tied to the seller type, with Biglaiser cited in help text as an order of magnitude.
   Open: whether to research the trade-in gap further; not covered by the answer.
@@ -395,9 +399,9 @@ The research note named in brackets after a thread has the evidence.
   Settled 2026-12-09 (Amelia [Refused pages]: "None for now"): no pages for Amelia to fetch at present.
   The mileage-baseline and Storchmann research below may list pages she could fetch; her answer there asks for that list.
 - **Asking-to-sale discount.** What number goes in the asking-to-sale haircut, if one is used (only unchecked snippets seen: about 7% for one Edmunds model, "15% or 20%" from Autotrader). [options review]
-  Answered: research first (2026-12-09) (Amelia [Asking-to-sale discount]: "Research it"); a first pass was dispatched on 2026-12-09.
+  Answered: research first (2026-12-09) (Amelia [Asking-to-sale discount]: "Research it"); first pass done 2026-12-09 ([note C](research/2026-12-09-c-depreciation-mileage.md)); its recommendation waits on Amelia (`TODO.md`).
 - **Storchmann and BEA.** Whether to research Storchmann (2004) and the BEA's auto depreciation profile further, for the late-years rate.
-  Answered: research first (2026-12-09) (Amelia [More papers (Storchmann, BEA)]: "Yes research it. Identify things you can't access that I might be able to fetch"); a first pass was dispatched on 2026-12-09.
+  Answered: research first (2026-12-09) (Amelia [More papers (Storchmann, BEA)]: "Yes research it. Identify things you can't access that I might be able to fetch"); first pass done 2026-12-09 ([note C](research/2026-12-09-c-depreciation-mileage.md)); its recommendation waits on Amelia (`TODO.md`).
 
 **Running costs** [running costs]
 
@@ -412,7 +416,7 @@ The research note named in brackets after a thread has the evidence.
 - **Tires.** Whether tires stay inside maintenance, as AAA counts them, or get their own line.
   Settled 2026-12-09 (Amelia [Tires]: "Inside maintenance (Recommended)"): inside maintenance, and the line's label says so.
 - Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): the CPI for motor vehicle maintenance and repair brings Argonne's 2019 dollars to today.
-  Filling the value: Amelia [CPI ratio], 2026-12-09: "Agent retries the API (Recommended)", once, stopping on any refusal.
+  Filling the value: Amelia [CPI ratio], 2026-12-09: "Agent retries the API (Recommended)", once, stopping on any refusal; the retry was refused, and the value was filled 2026-12-09 from the BLS page Amelia saved (`R/settings.R`).
 - **Public charging share.** The default share of EV charging done in public (no source; set from expected use). [options review]
   Settled 2026-12-09 (Amelia [Public charging share]: "Default 10% (Recommended)").
 
@@ -425,12 +429,12 @@ The research note named in brackets after a thread has the evidence.
 - Settled 2026-12-06 (Amelia, 2026-12-06: "Y 1-9"): linear in cents per mile around 15,000 miles a year.
 - **Mileage baseline.** The mileage adjustment is measured from AAA's 15,000 miles a year, but the typical depreciation band is the BLS fit, whose implied yearly mileage is not known; if BLS cars average nearer 12,000, a 12,000-mile driver's value bonus (about $754 over 3 years) is partly counted twice. [depreciation]
   Raised by the 2026-12-06 code review.
-  Answered: research first (2026-12-09) (Amelia [Mileage baseline]: "research including a check of the bls article (but also other sources). likely we'll make it switchable but provide user info on options based on the research"); a first pass was dispatched on 2026-12-09.
+  Answered: research first (2026-12-09) (Amelia [Mileage baseline]: "research including a check of the bls article (but also other sources). likely we'll make it switchable but provide user info on options based on the research"); first pass done 2026-12-09 ([note C](research/2026-12-09-c-depreciation-mileage.md)); its recommendation waits on Amelia (`TODO.md`).
 - **EPA cross-checks.** Whether the fixtures keep the EPA cross-checks, whose published figures are dated 2026-12-02.
   Settled 2026-12-09 (Amelia [EPA cross-checks]: "Keep, dated (Recommended)").
 - **Tests beyond the fixtures** (a to-do, not a decision).
-  Done as R tests in `tests/testthat/test-totals.R` (not as fixtures): a cash purchase with opportunity cost, 0% versus a rebate, per-mile and per-month totals, the underwater check, insurance and maintenance lines, the mileage adjustment, and lease signing tax with its switches.
-  Still to do: a one-year holding period, break-even miles (not built yet), wheel tax and one-time fees, and a Nebraska lease tax fixture once the Department of Revenue questions are settled.
+  Done as R tests in `tests/testthat/test-totals.R` (not as fixtures): a cash purchase with opportunity cost, 0% versus a rebate, per-mile and per-month totals, the underwater check, insurance and maintenance lines, the mileage adjustment, and lease signing tax with its switches, and (2026-12-09) a one-year holding period.
+  Still to do: break-even miles (not built yet), wheel tax and one-time fees, and a Nebraska lease tax fixture once the Department of Revenue questions are settled.
 
 Each research note's "Unverified" section lists claims still to check, each with the check that would settle it; those are research to-dos, not decisions.
 

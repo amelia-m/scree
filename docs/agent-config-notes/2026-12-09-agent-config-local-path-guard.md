@@ -54,7 +54,7 @@ The global rule on infrastructure identifiers already lists "the full local path
 
 ## Open points for Amelia
 
-1. Scope: every repository she owns, or only public ones? Work repositories (NSWERS, NEAR and others) have their own rules and may need their own variant.
+1. Scope: every repository she owns, or only public ones? Work repositories have their own rules and may need their own variant.
 2. Repositories contributed to by fork: the hook could run locally (through `.git/hooks`, never committed); the CI step should not be added there, since upstream never asked for it.
 3. Whether the CI step also scans the whole history once (to find any older leak), or only changed lines from now on.
 4. Where the patterns live: in agent-config only, or with a per-repository addition file.

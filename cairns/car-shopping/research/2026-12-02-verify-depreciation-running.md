@@ -4,6 +4,7 @@ Follow-up to `cairns/car-shopping/research/2026-12-01-depreciation.md` and `cair
 Done 2026-12-02 by a Claude Code agent (Claude Opus 5.5).
 All sources accessed 2026-12-02 unless stated.
 Raw downloads are in `_scratch/followups/verify-depreciation-running-downloads/`; the scripts that read them and re-checked the notes' arithmetic are in `_scratch/followups/verify-depreciation-running-scripts/`.
+The downloads and scripts named here stayed in the session's scratch folder and were not committed, so they are not in this repository.
 Quotations below are from raw text (curl plus pdftotext, or HTML with tags stripped), not from WebFetch summaries; WebFetch was not used.
 
 ## Summary

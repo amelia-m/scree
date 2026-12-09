@@ -3,6 +3,7 @@
 Follow-up research for `cairns/car-shopping/README.md`, done 2026-12-02 by a Claude Code research agent (Claude Opus 5.5) under task contract v1.0, part D.
 All pages were accessed 2026-12-02 unless a line says otherwise.
 Raw downloads are in `_scratch/followups/gap-research-downloads/`; the scripts that summarised them and checked the arithmetic are in `_scratch/followups/gap-scripts/`.
+The downloads and scripts named here stayed in the session's scratch folder and were not committed, so they are not in this repository.
 
 ## Summary
 

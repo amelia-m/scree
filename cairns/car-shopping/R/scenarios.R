@@ -10,6 +10,12 @@ loan_rate_scenarios <- function(
   tiers = experian_tiers
 ) {
   car <- match.arg(car)
+  if (length(tier) != 1) {
+    stop(sprintf(
+      "loan_rate_scenarios: give one tier at a time, not %d",
+      length(tier)
+    ))
+  }
   i <- match(tier, tiers$tier)
   if (is.na(i)) {
     stop(sprintf(

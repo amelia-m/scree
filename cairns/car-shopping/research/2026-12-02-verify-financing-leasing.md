@@ -6,6 +6,7 @@ Targets: the "Unverified" sections of `cairns/car-shopping/research/2026-12-01-f
 All sources accessed 2026-12-02 unless stated.
 Every quoted figure or wording below was read from a raw download (curl, then `pdftotext -layout` or a small HTML-to-text script), not from a WebFetch summary; WebFetch was not used.
 Raw downloads, their text conversions and the fetch log (`fetchlog.txt`, with HTTP status and UTC time) are in `_scratch/followups/verify-financing-leasing/downloads/`; scripts are in `_scratch/followups/verify-financing-leasing/scripts/`.
+The downloads and scripts named here stayed in the session's scratch folder and were not committed, so they are not in this repository.
 Search-result text that I did not open is labelled "snippet only, not opened".
 
 ## Summary

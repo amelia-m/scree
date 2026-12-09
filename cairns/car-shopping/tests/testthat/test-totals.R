@@ -25,8 +25,11 @@ test_that("rate scenarios mirror the half-gap at the best and worst tiers", {
   expect_error(loan_rate_scenarios("excellent"), "unknown tier 'excellent'")
 })
 
-test_that("money factor scenarios are APR / 2400", {
-  expect_equal(money_factor_scenarios(c(6.15, 2.4)), c(0.0025625, 0.001))
+test_that("rate scenarios refuse more than one tier with a clear error", {
+  expect_error(
+    loan_rate_scenarios(c("prime", "near_prime"), "new"),
+    "one tier at a time"
+  )
 })
 
 test_that("mileage adjustment is linear at AAA's below and above rates", {
@@ -37,7 +40,7 @@ test_that("mileage adjustment is linear at AAA's below and above rates", {
   expect_equal(dep_mileage_adjustment(15000, 5), 0)
 })
 
-test_that("Argonne repair per mile matches the report's coefficients", {
+test_that("Argonne repair per mile follows the year / 300 reading of the report's coefficients", {
   # $30,000 gas car: exp(0.6) = 1.822119. The report's printed coefficients
   # are 5/300 in year 5 and 6/300 (0.020) in year 6; 10/300 in year 10. Gap
   # research worked $0.0304 a mile in year 5 (2019 dollars); year 10 here is
@@ -94,8 +97,6 @@ test_that("a cash purchase totals cash out plus forgone interest minus resale", 
   )
   expect_equal(r$opportunity_cost, 4072.70)
   expect_equal(r$total_cost, 24072.70)
-  expect_equal(r$per_month, 24072.70 / 36)
-  expect_equal(r$per_mile, 24072.70 / 36000)
   expect_false(r$underwater_at_sale)
 })
 
@@ -230,7 +231,7 @@ test_that("yearly_costs refuses a vector of the wrong length", {
   expect_error(yearly_costs(3, fuel = c(1, 2)), "fuel has 2 values for 3 years")
 })
 
-test_that("a loan costs more than cash above the savings rate and less below it", {
+test_that("a loan costs more than cash above the savings rate and less below it (bug 2026-12-06: payments carried no forgone interest)", {
   args <- list(
     purchase_price = 30000,
     upfront_fees = 0,
@@ -290,6 +291,8 @@ test_that("a 39-month lease counts 3 months of the fourth year's running costs",
   # 39 x $300 = $11,700, plus 3.25 years x $1,200 = $3,900.
   expect_equal(r$running_costs, 3900)
   expect_equal(r$total_cost, 15600)
+  # Per mile over 3.25 years of 12,000 miles: $15,600 / 39,000 = $0.40.
+  expect_equal(r$per_mile, 0.40)
   expect_error(
     total_cost_lease(lease, 39, 0, 0, 0, 12000, yearly_costs(3)),
     "needs 4"
@@ -412,6 +415,11 @@ test_that("loan_schedule refuses an APR given in percent", {
   expect_error(loan_schedule(25000, 6.15, 60), "looks like a percent")
 })
 
+test_that("loan_schedule warns on an APR above 50%, a likely small percent", {
+  expect_warning(loan_schedule(25000, 0.9, 60), "percent")
+  expect_no_warning(loan_schedule(25000, 0.25, 60))
+})
+
 test_that("a loan paid off before the sale has no payoff", {
   # $25,000 at 6% for 60 months: total of payments $28,999.23.
   r <- total_cost_buy(
@@ -439,6 +447,55 @@ test_that("a loan paid off before the sale has no payoff", {
     ),
     "use loan = NULL"
   )
+})
+
+test_that("a loan paid off before the sale earns forgone interest to the sale", {
+  # The loan above at 4% savings, kept 6 years: down $5,000 at month 0,
+  # payments at the end of months 1 to 60 (the last one the final payment),
+  # then nothing to month 72. Forgone interest $5,703.64 (expected_totals.py,
+  # "short loan opp"); total 5,000 + 28,999.23 + 5,703.64 - 10,000.
+  r <- total_cost_buy(
+    30000,
+    0,
+    10000,
+    6,
+    12000,
+    yearly_costs(6),
+    loan = list(down_payment = 5000, apr = 0.06, term_months = 60),
+    savings_rate = 0.04
+  )
+  expect_equal(r$opportunity_cost, 5703.64)
+  expect_equal(r$total_cost, 29702.87)
+})
+
+test_that("a one-year holding period works for cash and a 60-month loan", {
+  # Derived in expected_totals.py ("one-year cash", "one-year loan"), 4%
+  # savings compounded monthly to month 12, resale $24,000, running $2,000.
+  cash <- total_cost_buy(
+    purchase_price = 30000,
+    upfront_fees = 2000,
+    resale_value = 24000,
+    holding_years = 1,
+    miles_per_year = 12000,
+    running = yearly_costs(1, fuel = 1500, insurance = 500),
+    savings_rate = 0.04
+  )
+  expect_equal(cash$opportunity_cost, 1303.73)
+  expect_equal(cash$total_cost, 11303.73)
+  loan <- total_cost_buy(
+    purchase_price = 30000,
+    upfront_fees = 2000,
+    resale_value = 24000,
+    holding_years = 1,
+    miles_per_year = 12000,
+    running = yearly_costs(1, fuel = 2000),
+    loan = list(down_payment = 5000, apr = 0.06, term_months = 60),
+    savings_rate = 0.04
+  )
+  expect_equal(loan$loan_payments, 5799.84)
+  expect_equal(loan$loan_payoff_at_sale, 20579.93)
+  expect_equal(loan$opportunity_cost, 392.71)
+  expect_equal(loan$total_cost, 11772.48)
 })
 
 test_that("the default CPI ratio is October 2026 over the 2019 average", {

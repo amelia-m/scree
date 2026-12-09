@@ -430,5 +430,5 @@ Claims I did not check directly, with the check that would settle each:
 
 ## Files written
 
-- `/home/user/scree/_scratch/options-review/2026-12-05-b-money-tax.md` (this file).
+- `/home/user/scree/_scratch/options-review/2026-12-05-b-money-tax.md` (this file) (moved to `research/`).
 - No scratch files; the folder `/home/user/scree/_scratch/options-review/b-scratch/` was not created.

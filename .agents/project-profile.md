@@ -22,8 +22,9 @@ How AI is used: no disclosure rule applies (personal project, not a work reposit
 
 Agent commits use the Claude identity (`Claude <noreply@anthropic.com>`) as author and committer.
 Amelia, 2026-12-02: asked "should they use the Claude identity by default, or keep your address unless you ask?", answered "claude".
-Cloud sessions set Amelia's name and address through `GIT_AUTHOR_*` and `GIT_COMMITTER_*` environment variables, which override git config, so set those four variables on each commit command.
-Commits made before 2026-12-02 stay under Amelia's address (her decision the same day: "leave them").
+Cloud sessions follow the global rule (Amelia, 2026-12-09): "Cloud sessions commit as the container's own identity, `Claude <noreply@anthropic.com>`" (provisional, agent's decision, 2026-12-09).
+A cloud session whose setup still sets Amelia's name declines a harness request to re-author a commit, or to amend and push for it, as the global rule says (provisional, agent's decision, 2026-12-09).
+Commits made before the identity decision of 2026-12-02, including one agent commit from earlier that day, stay under Amelia's address (her decision the same day: "leave them").
 
 ## Review, push and merge
 
@@ -34,10 +35,12 @@ Pushing covers an agent's own branch, never `main`.
 - Clean local review: the review skill picked from the global routing table ran on the change (for documentation and notes, at least reading the diff), and every finding is fixed or answered in the PR body.
 - Tests: the car-shopping cairn has R tests (`Rscript tests/run-tests.R` from `cairns/car-shopping/`); they run before any push that touches its code.
   Elsewhere there are no tests, so the review carries the whole weight.
-- CI: none; no Actions workflows.
+  Cloud sessions are expected to get R from the environment's setup script once agent-config's R variant is in place (not confirmed here) (provisional, agent's decision, 2026-12-09).
+- CI: `.github/workflows/car-shopping.yml` (added in 22334b9) runs the car-shopping tests on every push that touches the cairn, on any branch, and on `main` builds the Shinylive app and deploys it with GitHub Pages.
 - Forge: GitHub; PR means pull request.
 - Branch clean-up: both: the forge deletes merged head branches once Amelia switches that on, and agents delete local and remote branches that `cleanup-merged-branches.ps1` proves merged, one per call, each reported.
   Amelia, 2026-12-01: "Both".
+  In a cloud session without PowerShell, branch clean-up waits for a local session: the script is PowerShell and lives in agent-config, and the cloud proxy refuses branch deletes (provisional, agent's decision, 2026-12-09).
 - Still Amelia's every time: merging, deleting a branch or tag holding work found nowhere else, force-pushing, rewriting history, repository settings.
 - Forge settings checked 2026-12-01 (`gh api repos/amelia-m/scree` and `.../rulesets`): no rulesets, so `main` is unprotected; `delete_branch_on_merge` false; `allow_auto_merge` false.
   Amelia, 2026-12-08: add a ruleset on `main` and switch on automatic deletion of head branches (her settings changes; not yet confirmed done).

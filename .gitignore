@@ -6,9 +6,10 @@ cairns/phd-skydiver-woman/data/acs2024_pums_prof_doct_25plus.csv
 # R and Python session leftovers
 .RData
 .Rhistory
+.Rproj.user/
 __pycache__/
 
-# Quarto output
+# Quarto and Shinylive build output
 _freeze/
 _site/
 .quarto/
