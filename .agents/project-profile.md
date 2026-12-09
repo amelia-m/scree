@@ -1,13 +1,22 @@
 # Project profile: Scree
 
+Personal side-projects repository, public on GitHub: a push publishes.
 Rules and facts for agents working in this repository.
-See also `docs/HANDOFF.md` for decisions and context.
+Project context and conventions are in `docs/HANDOFF.md`; open threads are in `TODO.md`.
+
+## Where this file lives
+
+Committed, so cloud sessions get it (Amelia, 2026-12-05: "Commit the profile").
+This replaces her 2026-12-01 decision to keep it local ("Keep local"), when it was listed in `.git/info/exclude`.
+Merged on 2026-12-09 from the committed copy and the local copy she pasted into a cloud session.
+Nothing private goes in it: the repository is public.
 
 ## AI attribution
 
 Commits carry a `Co-Authored-By:` trailer naming the model that wrote them, taken from the harness at the time of the commit.
-Amelia, 2026-12-01: asked "should Scree commits carry a line crediting Claude?", answered "y".
-Pull request footers follow the same decision.
+Pull request descriptions end with the Claude Code footer naming the drafting model.
+Amelia, 2026-12-01: "Yes, trailer + footer" (and, asked whether Scree commits should credit Claude, "y").
+How AI is used: no disclosure rule applies (personal project, not a work repository).
 
 ## Commit identity
 
@@ -16,9 +25,29 @@ Amelia, 2026-12-02: asked "should they use the Claude identity by default, or ke
 Cloud sessions set Amelia's name and address through `GIT_AUTHOR_*` and `GIT_COMMITTER_*` environment variables, which override git config, so set those four variables on each commit command.
 Commits made before 2026-12-02 stay under Amelia's address (her decision the same day: "leave them").
 
-## Pushing
+## Review, push and merge
 
-Delegated.
-Amelia, 2026-12-02: "on this project you can push without checking with me".
-Per the global rules, a push still follows a clean local review of what is being pushed (for documentation and notes, at least reading the diff; for code, the review skill that fits).
-This covers pushing only: force-pushing, rewriting history, deleting unmerged branches or tags, and merging still need her yes each time.
+Agents push their own branch after a clean local review; every merge waits for Amelia.
+Amelia, 2026-12-01: "2. Push after review"; 2026-12-02: "on this project you can push without checking with me".
+Pushing covers an agent's own branch, never `main`.
+
+- Clean local review: the review skill picked from the global routing table ran on the change (for documentation and notes, at least reading the diff), and every finding is fixed or answered in the PR body.
+- Tests: the car-shopping cairn has R tests (`Rscript tests/run-tests.R` from `cairns/car-shopping/`); they run before any push that touches its code.
+  Elsewhere there are no tests, so the review carries the whole weight.
+- CI: none; no Actions workflows.
+- Forge: GitHub; PR means pull request.
+- Branch clean-up: both: the forge deletes merged head branches once Amelia switches that on, and agents delete local and remote branches that `cleanup-merged-branches.ps1` proves merged, one per call, each reported.
+  Amelia, 2026-12-01: "Both".
+- Still Amelia's every time: merging, deleting a branch or tag holding work found nowhere else, force-pushing, rewriting history, repository settings.
+- Forge settings checked 2026-12-01 (`gh api repos/amelia-m/scree` and `.../rulesets`): no rulesets, so `main` is unprotected; `delete_branch_on_merge` false; `allow_auto_merge` false.
+  Amelia, 2026-12-08: add a ruleset on `main` and switch on automatic deletion of head branches (her settings changes; not yet confirmed done).
+
+## Zotero
+
+Collection: My Library > scree.
+Amelia, 2026-12-01: "my library/scree".
+Standing permission: agents save new public items here and attach their files without asking.
+Amelia, 2026-12-01, asked "May agents save to the Zotero collection without asking each time?": "y".
+Her library syncs to zotero.org, so each save is an upload; report each one.
+Scope: public documents only.
+Editing or deleting items, or saving elsewhere, still asks.

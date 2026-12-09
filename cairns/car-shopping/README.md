@@ -3,7 +3,7 @@ title: Car shopping cost comparer
 stage: cairn
 kind: gear
 started: 2026-12-01
-updated: 2026-12-06
+updated: 2026-12-09
 status: v0 cost engine in R with totals and comparisons, 2026-12-06; no interface yet.
 next: Fill the CPI ratio, add break-even miles, then decide delivery (Shinylive checks) and build the v1 interface.
 tags: [cars, personal-finance, loans, leasing, depreciation, calculator]
@@ -227,6 +227,7 @@ The code is formatted with Air (0.13.0, 2026-12-06); `air format --check .` from
 ## Open threads
 
 Each is Amelia's decision unless it says otherwise.
+Amelia answered every remaining thread on 2026-12-06 to 2026-12-09 ([answers](research/2026-12-09-open-questions-answers.md)); the threads below stay listed until each follow-up in `TODO.md` is done.
 The research note named in brackets has the evidence.
 
 **Platform and accounts**
