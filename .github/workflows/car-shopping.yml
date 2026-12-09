@@ -19,7 +19,8 @@ permissions:
 
 concurrency:
   group: car-shopping-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel a Pages deploy partway; other branches only run tests.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   test:

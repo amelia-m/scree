@@ -126,8 +126,10 @@ ne_fee_age_category <- function(registration_year_index, newer = FALSE) {
 # exempt_from_tax_and_fee: a car exempt under 60-3,185 (one car of a qualifying
 # disabled veteran, for example) pays no motor vehicle tax, and 60-3,190(1)
 # exempts it from the fee too. The registration fee, fund fees, alternative
-# fuel fee and wheel tax are still charged (assumption: neither statute
-# exempts them for a disabled veteran).
+# fuel fee and wheel tax are still charged: "The exemption only applies to the
+# Motor Vehicle Tax and Motor Vehicle Fee. All other taxes and fees (e.g. plate
+# fee, sales tax, wheel tax, etc.) still need to be paid." (Nebraska Department
+# of Veterans' Affairs, veterans.nebraska.gov/vehicletax, read 2026-12-09).
 # wheel_tax: yearly city wheel tax in dollars (ne_wheel_tax_lincoln for
 # Lincoln); added to the total as is.
 ne_yearly_registration <- function(
@@ -150,7 +152,9 @@ ne_yearly_registration <- function(
     length(wheel_tax) == 1,
     wheel_tax >= 0,
     is.logical(salvage_title),
-    is.logical(exempt_from_tax_and_fee)
+    length(salvage_title) == 1,
+    is.logical(exempt_from_tax_and_fee),
+    length(exempt_from_tax_and_fee) == 1
   )
   newer <- isTRUE(newer_than_current_model_year)
   base <- ne_base_tax(msrp_when_new)
