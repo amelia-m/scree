@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhD Skydiver Women</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday, a curious rabbit hole told with a jumper's sense of fun
+   IDEA a jump log and altimeter: the population falls from exit altitude to one small landing
+   PICTURE an altitude tape where 262 million adults drop, stop by stop, to a few dozen canopies
+   COLOUR sky blue field, white panels, canopy coral for the women who land; night sky in dark mode
+   TYPE Barlow Condensed (drop zone signage) + Barlow
+   LAYOUT laptop: altitude picture left, finding and controls right; phone: title, picture, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08131f);--ink:light-dark(#0d1b2b,#e8f0f8);--mute:light-dark(#4a5b6e,#9fb3c8);--sky:light-dark(#1872c9,#0e2540);--skyt:light-dark(#ffffff,#e8f0f8);--sky1:light-dark(#2a86dd,#10294a);--sky2:light-dark(#cfe8ff,#1c4572);--panel:light-dark(#f1f7fd,#0f1f33);--line:light-dark(#d4e2ef,#22384f);--can:#ff5a36;--can2:light-dark(#ffd9cf,#8a4a3c);--grass:light-dark(#3f7f33,#2f5f2a);--bar:light-dark(#2a86dd,#4f8fd0);--cite:light-dark(#c2410c,#ff7a5c)}
+:root.light{--sky:#1565b4}
+:root{color-scheme:dark}
+:root.light{color-scheme:light}
+.mode{align-self:flex-end;font:500 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid color-mix(in srgb,var(--skyt) 55%,transparent);background:transparent;color:var(--skyt);cursor:pointer}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);font-weight:600;text-wrap:balance;margin-bottom:10px}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--sky);color:var(--skyt)}
+.first{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:stretch}
+.fig{position:relative;min-height:480px;border-radius:14px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2))}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Barlow,sans-serif;fill:var(--ink)}
+.side{display:flex;flex-direction:column;gap:18px}
+.big{font-size:clamp(64px,9vw,104px);font-weight:700;color:#fff}
+:root:not(.light) .big{color:var(--can)}
+.lede{font-size:18px}
+.est{font-size:15px;border:2px solid color-mix(in srgb,var(--skyt) 55%,transparent);border-radius:10px;padding:10px 12px;margin:4px 0 0}
+.facts{display:grid;gap:10px}
+.fact{background:color-mix(in srgb,var(--skyt) 12%,transparent);border-radius:10px;padding:10px 12px}
+.fact b{display:block;font:600 26px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.fact span{font-size:14px}
+.ctl{display:grid;gap:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg>span{width:5.5em;font-size:14px}
+.seg button{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid color-mix(in srgb,var(--skyt) 55%,transparent);background:transparent;color:var(--skyt);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--skyt);color:var(--sky);border-color:var(--skyt)}
+:root:not(.light) .seg button[aria-pressed=true]{background:var(--can);color:#fff;border-color:var(--can)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--can);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:start}
+.grid{display:flex;flex-wrap:wrap;gap:4px;padding:16px;background:var(--panel);border-radius:14px}
+.grid svg{width:26px;height:26px;color:var(--can)}
+.grid svg.out{color:var(--can2)}
+.note{font-size:14px;color:var(--mute)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 7em;gap:12px;align-items:center}
+.row .lab{font-size:15px}
+.row .val{font-size:15px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{position:relative;height:26px}
+.track .ax{position:absolute;left:0;right:0;top:12px;height:2px;background:var(--line)}
+.wh{position:absolute;top:11px;height:4px;background:var(--mute);opacity:.6;border-radius:2px}
+.bd{position:absolute;top:5px;height:16px;background:var(--bar);border-radius:8px}
+.row.on .bd{background:var(--can)}
+.row.on .lab{font-weight:600}
+.ticks{position:relative;height:20px;font-size:13px;color:var(--mute)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.hb{height:22px;border-radius:4px;background:var(--bar)}
+.hb.c{background:var(--can)}
+.stack{display:flex;height:34px;border-radius:6px;overflow:hidden}
+.stack div{display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:600;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:8px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.slider{display:grid;gap:8px;background:var(--panel);border-radius:14px;padding:18px}
+input[type=range]{width:100%;height:44px;accent-color:var(--can)}
+.out{font:600 40px/1 "Barlow Condensed",sans-serif;color:var(--can)}
+.vs{display:grid;gap:12px}
+.alt{background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+a{color:inherit}
+c a{font-size:12px;vertical-align:super;line-height:0;text-decoration:none;font-weight:600;color:var(--cite);padding:0 1px}
+:root.light #alt text{opacity:1}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.slider{background:var(--bg)}
+.ends{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
+.ends span{white-space:nowrap}
+@media(max-width:860px){.first{display:flex;flex-direction:column}.side{display:contents}.mode{order:0}.first h1{order:1}.fig{order:2}.side>div,.side>.ctl{order:3}}
+@media(max-width:600px){.ticks{font-size:12px}}
+@media(max-width:420px){.seg>span{width:100%}.seg button{padding:0 12px;font-size:15px}}
+.refs{padding-left:2em;display:grid;gap:10px;max-width:90ch}
+.refs li{scroll-margin-top:24px}
+.refs li:target{background:var(--can2);border-radius:6px}
+.refs a{overflow-wrap:anywhere}
+.refs .st{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.first,.two{grid-template-columns:minmax(0,1fr)}.fig{min-height:420px}}
+@media(max-width:600px){.row{grid-template-columns:6.5em minmax(0,1fr) 5.2em;gap:8px}.row .lab,.row .val{font-size:13px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:no-preference){.drop{animation:fall 1.6s ease-out both}@keyframes fall{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cn" viewBox="0 0 24 24"><path d="M2 9Q12-1 22 9Q17 7 12 9Q7 7 2 9Z" fill="currentColor"/><path d="M2.5 9L12 19M21.5 9L12 19M12 9V19" stroke="currentColor" stroke-width="1" fill="none" opacity=".7"/><circle cx="12" cy="20.5" r="2" fill="currentColor"/></symbol></svg>
+
+<header class="band hero">
+ <div class="wrap first">
+  <div class="fig" id="altfig" role="img" aria-label="Altitude tape: the population narrows from all adults to licensed skydivers, to women, to women with the chosen degree"><svg id="alt"></svg></div>
+  <div class="side">
+   <button class="mode" id="mode" type="button">Light mode</button>
+   <h1>How many women hold a PhD and a skydiving license?</h1>
+   <div><div class="big" id="hnum">~64</div><p class="lede" id="hline">women in the US, give or take: the plausible band runs from 58 to 70.</p><p class="est"><b>Estimates, not counts.</b> No survey records degree, sex and skydiving license together, so every number here is built from rates that each carry uncertainty, and is rounded. <a href="#references">Sources and references</a></p></div>
+   <div class="facts" id="facts"></div>
+   <div class="ctl">
+    <div class="seg" role="group" aria-label="Where"><span>Where</span><button id="g-us" data-k="geo" data-v="us">US</button><button id="g-world" data-k="geo" data-v="world">World</button></div>
+    <div class="seg" role="group" aria-label="License"><span>License</span><button id="l-active" data-k="lic" data-v="active">Active now</button><button id="l-ever" data-k="lic" data-v="ever">Ever licensed</button></div>
+    <div class="seg" role="group" aria-label="Degree"><span>Degree</span><button id="d-phd" data-k="deg" data-v="phd">PhD</button><button id="d-any" data-k="deg" data-v="any">Any doctorate</button></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2 id="gh">Every canopy is one woman, by estimate</h2>
+   <p id="gp"></p>
+   <p class="note">Solid canopies are the low end of the plausible band; pale ones fill it up to the high end. "Any doctorate" adds MD, JD, DDS, DVM, PharmD and similar professional degrees to PhDs, EdDs and other research doctorates.</p>
+  </div>
+  <div class="grid drop" id="grid" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Every version of the question is estimated at between dozens and a few thousand</h2>
+  <p>Thick bars are the plausible band (survey response ratio 1.2 to 1.5); thin whiskers are the full scenario range (0.67 to 2.0). The scale is logarithmic. The row you picked above is coral.</p>
+  <div class="rows" id="range"></div>
+  <div class="row" style="margin-top:4px"><span></span><div class="ticks" id="ticks"></div><span></span></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>Multiplying the three rates overstates the answer about four and a half times</h2>
+   <p>Treat the traits as independent and you get about <b id="naive">286</b> US women: about 2% of adults 25 and over hold a doctorate<c data-r="cps"></c>, about 0.011% of adults hold an active skydiving license (the model's 28,000 of 262 million), and 51% are women. But the traits travel together, and not in the same direction.</p>
+   <p>Women are only about 14% of USPA members, far below 51%<c data-r="uspa23"></c>; the model assumes the same share among licensed US jumpers. Skydivers, on the other hand, hold graduate degrees more often than other adults<c data-r="uspa23"></c><c data-r="census22"></c>. And only about 60% of the women the Census counts as having a doctorate are likely PhDs<c data-r="acs"></c>.</p>
+  </div>
+  <div class="vs" id="vs"></div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap two">
+  <div>
+   <h2>Women thin out at every step toward the sky</h2>
+   <p>Half of tandem passengers are women<c data-r="searls"></c><c data-r="oneil"></c>. Among USPA members it is about one in seven<c data-r="uspa23"></c>, and fewer still teach<c data-r="oneil"></c>. USPA was 9.5% women in 1974, so the share has crept up slowly<c data-r="then"></c>.</p>
+   <p class="note">The student share (10 to 12%) is an advocacy figure with no source behind it<c data-r="oneil"></c>. Instructor shares are from 2018; USPA members from 2023 membership records, which include students.</p>
+  </div>
+  <div class="rows" id="pipe"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>Only about 60% of women with a Census doctorate are PhDs</h2>
+   <p>The Census "doctorate" box is self-reported. Many people who tick it hold a professional degree or a practice doctorate. Sorting 2024 ACS microdata by occupation shows which<c data-r="acs"></c>: lawyers and physicians who reported a doctorate, health practitioners with practice doctorates, and education, psychology and clergy jobs where a PhD and an EdD, PsyD or DMin look alike.</p>
+   <p>An early assumption of 75 to 80% was wrong, and correcting it lowered the US PhD estimates.</p>
+  </div>
+  <div>
+   <h3 style="font-size:22px;margin-bottom:8px">Employed doctorate holders by occupation group</h3>
+   <p class="note" style="margin-bottom:6px">Women</p><div class="stack" id="sw"></div>
+   <p class="note" style="margin:14px 0 6px">Men</p><div class="stack" id="sm"></div>
+   <div class="key" id="skey"></div>
+   <p class="note" style="margin-top:12px">Result: PhD share of the category is about 60% for women (54 to 65%) and 71% for men (66 to 75%).</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap two">
+  <div>
+   <h2>How much more educated are skydivers?</h2>
+   <p>In USPA's 2023 member survey, 26% held a graduate degree<c data-r="uspa23"></c>, against about 14% of US adults 25 and over<c data-r="census22"></c>. Survey answers lean toward people who like answering surveys, so the model asks how much more often graduate-degree holders respond, then corrects for it.</p>
+   <p>A ratio of 1.2 to 1.5 is the plausible band. A ratio of 3 was dropped: it would make skydivers less educated than everyone else, which fits neither the cost of the sport nor USPA's 66% college-degree figure<c data-r="media"></c>.</p>
+  </div>
+  <div class="slider">
+   <label for="k">Graduate-degree holders answer the survey <b id="kv">1.35</b> times as often as others</label>
+   <input id="k" type="range" min="0.67" max="2" step="0.01" value="1.35">
+   <div class="ends"><span>0.67: answer less</span><span>2.0: answer far more</span></div>
+   <div><span class="out" id="kc">~64</span> <span id="kcl">US women with a PhD and an active license</span></div>
+   <p class="note" id="kd" style="margin:0"></p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>How the estimate is built</h2>
+  <p>Count = licensed skydivers x share who are women x doctorate rate among licensed women. US license counts come from USPA membership and license numbers<c data-r="busw"></c><c data-r="media"></c><c data-r="a100k"></c>; world counts add up national federations<c data-r="fai23"></c><c data-r="fai24"></c><c data-r="dfv"></c><c data-r="insee"></c><c data-r="bsacc"></c><c data-r="apf"></c>. Women's share outside the US comes from federation figures for the UK, Canada, Australia and France and a Swedish survey<c data-r="bsmag"></c><c data-r="cspa"></c><c data-r="apf"></c><c data-r="insee"></c><c data-r="ts"></c>.</p>
+  <p>The doctorate rate among licensed women is the base rate for US women 25 and over (PhD about 1.1%, any doctorate about 3.5%)<c data-r="acs"></c><c data-r="cps"></c> times the skydiver education boost. World rates scale the US rate by 0.9 for PhDs and 0.8 for any doctorate, since professional doctorates are mostly a US category. "Ever licensed" counts living people who ever earned a license, lapsed members included.</p>
+  <details>
+   <summary>All scenario estimates</summary>
+   <div class="scroll"><table id="tbl"></table></div>
+  </details>
+ </div>
+</section>
+
+<section class="band alt" id="references">
+ <div class="wrap">
+  <h2>References</h2>
+  <p>Every source the research used, cited ones first in the order they appear above. Each title links to the source. The status after each entry says when the figure was last checked against the source: most were re-checked on 2026-12-03; some sites block automated checks and still need a check in a browser; a few links have since died. This page is a first-pass estimate from a Scree rabbit hole, not peer reviewed.</p>
+  <ol class="refs" id="reflist"></ol>
+  <details><summary>Also consulted, not cited above (<span id="n2"></span> sources)</summary>
+  <ul class="refs" id="reflist2"></ul></details>
+ </div>
+</section>
+
+<script>
+{
+const IN={adults:{us:262e6,world:5.7e9},lic:{us:{active:28000,ever:85000},world:{active:105000,ever:300000}},w:{us:{active:.14,ever:.12},world:{active:.15,ever:.14}},base:{phd:.011,any:.035},scale:{us:{phd:1,any:1},world:{phd:.9,any:.8}},q:.26,gen:.14};
+const st={geo:'us',lic:'active',deg:'phd',k:1.35};
+const boost=k=>(IN.q/(IN.q+k*(1-IN.q)))/IN.gen;
+const women=(g,l)=>Math.round(IN.lic[g][l]*IN.w[g][l]);
+const count=(g,l,d,k)=>women(g,l)*IN.base[d]*boost(k)*IN.scale[g][d];
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const nice=n=>n>=1e9?(n/1e9).toFixed(1)+' billion':n>=1e6?Math.round(n/1e6)+' million':fmt(n);
+const words={us:'in the US',world:'worldwide',active:'an active skydiving license',ever:'a skydiving license, now or in the past',phd:'a PhD',any:'a doctorate of any kind'};
+const $=id=>document.getElementById(id);
+
+const alt=$('alt');
+const drawAlt=()=>{
+ const W=alt.clientWidth,H=alt.clientHeight,g=st.geo,l=st.lic,d=st.deg;
+ const c=count(g,l,d,st.k),wm=women(g,l),L=IN.lic[g][l],A=IN.adults[g];
+ const stops=[[A,(g=='us'?'US':'World')+' adults','everyone 18 and over'],[L,l=='active'?'hold an active license':'ever held a license',(l=='active'?'est., 1 in '+fmt(A/L)+' adults':'est., living, lapsed included')],[wm,'are women','est., '+Math.round(IN.w[g][l]*100)+'% of license holders'],[c,'also hold '+(d=='phd'?'a PhD':'a doctorate'),(st.k<1.2||st.k>1.5?'outside plausible band ':'estimate, ')+fmt(count(g,l,d,1.5))+' to '+fmt(count(g,l,d,1.2))+' plausible']];
+ const top=54,bot=H-62,lo=1.4,hi=Math.log10(A)+.25;
+ const y=v=>top+(hi-Math.log10(v))/(hi-lo)*(bot-top);
+ const x0=W<520?58:76,lx=x0+26;
+ let s='';
+ const dots=stops.map(r=>y(r[0])),gap=W<420?42:46,ly=[];
+ dots.forEach((d0,i)=>ly.push(i?Math.max(d0,ly[i-1]+gap):d0)); for(let e=2;e<=Math.floor(hi);e++){const yy=y(10**e);const csz=W<520?34:44;if(dots.some(d0=>Math.abs(d0-yy)<16)||(yy>dots[3]-csz-16&&yy<dots[3]+10))continue;s+=`<line x1="${x0-10}" x2="${x0-2}" y1="${yy}" y2="${yy}" stroke="var(--ink)" opacity=".45"/><text x="${x0-14}" y="${yy+4}" text-anchor="end" font-size="13" opacity=".7">${e>=9?'1B':e>=6?10**(e-6)+'M':e>=3?10**(e-3)+'k':10**e}</text>`}
+ s+=`<rect x="0" y="${H-26}" width="${W}" height="26" fill="var(--grass)"/>`;
+ s+=`<line x1="${x0}" x2="${x0}" y1="${top-24}" y2="${y(c)-30}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 6" opacity=".55"/>`;
+ s+=`<g transform="translate(${x0+8},${top-34})" fill="var(--ink)" opacity=".85"><rect x="-10" y="0" width="58" height="11" rx="5.5"/><path d="M8 5 L30 5 L22 -9 L15 -9Z"/><path d="M-10 3 L-16 -6 L-9 -6 L-2 3Z"/></g>`;
+ stops.forEach(([v,a,b],i)=>{const yy=dots[i],t=ly[i],last=i==3;
+  s+=`<circle cx="${x0}" cy="${yy}" r="${last?7:6}" fill="${last?'var(--can)':'var(--ink)'}"/>`;
+  if(t-yy>3)s+=`<path d="M${x0+8} ${yy}L${lx-8} ${t-8}" stroke="var(--ink)" stroke-width="1.2" fill="none" opacity=".6"/>`;
+  s+=`<text x="${lx}" y="${t-2}" font-size="${W<420?20:24}" font-weight="700" style="font-family:'Barlow Condensed',sans-serif" fill="${last?'var(--can)':'var(--ink)'}">${i?'~':''}${nice(v)} <tspan font-size="${W<420?14:16}" font-weight="600" style="font-family:Barlow,sans-serif">${a}</tspan></text><text x="${lx}" y="${t+16}" font-size="14" opacity=".8">${b}</text>`});
+ const cy=dots[3],cs=W<520?34:44;s+=`<use href="#cn" x="${x0-cs/2}" y="${cy-cs-6}" width="${cs}" height="${cs}" color="var(--can)"/>`;
+ s+=`<text x="${W-12}" y="${top-28}" text-anchor="end" font-size="13" opacity=".75">exit</text><text x="${W-12}" y="${H-8}" text-anchor="end" font-size="13" style="fill:#fff">landing</text>`;
+ alt.innerHTML=s};
+const altRO=new ResizeObserver(drawAlt);altRO.observe(alt);
+
+const rows=[['us','active'],['world','active'],['us','ever'],['world','ever']].flatMap(([g,l])=>['phd','any'].map(d=>[g,l,d]));
+const lg=v=>(Math.log10(v)-Math.log10(30))/2*100;
+$('ticks').innerHTML=[30,100,300,1000,3000].map(v=>`<span style="left:${lg(v)}%">${v>=1000?v/1000+'k':v}</span>`).join('');
+const short={us:'US',world:'World',active:'active',ever:'ever',phd:'PhD',any:'any doc.'};
+
+const pipe=[['Tandem passengers',50,0],['Students entering licensing',11,0],['USPA members',14,1],['Instructors',9,0],['Tandem instructors',4,0]];
+$('pipe').innerHTML=pipe.map(([a,v,h])=>`<div class="row"><span class="lab">${a}</span><div class="hb${h?' c':''}" style="width:${v*2}%"></div><span class="val">${v}% women</span></div>`).join('');
+
+const grp=[['Professional jobs',18.2,16.9,'#c95a24'],['Practice doctorates',10.9,3.1,'#c2416b'],['Ambiguous (PhD or EdD, PsyD, DMin)',13.9,8.4,'#7a5bb5'],['Everything else, mostly PhDs',56.9,71.5,'#1f7fd1']];
+$('sw').innerHTML=grp.map(r=>`<div style="width:${r[1]}%;background:${r[3]}">${r[1]>9?r[1]+'%':''}</div>`).join('');
+$('sm').innerHTML=grp.map(r=>`<div style="width:${r[2]}%;background:${r[3]}">${r[2]>9?r[2]+'%':''}</div>`).join('');
+$('skey').innerHTML=grp.map(r=>`<span><i style="background:${r[3]}"></i>${r[0]}</span>`).join('');
+
+$('tbl').innerHTML='<tr><th>Population</th><th>k 0.67</th><th>k 1.0</th><th>k 1.2</th><th>k 1.5</th><th>k 2.0</th></tr>'+rows.map(([g,l,d])=>`<tr><td>${short[g]}, ${l=='active'?'active':'ever licensed'}, ${d=='phd'?'PhD':'any doctorate'}</td>${[.67,1,1.2,1.5,2].map(k=>`<td>${fmt(count(g,l,d,k))}</td>`).join('')}</tr>`).join('');
+
+const OK='Opened and checked 2026-12-01',SR='Search result only; link not opened',AG='Reported by a research agent; not checked; link not opened',NO='Not opened';
+const REFS=[
+['uspa23','United States Parachute Association. 2023 annual member survey results (PDF).','https://www.uspa.org/LinkClick.aspx?fileticket=NfjLUI_ciRk%3D&portalid=0','Graduate degree 26%, bachelor 31%; occupations; women 14% from membership records.',2023,OK],
+['voices','USPA. Making Your Voices Heard.','https://www.uspa.org/about-uspa/uspa-news/making-your-voices-heard','More than 6,200 respondents to the 2023 survey.',2023,OK],
+['media','USPA. 2024 Media Guide (PDF).','https://parachutist.com/Portals/parachutist/USPA_Media_Guide.pdf','74% of members live in the US; 130 countries; 66% hold a college degree; 23% earned a new license in 2024.',2024,OK],
+['busw','BusinessWire. USPA 2025 achievements.','https://www.businesswire.com/news/home/20251216143356/en','4,088 A licenses in 2025; 41,000-plus members.',2025,OK],
+['a100k','USPA. USPA issues A-100000 to Jeff Huang.','https://uspa.org/Discover/News/uspa-issues-a-100000-to-jeff-huang','A-100000 reported 2021-08-11; first A license 1952.',2021,OK],
+['oneil','Parachutist. We Are The 13% (O\'Neil).','https://parachutist.com/Article/donors-275','Tandem nearly half women; licensing students 10 to 12%; licensed 13%; instructors 9%; tandem instructors 4%.',2018,OK],
+['searls','Parachutist. Breaking Barriers (Searls).','https://parachutist.com/Article/artmid/2847/articleid/6790/mediaid/5516','Tandem students 50% women; members 13%; women less likely to earn an A license.',2021,OK],
+['then','Parachutist. Skydiving Then and Now: 50 years of change.','https://parachutist.com/Article/skydiving-then-and-now50-years-of-change','Women 9.5% of 16,511 members (1974); about 13% of 39,762 (2018).',2018,SR],
+['acs','US Census Bureau. American Community Survey 2024 1-year PUMS, person file.','https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/','Weighted doctorate and professional-degree counts; occupation classification of doctorate holders.',2024,'Downloaded and processed 2026-12-01'],
+['cps','WIA Report. Census CPS educational attainment 2024 (women continue to outpace men).','https://wiareport.com/2025/09/women-continue-to-outpace-men-in-overall-educational-attainment-in-the-united-states/','Doctorate 2.8M men, 2.31M women; professional 1.71M / 1.50M; women 25+ with a BA or more 47.4M (40.1%).',2024,SR],
+['census22','US Census Bureau. Educational attainment data release, 2022 data.','https://www.census.gov/newsroom/press-releases/2023/educational-attainment-data.html','14% of adults 25 and over hold an advanced degree.',2022,SR],
+['fai23','FAI International Skydiving Commission. Safety Report 2023 (PDF).','https://fai.org/sites/default/files/isc/documents/2023/safety_report_2023.pdf','42 countries; 111,211 solo jumpers; 1,208,063 tandem jumps; first jumps (US, UK, DE checked).',2023,OK],
+['fai24','FAI. Safety Report 2024 (PDF).','https://igc.fai.org/sites/default/files/document/file/Annex%2022d%20%20-%20T%26S%20Safety%20Report%202024.pdf','41 countries; 156,513 solo jumpers; 7,275,183 jumps.',2024,OK],
+['dfv','Deutscher Fallschirmsportverband. Zahlen, Daten, Fakten 2025 (PDF).','https://www.dfv.aero/downloads/2025-11-08_DFV-Symposium_2025_Zahlen_Daten_Fakten.pdf','About 11,000 jumpers; 1,075 new students; 466 first licences; 25,156 licences ever issued; women 14.8% of instructors.','2024 to 2025',OK],
+['insee','INSEE / INJEP. Sports licences by federation 2025 (spreadsheet).','https://www.insee.fr/fr/statistiques/fichier/2408252/cond-vacan-licence-sportive.xlsx','French federation 12,684 annual licences; women 16.5% of annual licences.',2025,OK],
+['bsacc','British Skydiving. Skydive the Review 2023, accounts insert (PDF).','https://britishskydiving.org/wp-content/uploads/2024/01/Skydive-the-Review-2023_Accounts-Insert.pdf','3,932 full members; 1,600 temporary; 59,478 students (2022 column).',2022,OK],
+['apf','Australian Parachute Federation. 2022 Annual Report (PDF).','https://www.apf.com.au/ArticleDocuments/1260/APF%202022%20Annual%20Report.pdf.aspx?Embed=Y','2,923 sporting members; 455 women (15.5%); 619 student first jumps.','2021 to 2022',OK],
+['bsmag','British Skydiving magazine.','https://britishskydiving.org/mag/?p=6678','16% of members are women (undated).','',OK],
+['cspa','Canadian Sport Parachuting Association. 2019 Women\'s Initiatives Report (PDF).','https://www.cspa.ca/sites/default/files/2019%20Women%27s%20Initiatives%20Report.pdf','14% of CSPA skydivers are women.',2019,OK],
+['who','USPA. Who are we.','https://uspa.org/who-are-we','2024 occupations; the 2024 survey has no education question.',2024,OK],
+['surv24','Parachutist. Survey Says.','https://parachutist.com/p/survey-says-13','More than 5,000 respondents to the 2024 survey.',2024,SR],
+['rec','USPA. Membership at record high.','https://www.uspa.org/Discover/News/uspa-membership-at-record-high','41,405 members, March 2022.',2022,SR],
+['42k','Parachutist. Membership passes 42,000.','https://parachutist.com/p/PgrID/2839/PageID/52/artmid/2830/articleid/9030','42,281 members, June 2022.',2022,SR],
+['y16','Parachutist. 2016 Year in Review.','https://parachutist.com/p/2016-year-in-review','4,026 A licenses; 6,804 new members; 8,211 license applications.',2016,SR],
+['gear20','Parachutist. Women in skydiving (Gearing Up, 2020).','https://parachutist.com/Article/anemometer-409','Women about 13% of USPA membership.',2020,SR],
+['scott','USPA. Women in Skydiving (Ed Scott).','https://www.uspa.org/Discover/News/women-in-skydiving','History of women in the sport.',2025,SR],
+['wsn','USPA. WSN seeks information to improve retention of women.','https://uspa.org/Discover/News/wsn-seeks-information-to-improve-sports-retention-of-women','Survey of women who stopped jumping; no results published.',2025,AG],
+['midw','Skydive Midwest blog.','https://skydivemidwest.com/?p=17458','Claim of 70,000 skydivers worldwide (not used).','',SR],
+['dz','dropzone.com. Student completion rates (forum thread).','https://www.dropzone.com/forums/topic/281129-student-completion-rates/','No official completion data.',2023,SR],
+['faisn','FAI. 2024 safety survey notes (PDF).','https://fai.org/sites/default/files/isc/documents/2024/2024_safety_survey_notes.pdf','Skydiver counts include students and exclude tandem.',2024,OK],
+['bsov','British Skydiving. Overview.','https://britishskydiving.org/overview/','About 6,400 full members; about 60,000 students a year (undated).','',OK],
+['daec','Deutscher Aero Club. Zahlen, Daten, Fakten 2025 (PDF).','https://www.daec.de/media/files/2025/DAeC_Zahlen_Daten_Fakten_2025_d.pdf','11,505 and 816 for parachuting (layout unclear).',2025,OK+' (ambiguous)'],
+['wsfr','womensports.fr. French parachuting federation, 2015.','https://www.womensports.fr/?p=3193','About 55,000 licences; about 17,000 women (all title types).',2015,OK],
+['wkffp','Wikipedia (fr). Fédération française de parachutisme.','https://fr.wikipedia.org/wiki/F%C3%A9d%C3%A9ration_fran%C3%A7aise_de_parachutisme','45,825 licences (2011).',2011,OK],
+['knvvl','KNVvL. Annual report 2025 (PDF).','https://www.knvvl.nl/uploads/images/default/KNVvL-jaarverslag-2025-web.pdf','3,141 skydiving members (31 Dec 2025).',2025,OK],
+['nlf','Norges Luftsportforbund. 2025 skydiving documents (PDF).','https://nlf.no/siteassets/protokoller/luftsportstinget/2025/2025-saksdokumenter-fallskjerm.pdf','6,866 members (1 Jan 2025).',2025,OK],
+['ts','Transportstyrelsen. Skydiving presentation (PDF).','https://www.transportstyrelsen.se/globalassets/global/luftfart/seminarier_och_information/2025/afsr-var-2025/presentation-sk-utredning-fallskarm_250508.pdf','About 1,200 to 1,493 skydivers; 22% women among 627 respondents.',2024,OK],
+['es','Spain. Federated sport statistics 2024 (PDF).','https://www.educacionfpydeportes.gob.es/eu/dam/jcr:8ebf13a7-f944-4705-8992-5fecec3ea89c/estadistica-de-deporte-federado-2024.pdf','12,087 aeronautics licences; 615 women; no skydiving split.',2024,OK],
+['coni','CONI. I numeri dello sport 2023 (PDF).','https://www.coni.it/images/1-Primo-Piano-2025/reportnumeridellosport2023.pdf','Aero Club d\'Italia 11,464 athletes; 709 women (all air sports).',2023,OK],
+['br','Tribuna de Minas. Paraquedismo cenario (Brazil).','https://tribunademinas.com.br/noticias/esportes/21-04-2024/paraquedismo-cenario.html','2,925 athletes and 317 instructors (census undated).',2024,OK],
+['pp17','Pilot\'s Post. PASA 2017.','https://pilotspost.com/PsPpyarn1462','79 A licences (South Africa).',2017,OK],
+['pp18','Pilot\'s Post. PASA 2018.','https://pilotspost.com/PsPpyarn1988','58 A, 46 B, 29 C, 12 D licences; membership declined.',2018,OK],
+['cspa23','CSPA. 2023 report (PDF).','https://www.cspa.ca/sites/default/files/2023.pdf','Affiliation fees CAD 303,663.',2023,AG],
+['cspaf','CSPA. Fees page.','https://www.cspa.ca/en/node/542','Per-skydiver fee CAD 115 from Dec 2024.',2024,AG],
+['cspasms','CSPA. SMS summary analysis 2025 (PDF).','https://www.cspa.ca/sites/default/files/SMS%20Summary%20Analysis%202025_EN.pdf','Cites ISC 2024: 1.46M jumpers including tandem.',2025,AG],
+['canpara','CanPara. 2026 AGM report (PDF).','https://www.cspa.ca/sites/default/files/CanPara%20-%202026%20AGM%20Report%20%28en%29.pdf','Possible Canada counts.',2026,NO],
+['est','Estonian skydiver study (PDF).','https://core.ac.uk/download/459157821.pdf','298 skydivers (35% women); 60% university educated; controls matched on education.','',OK],
+['dfv16','DFV. Member feedback survey 2015/16 (PDF).','https://www.dfv.aero/files/service/Umfrage%202015/2016-1%20Feedback%20Umfrage.pdf','No education data.',2016,AG],
+['celsi','Celsi, Rose and Leigh. An exploration of high-risk leisure consumption through skydiving (1993).','https://scispace.com/pdf/an-exploration-of-high-risk-leisure-consumption-through-2ygvo2klw6.pdf','Anecdotal occupations only.',1993,AG],
+['census24','US Census Bureau. Educational attainment data release, 2024 data.','https://www.census.gov/newsroom/press-releases/2025/educational-attainment-data.html','Release context.',2024,SR],
+['wiki','Wikipedia. Educational attainment in the United States.','https://www.Wikipedia.org/wiki/Educational_attainment_in_the_United_States','A table here was misread early on (its columns are attainment levels, not sex); corrected.',2018,SR],
+['sed23','NSF NCSES. Survey of Earned Doctorates 2023, data source notes.','https://www.ncses.nsf.gov/pubs/nsf25300/report/data-source','98.6% of research doctorates are PhDs.',2023,SR],
+['sed24','NSF NCSES. Survey of Earned Doctorates 2024 highlights.','https://ncses.nsf.gov/pubs/nsf26315','Women 48% of doctorates.',2024,SR],
+['oecd','OECD. Research and Innovation Careers Observatory 2026.','https://www.oecd.org/en/publications/research-and-innovation-careers-observatory-2026_138ed294-en/full-report/developing-knowledge-and-skills-for-research-and-innovation_83715957.html','More than 1% of OECD working-age adults hold a doctorate.',2024,SR],
+['wef','World Economic Forum / OECD (2019). Doctoral graduates.','https://weforum.org/agenda/2019/10/doctoral-graduates-phd-tertiary-education','Doctorate share from about 4% (Slovenia) to 0.1% (Indonesia).',2019,SR],
+['wasatch','Skydive the Wasatch blog. Breaking barriers.','https://skydivethewasatch.com/breaking-barriers-supporting-celebrating-women-in-skydiving/','Tandem students almost evenly split by sex.',2023,AG],
+['aucutt','British Skydiving magazine (E. Aucutt).','https://britishskydiving.org/mag/?p=6575','Unquantified claim that underrepresented groups give up more often.','',AG],
+['pol','Polish skydiver study (Taylor and Francis).','https://doi.org/10.1080/10508414.2013.799342','May contain an education table.',2013,NO],
+['pain','Skydiver musculoskeletal pain survey (PubMed).','https://pubmed.ncbi.nlm.nih.gov/24261055/','May contain an education table.',2013,NO]];
+/* Citation check of 2026-12-03 (three review agents; reports in _scratch/citecheck/) */
+const RCK='Opened and checked 2026-12-03';
+['uspa23','voices','a100k','who','rec','scott','wsn','midw','wasatch','cps','census22','census24','sed23','sed24','dfv16','dfv','bsov','daec','wsfr','wkffp','knvvl','nlf','ts','es','coni','br','pp17','pp18','cspa23','cspaf','cspasms','cspa','canpara','insee'].forEach(k=>{const r=REFS.find(x=>x[0]==k);if(r)r[5]=RCK});
+['media','busw','oneil','searls','then','surv24','42k','y16','gear20','oecd','wef','est','celsi','pol','pain','fai23','faisn','apf'].forEach(k=>{const r=REFS.find(x=>x[0]==k);if(r)r[5]=(r[5]==OK?'Checked 2026-12-01 by the research session':r[5])+'; the site blocked an automated re-check on 2026-12-03, so it needs a check in a browser'});
+Object.entries({dz:'redirects to a page not found',bsacc:'page not found (404)',bsmag:'page not found (404)',aucutt:'page not found (404)',fai24:'the host does not resolve'}).forEach(([k,why])=>{const r=REFS.find(x=>x[0]==k);if(r)r[5]='Link dead on 2026-12-03 ('+why+'); the figure was not re-confirmed'});
+const UPD={
+ uspa23:{s:'Graduate degree 26%, bachelor 31%; occupations; women 14% of all USPA members (membership records, students and non-US members included).'},
+ voices:{s:'More than 6,200 respondents to a 2023 survey (article of June 2023, a 19-question survey); possibly a different survey round from the 2023 results above.'},
+ scott:{y:2020},wsn:{y:2022,s:'Survey of women who stopped jumping. Whether results were published was not checked.'},midw:{y:2023},
+ wiki:{y:'',s:'A table here was misread early in the research and corrected; which revision of the article is not recorded.',st:'Opened 2026-12-03; the current article no longer shows the table as described'},
+ dfv:{s:'About 11,000 jumpers; 1,075 new students (2024); 466 first licences (2024; 468 in 2025); 25,156 licences ever issued; women 14.8% of DFV-licensed instructors (12.8% of all instructors).'},
+ apf:{s:'2,923 sporting members; 455 women (15.6%); 619 student first jumps.'},
+ daec:{s:'Parachuting members 2025: 11,505 in the DFV plus 816 in regional associations, 12,321 in all.'},
+ canpara:{s:'One-page report; holds no member counts.'},
+ cspaf:{u:'https://www.cspa.ca/en/affiliation-fees-0'},
+ insee:{s:'French parachuting federation: 12,684 annual licences, 46,714 other titles; women 16.5% of annual licences (row checked 2026-12-03).'}};
+Object.entries(UPD).forEach(([k,o])=>{const r=REFS.find(x=>x[0]==k);if(!r)return;if(o.s)r[3]=o.s;if('y' in o)r[4]=o.y;if(o.u)r[2]=o.u;if(o.st)r[5]=o.st});
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const byK=Object.fromEntries(REFS.map(r=>[r[0],r]));
+const order=[];
+document.querySelectorAll('c[data-r]').forEach(el=>{const k=el.dataset.r;if(!byK[k])return;if(!order.includes(k))order.push(k);const n=order.indexOf(k)+1;el.innerHTML=`<a href="#ref-${n}" title="${esc(byK[k][1])}">[${n}]</a>`});
+const refLi=(r,id)=>`<li${id?` id="${id}"`:''}><a href="${esc(r[2])}">${esc(r[1])}</a> ${r[4]?esc(r[4])+'. ':''}${esc(r[3])} <span class="st">${esc(r[5])}.</span></li>`;
+$('reflist').innerHTML=order.map((k,i)=>refLi(byK[k],'ref-'+(i+1))).join('');
+$('n2').textContent=REFS.length-order.length;
+$('reflist2').innerHTML=REFS.filter(r=>!order.includes(r[0])).map(r=>refLi(r,'')).join('');
+
+const naive=IN.adults.us*.02*(IN.lic.us.active/IN.adults.us)*.51;
+$('naive').textContent=fmt(naive);
+
+const render=()=>{
+ const {geo:g,lic:l,deg:d,k}=st;
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]==b.dataset.v));
+ const c=count(g,l,d,k),lo=count(g,l,d,1.5),hi=count(g,l,d,1.2);
+ $('hnum').textContent='~'+fmt(c);
+ const outB=k<1.2||k>1.5;
+ $('hline').textContent=`women ${words[g]} are estimated to hold ${words[d]} and ${words[l]}`+(outB?`, at the survey response ratio of ${k.toFixed(2)} set below. That is outside the plausible band, which gives ${fmt(lo)} to ${fmt(hi)}.`:`. The plausible band runs from ${fmt(lo)} to ${fmt(hi)}.`);
+ const f=[['~'+fmt(women(g,l)),'licensed women (est.), the base'],['~'+Math.round(IN.w[g][l]*100)+'%','of license holders are women'],['~'+boost(k).toFixed(1)+'x','skydiver education boost (modeled)']];
+ if(l=='active')f.unshift(['~1 in '+(IN.adults[g]/c/1e6).toFixed(1)+'M','adults '+words[g]+' (est.)']);
+ $('facts').innerHTML=f.map(([a,b])=>`<div class="fact"><b>${a}</b><span>${b}</span></div>`).join('');
+ const unit=hi>400?10:1,n=Math.round(lo/unit),m=Math.round(hi/unit);
+ $('grid').innerHTML=Array.from({length:m},(_,i)=>`<svg class="${i<n?'':'out'}" aria-hidden="true"><use href="#cn"/></svg>`).join('');
+ $('gh').textContent=unit==1?'Every canopy is one woman, by estimate':'Every canopy is ten women, by estimate';
+ $('gp').textContent=`An estimated ${fmt(lo)} to ${fmt(hi)} women ${words[g]} hold ${words[d]} and ${words[l]}, if graduate-degree holders answer skydiving surveys 1.2 to 1.5 times as often as everyone else.`;
+ $('range').innerHTML=rows.map(([rg,rl,rd])=>{const a=count(rg,rl,rd,2),b=count(rg,rl,rd,.67),p=count(rg,rl,rd,1.5),q=count(rg,rl,rd,1.2),on=rg==g&&rl==l&&rd==d;
+  return `<div class="row${on?' on':''}"><span class="lab">${short[rg]}, ${short[rl]}, ${short[rd]}</span><div class="track"><div class="ax"></div><div class="wh" style="left:${lg(a)}%;width:${lg(b)-lg(a)}%"></div><div class="bd" style="left:${lg(p)}%;width:${Math.max(lg(q)-lg(p),1.5)}%"></div></div><span class="val">${fmt(p)} to ${fmt(q)}</span></div>`}).join('');
+ const mx=Math.max(naive,count('us','active','phd',k))*1.08;
+ $('vs').innerHTML=[['If the traits were independent (naive)',naive,0],['Model estimate, US PhD, active license',count('us','active','phd',k),1]].map(([a,v,h])=>`<div><div class="row" style="grid-template-columns:minmax(0,1fr) 4em"><span class="lab">${a}</span><span class="val" style="font:600 26px 'Barlow Condensed'">${fmt(v)}</span></div><div class="hb${h?' c':''}" style="height:34px;width:${v/mx*100}%"></div></div>`).join('');
+ $('kv').textContent=k.toFixed(2);$('kc').textContent='~'+fmt(c);
+ $('kcl').textContent=`women ${words[g]} with ${words[d]} and ${words[l]} (estimate)`;
+ const tg=IN.q/(IN.q+k*(1-IN.q));
+ $('kd').textContent=`True graduate share among skydivers: ${(tg*100).toFixed(0)}%, ${boost(k).toFixed(2)} times the general rate.${k<1.2||k>1.5?' Outside the plausible band.':''}`;
+ drawAlt()};
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{st[b.dataset.k]=b.dataset.v;render()}));
+const setMode=light=>{document.documentElement.classList.toggle('light',light);$('mode').textContent=light?'Dark mode':'Light mode';drawAlt()};
+let saved=null;try{saved=localStorage.getItem('scree-skydiver-mode')}catch(e){}
+setMode(saved=='light');
+$('mode').addEventListener('click',()=>{const light=!document.documentElement.classList.contains('light');setMode(light);try{localStorage.setItem('scree-skydiver-mode',light?'light':'dark')}catch(e){}});
+$('k').addEventListener('input',e=>{st.k=+e.target.value;render()});
+render();
+}
+</script>
+</body>
+</html>

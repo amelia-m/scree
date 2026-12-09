@@ -87,7 +87,7 @@ Full list with URLs and verification status: `data/sources.csv`. Model inputs wi
 - She agreed that many people who start skydiving never join USPA; the license is the cutoff, so student dropout does not change the count.
 - She asked for research agents for: better skydiver counts and education data; per-federation data; skydiver surveys with doctorate or sex detail; federation gaps; women's share among students and lapsed holders. All five reports are in `reference/agent-reports.md`, and every figure used was checked in the main session.
 - She asked for all sources and findings to be logged (the Claude doc linked above), then for this handoff bundle.
-- Bundle choices: put it in this Scree cairn; Quarto for the report; include the ACS extract as a fallback; **do not commit anything yet**. Files were written to the working tree only. Another agent was running `/repo-workflow-setup` in the repo at the same time, so no root files were edited and no git commands were run after the first look.
+- Bundle choices: put it in this Scree cairn; Quarto for the report; include the ACS extract as a fallback; **do not commit anything yet**. Files were first written to the working tree only; the `/repo-workflow-setup` session then committed them on `main` as 7e075b1 and gitignored the ACS extract (c047a10). `main` was not pushed. Another agent was running `/repo-workflow-setup` in the repo at the same time, so no root files were edited and no git commands were run after the first look.
 - She wants a message to USPA drafted later (see `TODO.md`).
 
 ## Conventions for this work
@@ -108,7 +108,7 @@ Full list with URLs and verification status: `data/sources.csv`. Model inputs wi
 | `data/inputs.csv` | Model inputs with value, low, high, status, source |
 | `data/sources.csv` | Every source, the figure it supports, verification status |
 | `data/expected_outputs.csv` | Scenario outputs to check the R rebuild against |
-| `data/acs2024_pums_prof_doct_25plus.csv` | ACS 2024 extract, fallback if the R session cannot pull data (4.5 MB) |
+| `data/acs2024_pums_prof_doct_25plus.csv` | ACS 2024 extract, fallback if the R session cannot pull data (4.5 MB). **Local only:** gitignored, so a fresh clone will not have it; regenerate with `reference/python/extract.py` or pull with tidycensus |
 | `reference/python/` | `extract.py`, `classify.py`, `model_scenarios.py` |
 | `reference/acs2024_occp_labels.json` | ACS 2018-based occupation code labels |
 | `reference/agent-reports.md` | Verbatim research agent reports |

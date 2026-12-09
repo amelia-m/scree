@@ -1,0 +1,97 @@
+sex,age_band,education,weighted,n
+men,18-24,1 below high school,2119166,18678
+men,18-24,2 high school or GED,6500322,59287
+men,18-24,"3 some college, no degree",4749480,47775
+men,18-24,4 associate,852723,7590
+men,18-24,5 bachelor,1666951,14086
+men,18-24,6 master,129762,1124
+men,18-24,7 professional,11180,105
+men,18-24,8 doctorate,7686,67
+men,25-34,1 below high school,1923039,17465
+men,25-34,2 high school or GED,6669148,58395
+men,25-34,"3 some college, no degree",4489233,38148
+men,25-34,4 associate,1778931,16072
+men,25-34,5 bachelor,6060814,53593
+men,25-34,6 master,1744265,15290
+men,25-34,7 professional,371325,3346
+men,25-34,8 doctorate,281376,2595
+men,35-44,1 below high school,2464645,21162
+men,35-44,2 high school or GED,5898140,53034
+men,35-44,"3 some college, no degree",4160567,37333
+men,35-44,4 associate,1926241,17718
+men,35-44,5 bachelor,5319460,49016
+men,35-44,6 master,2387592,22306
+men,35-44,7 professional,569674,5463
+men,35-44,8 doctorate,488429,4760
+men,45-54,1 below high school,2484683,22103
+men,45-54,2 high school or GED,5283989,50808
+men,45-54,"3 some college, no degree",3631421,35101
+men,45-54,4 associate,1692057,16375
+men,45-54,5 bachelor,4235793,41661
+men,45-54,6 master,2079712,20704
+men,45-54,7 professional,500802,5114
+men,45-54,8 doctorate,407454,4168
+men,55-64,1 below high school,2471289,25369
+men,55-64,2 high school or GED,6020622,67931
+men,55-64,"3 some college, no degree",3668346,40917
+men,55-64,4 associate,1646889,18713
+men,55-64,5 bachelor,3953084,43636
+men,55-64,6 master,1732482,19545
+men,55-64,7 professional,508515,5739
+men,55-64,8 doctorate,373151,4273
+men,65+,1 below high school,3146514,37913
+men,65+,2 high school or GED,7522671,103361
+men,65+,"3 some college, no degree",5266243,70867
+men,65+,4 associate,2035130,27430
+men,65+,5 bachelor,5225664,68996
+men,65+,6 master,2709886,36142
+men,65+,7 professional,1050315,13984
+men,65+,8 doctorate,718016,9656
+women,18-24,1 below high school,1495845,12713
+women,18-24,2 high school or GED,5153053,46567
+women,18-24,"3 some college, no degree",5153564,51585
+women,18-24,4 associate,985895,8772
+women,18-24,5 bachelor,2244725,19040
+women,18-24,6 master,200053,1679
+women,18-24,7 professional,28422,213
+women,18-24,8 doctorate,8569,77
+women,25-34,1 below high school,1336724,10836
+women,25-34,2 high school or GED,4781983,38871
+women,25-34,"3 some college, no degree",4145335,34186
+women,25-34,4 associate,2087076,18268
+women,25-34,5 bachelor,6897875,61872
+women,25-34,6 master,2713123,24885
+women,25-34,7 professional,466432,4309
+women,25-34,8 doctorate,370592,3373
+women,35-44,1 below high school,1873753,14752
+women,35-44,2 high school or GED,4295244,36795
+women,35-44,"3 some college, no degree",3936016,33917
+women,35-44,4 associate,2324132,21136
+women,35-44,5 bachelor,5897060,55868
+women,35-44,6 master,3428626,33488
+women,35-44,7 professional,623027,6234
+women,35-44,8 doctorate,515135,5182
+women,45-54,1 below high school,2011709,17459
+women,45-54,2 high school or GED,4245113,40611
+women,45-54,"3 some college, no degree",3536922,34389
+women,45-54,4 associate,2131802,21423
+women,45-54,5 bachelor,4811840,48998
+women,45-54,6 master,2842223,29477
+women,45-54,7 professional,517218,5529
+women,45-54,8 doctorate,400245,4315
+women,55-64,1 below high school,2153620,21648
+women,55-64,2 high school or GED,5549575,64018
+women,55-64,"3 some college, no degree",4135626,47111
+women,55-64,4 associate,2259277,26753
+women,55-64,5 bachelor,4373870,50640
+women,55-64,6 master,2078057,24845
+women,55-64,7 professional,426094,5094
+women,55-64,8 doctorate,299983,3470
+women,65+,1 below high school,3927495,46500
+women,65+,2 high school or GED,10364530,141643
+women,65+,"3 some college, no degree",6623412,88040
+women,65+,4 associate,2921311,38817
+women,65+,5 bachelor,5542167,73519
+women,65+,6 master,3206733,43103
+women,65+,7 professional,570773,7648
+women,65+,8 doctorate,414777,5550

@@ -23,8 +23,8 @@ Last updated: 2026-12-01
 
 ## Repo housekeeping (waiting on Amelia)
 
-- [ ] **Commit this cairn folder.** Written to the working tree on 2026-12-01 and deliberately left uncommitted at Amelia's request, while another agent was running `/repo-workflow-setup` in the repo. Commit only after that agent is done and Amelia says to; confirm with her before pushing.
-- [ ] **Root `TODO.md` updates (not made, to avoid colliding with the other agent).** Note drafted for Amelia to pass on: "In `TODO.md`: (1) the 'First commit and push' item looks resolved, since `git log` shows commit 34b9504 and `main` matched `origin/main` when checked; please confirm with Amelia before removing it. (2) Update the 'PhD x skydiving license x woman (first cairn)' item to say the first estimate is done and the cairn's open threads now live in `cairns/phd-skydiver-woman/TODO.md`."
+- [x] **Commit this cairn folder.** Done: the `/repo-workflow-setup` session committed it on `main` as 7e075b1 ("Add phd-skydiver-woman cairn work from another session", 2026-12-01 02:52 local) and gitignored the ACS extract in c047a10. Not pushed: when checked, local `main` was 7 commits ahead of `origin/main`. Under the repo's level-2 rules agents never push `main`; pushing it is Amelia's call.
+- [x] **Root `TODO.md` updates.** Part (1) was done by the `/repo-workflow-setup` session (first commit and push marked done). Part (2) was made afterwards in the working tree, uncommitted. Original note: Note drafted for Amelia to pass on: "In `TODO.md`: (1) the 'First commit and push' item looks resolved, since `git log` shows commit 34b9504 and `main` matched `origin/main` when checked; please confirm with Amelia before removing it. (2) Update the 'PhD x skydiving license x woman (first cairn)' item to say the first estimate is done and the cairn's open threads now live in `cairns/phd-skydiver-woman/TODO.md`."
 - [ ] **Markdown snapshot of the findings doc (optional).** The living doc is https://claude.ai/artifact/JXazcGotwzxGG5V1nuCggx. A snapshot could be exported from its Export menu and saved here as `findings.md` if Amelia wants one in the repo.
 
 ## Decide
