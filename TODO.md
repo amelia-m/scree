@@ -21,6 +21,13 @@ Last updated: 2026-12-09
   Amelia, 2026-12-05: "Commit the profile" (correcting an earlier reply that Claude had misread as deferring this). Decided: `.agents/project-profile.md` stays committed; it already is, on branch `claude/laughing-lamport-3ddfyt` (last changed in 4165af5). Still to do before that branch merges: compare it with the local copy on Amelia's machine and carry over anything missing (at least the Zotero standing permission), checking nothing private comes with it; a session on her machine can do that.
 - [x] **Zotero standing permission.** Amelia, 2026-12-01: "y". Agents may save new public items to My Library > scree and attach their files without asking; this is recorded in the local project profile.
 
+## Repository review, 2026-12-09
+
+- [ ] **Act on the 2026-12-09 review findings.** Four agents reviewed the repository; 60 findings (9 important) are in `docs/reviews/2026-12-09/`, ranked in its `README.md`.
+  Done: the local path in `docs/HANDOFF.md` removed on this branch (`c19f95e`).
+  Amelia decides: whether to scrub that path from the history of `main` (a history rewrite and force-push), and whether her USPA licence number stays in the PhD cairn (that cairn belongs to another session).
+  Each report's "Deferred or not checked" section lists what was not checked, with the check that would settle it.
+
 ## Follow-ups from the 2026-12-09 answers (car-shopping)
 
 Answers recorded verbatim in `cairns/car-shopping/research/2026-12-09-open-questions-answers.md`.
