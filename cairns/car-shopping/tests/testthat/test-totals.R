@@ -25,6 +25,13 @@ test_that("rate scenarios mirror the half-gap at the best and worst tiers", {
   expect_error(loan_rate_scenarios("excellent"), "unknown tier 'excellent'")
 })
 
+test_that("rate scenarios refuse more than one tier with a clear error", {
+  expect_error(
+    loan_rate_scenarios(c("prime", "near_prime"), "new"),
+    "one tier at a time"
+  )
+})
+
 test_that("money factor scenarios are APR / 2400", {
   expect_equal(money_factor_scenarios(c(6.15, 2.4)), c(0.0025625, 0.001))
 })
