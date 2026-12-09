@@ -45,7 +45,7 @@ svg text{font-family:Barlow,sans-serif;fill:var(--ink)}
 .seg>span{width:5.5em;font-size:14px}
 .seg button{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid color-mix(in srgb,var(--skyt) 55%,transparent);background:transparent;color:var(--skyt);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--skyt);color:var(--sky);border-color:var(--skyt)}
-:root:not(.light) .seg button[aria-pressed=true]{background:var(--can);color:#fff;border-color:var(--can)}
+:root:not(.light) .seg button[aria-pressed=true]{background:#c2410c;color:#fff;border-color:#c2410c}
 button:focus-visible,input:focus-visible{outline:3px solid var(--can);outline-offset:2px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:start}
 .grid{display:flex;flex-wrap:wrap;gap:4px;padding:16px;background:var(--panel);border-radius:14px}
@@ -262,7 +262,7 @@ const short={us:'US',world:'World',active:'active',ever:'ever',phd:'PhD',any:'an
 const pipe=[['Tandem passengers',50,0],['Students entering licensing',11,0],['USPA members',14,1],['Instructors',9,0],['Tandem instructors',4,0]];
 $('pipe').innerHTML=pipe.map(([a,v,h])=>`<div class="row"><span class="lab">${a}</span><div class="hb${h?' c':''}" style="width:${v*2}%"></div><span class="val">${v}% women</span></div>`).join('');
 
-const grp=[['Professional jobs',18.2,16.9,'#c95a24'],['Practice doctorates',10.9,3.1,'#c2416b'],['Ambiguous (PhD or EdD, PsyD, DMin)',13.9,8.4,'#7a5bb5'],['Everything else, mostly PhDs',56.9,71.5,'#1f7fd1']];
+const grp=[['Professional jobs',18.2,16.9,'#b04a1a'],['Practice doctorates',10.9,3.1,'#c2416b'],['Ambiguous (PhD or EdD, PsyD, DMin)',13.9,8.4,'#7a5bb5'],['Everything else, mostly PhDs',56.9,71.5,'#1a6dba']];
 $('sw').innerHTML=grp.map(r=>`<div style="width:${r[1]}%;background:${r[3]}">${r[1]>9?r[1]+'%':''}</div>`).join('');
 $('sm').innerHTML=grp.map(r=>`<div style="width:${r[2]}%;background:${r[3]}">${r[2]>9?r[2]+'%':''}</div>`).join('');
 $('skey').innerHTML=grp.map(r=>`<span><i style="background:${r[3]}"></i>${r[0]}</span>`).join('');
