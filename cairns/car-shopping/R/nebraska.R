@@ -59,11 +59,35 @@ ne_motor_vehicle_fee <- function(msrp_when_new, registration_year_index) {
 
 # City of Lincoln, Wheel Tax page (https://lincoln.ne.gov/WheelTax), read
 # 2026-12-09: "A car owner pays $74 per year in Wheel Tax." Other cities differ
-# ($10 to $370 by the DMV's 2025 report) and have no table here: pass their
-# amount as wheel_tax. Amelia, 2026-12-09, chose "Input, Lincoln default"; the
+# ($10 to $370 by the DMV's 2025 report); see ne_wheel_tax_cities below, and
+# pass any amount as wheel_tax. Amelia, 2026-12-09, chose "Input, Lincoln default"; the
 # engine argument defaults to 0 so that existing results do not change, and the
 # interface supplies this value as the input's default.
 ne_wheel_tax_lincoln <- 74
+
+# Yearly wheel tax for a passenger car by city, for the app's city list.
+# Cities set it by ordinance (18-1214; 14-109 for Omaha) and it applies only
+# inside city limits, not the extraterritorial zone (18-1214(3)). There is no
+# state list: the DMV's 2025 report says only that "Wheel Tax is charged
+# annually by several cities ranging from $10 to $370". Searched 2026-12-09;
+# status says how far each figure is confirmed.
+ne_wheel_tax_cities <- data.frame(
+  city = c("Lincoln", "Omaha", "Hastings", "Grand Island"),
+  amount = c(74, 50, 12, 0),
+  status = c(
+    "confirmed",
+    "unconfirmed",
+    "unconfirmed",
+    "unconfirmed"
+  ),
+  source = c(
+    "City of Lincoln Wheel Tax page (lincoln.ne.gov/WheelTax), read 2026-12-09: \"A car owner pays $74 per year in Wheel Tax.\"",
+    "City of Omaha Finance Department wheel tax FAQ, per search summaries 2026-12-09 (\"The basic wheel tax is $50\"); the city's pages answered 403 to agents, so not read directly",
+    "A Lincoln Journal Star article comparing cities, per a search summary 2026-12-09; the article answered 429 to agents, so not read directly",
+    "Platte Institute, \"Sticker shock\" (platteinstitute.org/?p=553), read 2026-12-09: Grand Island voters replaced the wheel tax with a higher local sales tax; the city's own code not read"
+  ),
+  stringsAsFactors = FALSE
+)
 
 # 60-3,187(8), read 2026-12-09: a car whose title must be branded previous
 # salvage has its motor vehicle tax "reduced by twenty-five percent".

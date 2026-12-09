@@ -26,8 +26,40 @@ shared_defaults <- list(
   ep = 0.13,
   sr = 4,
   scn = "typical",
-  band = "typical"
+  band = "typical",
+  wtc = "Lincoln",
+  wt = 0
 )
+
+# City wheel tax choices from ne_wheel_tax_cities (R/nebraska.R), plus none
+# and a typed amount. Default Lincoln (Amelia, 2026-12-09: "Input, Lincoln
+# default").
+wheel_tax_choices <- c(
+  stats::setNames(
+    ne_wheel_tax_cities$city,
+    sprintf(
+      "%s: %s%s",
+      ne_wheel_tax_cities$city,
+      ifelse(
+        ne_wheel_tax_cities$amount > 0,
+        paste0("$", ne_wheel_tax_cities$amount),
+        "none"
+      ),
+      ifelse(ne_wheel_tax_cities$status == "confirmed", "", " (unconfirmed)")
+    )
+  ),
+  "No city wheel tax: $0" = "none",
+  "Other amount" = "other"
+)
+wheel_tax_amount <- function(city, other) {
+  if (city == "other") {
+    other
+  } else if (city == "none") {
+    0
+  } else {
+    ne_wheel_tax_cities$amount[ne_wheel_tax_cities$city == city]
+  }
+}
 car_defaults <- function(i) {
   examples <- list(
     list(
@@ -78,7 +110,9 @@ car_defaults <- function(i) {
       res = 58,
       al = 12000,
       cd = 2000,
-      ins = 1345
+      ins = 1345,
+      sv = FALSE,
+      ex = FALSE
     )
   )
   stats::setNames(d, paste0("c", i, names(d)))
@@ -93,6 +127,7 @@ defaults <- c(
 link_choices <- c(
   list(
     tier = tiers,
+    wtc = unname(wheel_tax_choices),
     scn = c("conservative", "typical", "generous"),
     band = depreciation_bands$band
   ),
@@ -179,7 +214,9 @@ car_panel <- function(i) {
         ),
         numericInput(k("cd"), "Cash down ($)", v("cd"), 0, step = 500)
       ),
-      numericInput(k("ins"), "Insurance a year ($)", v("ins"), 0, step = 50)
+      numericInput(k("ins"), "Insurance a year ($)", v("ins"), 0, step = 50),
+      checkboxInput(k("sv"), "Salvage title", v("sv")),
+      checkboxInput(k("ex"), "Exempt from motor vehicle tax and fee", v("ex"))
     )
   )
 }
@@ -241,9 +278,107 @@ ui <- fluidPage(
         depreciation_bands$band,
         shared_defaults$band
       )
+    ),
+    column(
+      2,
+      selectInput(
+        "wtc",
+        "City wheel tax",
+        wheel_tax_choices,
+        shared_defaults$wtc
+      ),
+      conditionalPanel(
+        "input.wtc == 'other'",
+        numericInput(
+          "wt",
+          "Wheel tax a year ($)",
+          shared_defaults$wt,
+          0,
+          step = 5
+        )
+      )
     )
   ),
   fluidRow(lapply(seq_len(n_cars), car_panel)),
+  fluidRow(
+    column(
+      12,
+      tags$details(
+        tags$summary("About the wheel tax, salvage titles and exemptions"),
+        p(
+          "Wheel tax: a yearly city fee paid with registration, only inside",
+          "city limits (not the surrounding zoning area). Nebraska keeps no",
+          "list of cities' amounts. Lincoln's is from the",
+          tags$a(
+            "city's wheel tax page",
+            href = "https://lincoln.ne.gov/WheelTax",
+            target = "_blank"
+          ),
+          "(read 2026-12-09). Omaha's and Hastings's come from search",
+          "summaries, because their pages refused automated reading, and",
+          "Grand Island replaced its wheel tax with a higher sales tax",
+          "(Platte Institute); check these with your city or county treasurer.",
+          "For any other city, choose Other amount."
+        ),
+        p(
+          "Salvage title: Nebraska cuts the yearly motor vehicle tax by 25%",
+          tags$a(
+            "(Neb. Rev. Stat. 60-3,187(8))",
+            href = "https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C187",
+            target = "_blank",
+            .noWS = "after"
+          ),
+          ". Enter the lower price you pay; the expected sale value still",
+          "uses the normal depreciation bands, so it is likely too high for a",
+          "salvage car."
+        ),
+        p(
+          "Exempt from motor vehicle tax and fee",
+          tags$a(
+            "(Neb. Rev. Stat. 60-3,185)",
+            href = "https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C185",
+            target = "_blank",
+            .noWS = "after"
+          ),
+          ". Other taxes and fees (sales tax, registration and plate fees,",
+          "the EV fee, wheel tax) still apply. The exemptions for a personal",
+          "car:"
+        ),
+        tags$ul(
+          tags$li(
+            "One car of a disabled or blind veteran, from 2026:",
+            tags$a(
+              "Nebraska Department of Veterans' Affairs",
+              href = "https://veterans.nebraska.gov/vehicletax",
+              target = "_blank"
+            ),
+            "(apply within 30 days of buying)."
+          ),
+          tags$li(
+            "Active-duty military stationed in Nebraska under orders, or their",
+            "spouse, who are residents of another state:",
+            tags$a(
+              "DMV non-resident registration",
+              href = "https://dmv.nebraska.gov/node/519",
+              target = "_blank"
+            ),
+            "(under Military Personnel)."
+          ),
+          tags$li(
+            "Native Americans living in Indian country, for a car registered",
+            "there:",
+            tags$a(
+              "Department of Revenue Form 26",
+              href = "https://revenue.nebraska.gov/sites/revenue.nebraska.gov/files/doc/tax-forms/f_26.pdf",
+              target = "_blank",
+              .noWS = "after"
+            ),
+            ". Sales tax may also be exempt; this app still charges it."
+          )
+        )
+      )
+    )
+  ),
   h3("Results"),
   tableOutput("results"),
   plotOutput("totals_plot", height = "260px"),
@@ -281,7 +416,9 @@ server <- function(input, output, session) {
         } else if (grepl("cond$", key)) {
           updateRadioButtons(session, key, selected = val)
         } else if (
-          key %in% c("tier", "scn", "band") || grepl("(pt|meth|tm)$", key)
+          key %in%
+            c("tier", "scn", "band", "wtc") ||
+            grepl("(pt|meth|tm)$", key)
         ) {
           updateSelectInput(session, key, selected = as.character(val))
         } else if (is.numeric(defaults[[key]])) {
@@ -357,6 +494,10 @@ server <- function(input, output, session) {
       need(
         is.numeric(v$ep) && !is.na(v$ep) && v$ep >= 0,
         "Electricity: a number of dollars per kWh."
+      ),
+      need(
+        v$wtc != "other" || (is.numeric(v$wt) && !is.na(v$wt) && v$wt >= 0),
+        "Wheel tax: a number of dollars."
       )
     )
     shared <- list(
@@ -372,7 +513,7 @@ server <- function(input, output, session) {
       doc_fee = 300,
       disposition_fee = 395,
       overage_per_mile = 0.15,
-      wheel_tax = 0
+      wheel_tax = wheel_tax_amount(v$wtc, v$wt)
     )
     rows <- list()
     for (i in seq_len(n_cars)) {
@@ -394,7 +535,9 @@ server <- function(input, output, session) {
         residual_pct = g("res") / 100,
         allowance = g("al"),
         cash_down = g("cd"),
-        insurance = g("ins")
+        insurance = g("ins"),
+        salvage = isTRUE(g("sv")),
+        exempt = isTRUE(g("ex"))
       )
       r <- tryCatch(
         {

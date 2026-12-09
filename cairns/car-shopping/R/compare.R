@@ -8,7 +8,9 @@
 #   hybrid) or kwh_per_100mi (ev); method "cash", "loan" or "lease";
 #   down (loan down payment); term (loan months);
 #   residual_pct (lease residual as a share of MSRP); allowance (lease miles a
-#   year); cash_down (lease cash down); insurance (dollars a year).
+#   year); cash_down (lease cash down); insurance (dollars a year);
+#   salvage and exempt (optional, TRUE or FALSE: a salvage title, or an
+#   exemption from the motor vehicle tax and fee under 60-3,185).
 # shared: a list with years, miles, tier, state_rate, local_rate, gas_price,
 #   gas_growth, elec_price, savings_rate, doc_fee, disposition_fee,
 #   overage_per_mile, wheel_tax.
@@ -46,7 +48,9 @@ compare_car <- function(car, shared, scenario = "typical", band = "typical") {
         car$msrp,
         age + y,
         car$powertrain,
-        wheel_tax = shared$wheel_tax
+        wheel_tax = shared$wheel_tax,
+        salvage_title = isTRUE(car$salvage),
+        exempt_from_tax_and_fee = isTRUE(car$exempt)
       )$total_yearly
     },
     numeric(1)

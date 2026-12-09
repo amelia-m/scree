@@ -157,3 +157,39 @@ test_that("a down payment that covers the price says to choose cash", {
   car <- modifyList(example_car, list(method = "loan", down = 32000))
   expect_error(compare_car(car, example_shared), "choose cash")
 })
+
+test_that("wheel tax, salvage and exemption change the registration as expected", {
+  # $32,000 new car, 3 years: base tax $540 (the $32,000 to $33,999 band).
+  base <- compare_car(example_car, example_shared)
+  # Lincoln's $74 a year adds $222 over 3 years.
+  wheel <- compare_car(
+    example_car,
+    modifyList(example_shared, list(wheel_tax = 74))
+  )
+  expect_equal(wheel$running - base$running, 222)
+  # Salvage cuts the tax 25%: 540 x (1.00 + 0.90 + 0.80) x 0.25 = $364.50.
+  salvage <- compare_car(
+    modifyList(example_car, list(salvage = TRUE)),
+    example_shared
+  )
+  expect_equal(base$running - salvage$running, 364.50)
+  # Exempt removes the tax and the fee, and keeps the registration and fund
+  # fees: tax 540 x 2.70 = 1,458.00, plus this MSRP's $20 yearly motor
+  # vehicle fee (60-3,190) x 3 = $60; together $1,518.00.
+  exempt <- compare_car(
+    modifyList(example_car, list(exempt = TRUE)),
+    example_shared
+  )
+  expect_equal(base$running - exempt$running, 1518)
+})
+
+test_that("every listed city wheel tax has a status and a source", {
+  expect_true(all(
+    ne_wheel_tax_cities$status %in% c("confirmed", "unconfirmed")
+  ))
+  expect_true(all(nzchar(ne_wheel_tax_cities$source)))
+  expect_equal(
+    ne_wheel_tax_cities$amount[ne_wheel_tax_cities$city == "Lincoln"],
+    ne_wheel_tax_lincoln
+  )
+})
