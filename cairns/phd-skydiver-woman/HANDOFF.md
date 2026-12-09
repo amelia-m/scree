@@ -70,7 +70,7 @@ The Census "doctorate degree" category (ACS `SCHL = 24`) is self-reported and in
 | AMBIG | 8.4% | 13.9% |
 | REST | 71.5% | 56.9% |
 
-**Result:** PhD share of the Census doctorate category is ~60% for women (54 to 65%), ~57% for women 25 to 54, and ~71% for men (66 to 75%). This cut US PhD estimates by about 40%. Code: `reference/python/extract.py` and `classify.py`; occupation labels in `reference/acs2024_occp_labels.json`.
+**Result:** PhD share of the Census doctorate category is ~60% for women (54 to 65%), ~57% for women 25 to 54, and ~71% for men (66 to 75%). This lowered the US PhD estimates; the share change alone (from about 77.5% to 60%) is a cut of about 23% (an earlier "about 40%" could not be reproduced). Code: `reference/python/extract.py` and `classify.py`; occupation labels in `reference/acs2024_occp_labels.json`.
 
 Ideas for the R rebuild: `tidycensus::get_pums()` with Amelia's Census API key (or `ipumsr` with an IPUMS key); add an age breakdown, since skydivers skew younger and younger doctorate holders are less often PhDs; use replicate weights for standard errors.
 
