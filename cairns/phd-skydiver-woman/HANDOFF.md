@@ -41,7 +41,7 @@ Summarised 2026-12-09 from `git log` and the root `TODO.md`; the rest of this fi
 
 Count = licensed skydivers x women's share among them x doctorate rate among licensed women.
 
-- **Independence fails.** Multiplying population rates (2% doctorate x 0.013% licensed x 51% women) overstates the answer several times. Women are only 14 to 16% of licensed jumpers.
+- **Independence fails.** Multiplying population rates (about 2% doctorate x 0.011% licensed, the model's 28,000 of 262 million, x 51% women: about 286 US women) overstates the answer several times. Women are only 14 to 16% of licensed jumpers.
 - **Education boost.** USPA's 2023 member survey: 26% hold a graduate degree vs ~14% of US adults 25+ (1.9x). Respondents self-select, so the true share is modeled as `q / (q + k * (1 - q))`, where q = 0.26 and k = how much more often graduate-degree holders answer. Plausible k = 1.2 to 1.5, giving a boost of 1.36 to 1.62x. Outer scenarios k = 0.67 and 2.0. **k = 3.0 was dropped on purpose:** it implies skydivers are less educated than the general population (boost 0.75x), which contradicts the sport's cost, USPA's 66% college-degree figure and the occupation mix.
 - **Base rates for US women 25+:** PhD ~1.1% (0.9 to 1.3%); any doctorate ~3.5% (CPS 3.2%, ACS 3.8%).
 - **Doctorate rate among licensed women** = base rate x boost. Assumes the doctorate share of graduate degrees is the same among skydivers as in the population; no skydiving data separates doctorates.
