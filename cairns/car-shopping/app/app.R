@@ -294,6 +294,11 @@ car_panel <- function(i) {
 
 ui <- fluidPage(
   hash_bridge,
+  tags$style(HTML(
+    ".shared-settings { border: 2px solid #337ab7; border-radius: 6px;",
+    "padding: 4px 15px 0; margin-bottom: 20px; background: #f4f8fc; }",
+    ".shared-settings h3 { margin-top: 10px; }"
+  )),
   titlePanel("Car cost comparer (trial)"),
   p(
     "Total cost of owning or leasing each car over the years you keep it,",
@@ -302,73 +307,95 @@ ui <- fluidPage(
     "earned, minus what the car is worth when you sell it.",
     "Your inputs are saved in this page's link: bookmark it to come back."
   ),
-  fluidRow(
-    column(
-      2,
-      numericInput("yrs", "Years you keep it", shared_defaults$yrs, 1, 10, 1),
-      numericInput("mi", "Miles a year", shared_defaults$mi, 1000, step = 1000),
-      selectInput("tier", "Credit tier", tiers, shared_defaults$tier)
+  div(
+    class = "shared-settings",
+    h3("Settings for every car"),
+    p(
+      class = "text-muted",
+      "These apply to all the cars below: the same years, miles, credit,",
+      "prices and taxes for each, so the comparison is like for like."
     ),
-    column(
-      2,
-      numericInput(
-        "lr",
-        "Local sales tax (%)",
-        shared_defaults$lr,
-        0,
-        3,
-        0.25
-      ),
-      numericInput(
-        "gp",
-        "Gas price ($/gal)",
-        shared_defaults$gp,
-        0,
-        step = 0.05
-      ),
-      numericInput(
-        "ep",
-        "Electricity ($/kWh)",
-        shared_defaults$ep,
-        0,
-        step = 0.01
-      )
-    ),
-    column(
-      2,
-      numericInput("sr", "Savings rate (%)", shared_defaults$sr, 0, 20, 0.5),
-      selectInput(
-        "scn",
-        "Rate scenario",
-        c("conservative", "typical", "generous"),
-        shared_defaults$scn
-      ),
-      selectInput(
-        "band",
-        "Depreciation",
-        depreciation_bands$band,
-        shared_defaults$band
-      )
-    ),
-    column(
-      2,
-      selectInput(
-        "wtc",
-        "City wheel tax",
-        wheel_tax_choices,
-        shared_defaults$wtc
-      ),
-      conditionalPanel(
-        "input.wtc == 'other'",
+    fluidRow(
+      column(
+        2,
+        numericInput("yrs", "Years you keep it", shared_defaults$yrs, 1, 10, 1),
         numericInput(
-          "wt",
-          "Wheel tax a year ($)",
-          shared_defaults$wt,
+          "mi",
+          "Miles a year",
+          shared_defaults$mi,
+          1000,
+          step = 1000
+        ),
+        selectInput("tier", "Credit tier", tiers, shared_defaults$tier)
+      ),
+      column(
+        2,
+        numericInput(
+          "lr",
+          "Local sales tax (%)",
+          shared_defaults$lr,
           0,
-          step = 5
+          3,
+          0.25
+        ),
+        numericInput(
+          "gp",
+          "Gas price ($/gal)",
+          shared_defaults$gp,
+          0,
+          step = 0.05
+        ),
+        helpText("Used by gas and hybrid cars."),
+        numericInput(
+          "ep",
+          "Electricity ($/kWh)",
+          shared_defaults$ep,
+          0,
+          step = 0.01
+        ),
+        helpText("Used only by EVs.")
+      ),
+      column(
+        2,
+        numericInput("sr", "Savings rate (%)", shared_defaults$sr, 0, 20, 0.5),
+        selectInput(
+          "scn",
+          "Rate scenario",
+          c("conservative", "typical", "generous"),
+          shared_defaults$scn
+        ),
+        selectInput(
+          "band",
+          "Depreciation",
+          depreciation_bands$band,
+          shared_defaults$band
+        )
+      ),
+      column(
+        2,
+        selectInput(
+          "wtc",
+          "City wheel tax",
+          wheel_tax_choices,
+          shared_defaults$wtc
+        ),
+        conditionalPanel(
+          "input.wtc == 'other'",
+          numericInput(
+            "wt",
+            "Wheel tax a year ($)",
+            shared_defaults$wt,
+            0,
+            step = 5
+          )
         )
       )
-    )
+    ),
+  ),
+  h3("The cars"),
+  p(
+    class = "text-muted",
+    "Each car's own details. Tick Include to compare it."
   ),
   fluidRow(lapply(seq_len(n_cars), car_panel)),
   fluidRow(
