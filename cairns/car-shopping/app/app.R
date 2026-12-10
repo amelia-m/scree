@@ -28,7 +28,8 @@ shared_defaults <- list(
   scn = "typical",
   band = "typical",
   wtc = "Lincoln",
-  wt = 0
+  wt = 0,
+  sw = "years"
 )
 
 # City wheel tax choices from ne_wheel_tax_cities (R/nebraska.R), plus none
@@ -133,7 +134,8 @@ link_choices <- c(
     tier = tiers,
     wtc = unname(wheel_tax_choices),
     scn = c("conservative", "typical", "generous"),
-    band = depreciation_bands$band
+    band = depreciation_bands$band,
+    sw = names(sweep_settings)
   ),
   do.call(
     c,
@@ -482,6 +484,25 @@ ui <- fluidPage(
   h3("Results"),
   tableOutput("results"),
   plotOutput("totals_plot", height = "260px"),
+  h3("What if one setting changes?"),
+  p(
+    class = "text-muted",
+    "Each car's total cost as one of the settings for every car moves",
+    "across a range, with everything else as entered above. The dashed",
+    "line is the value you entered. Rate scenario and depreciation are as",
+    "chosen above."
+  ),
+  selectInput(
+    "sw",
+    "Setting to vary",
+    stats::setNames(
+      names(sweep_settings),
+      vapply(sweep_settings, function(x) x$label, character(1))
+    ),
+    shared_defaults$sw
+  ),
+  plotOutput("sweep_plot", height = "320px"),
+  uiOutput("sweep_summary"),
   p(
     class = "text-muted",
     paste0(
@@ -570,7 +591,9 @@ server <- function(input, output, session) {
     session$sendCustomMessage("set_link_hash", link_encode(cur, defaults))
   })
 
-  results <- reactive({
+  # The validated inputs: the shared settings and the included cars, each car
+  # named as entered. Used by the results table and the sweep.
+  model_inputs <- reactive({
     req(restored())
     v <- current()
     validate(
@@ -622,13 +645,14 @@ server <- function(input, output, session) {
       overage_per_mile = default_overage_per_mile,
       wheel_tax = wheel_tax_amount(v$wtc, v$wt)
     )
-    rows <- list()
+    cars <- list()
     for (i in seq_len(n_cars)) {
       g <- function(x) v[[paste0("c", i, x)]]
       if (!isTRUE(g("on"))) {
         next
       }
       car <- list(
+        name = g("n"),
         condition = g("cond"),
         age = g("age"),
         price = g("p"),
@@ -646,13 +670,29 @@ server <- function(input, output, session) {
         salvage = isTRUE(g("sv")),
         exempt = isTRUE(g("ex"))
       )
+      cars[[length(cars) + 1]] <- car
+    }
+    list(
+      shared = shared,
+      cars = cars,
+      scenario = v$scn,
+      band = v$band,
+      sweep = v$sw
+    )
+  })
+
+  results <- reactive({
+    m <- model_inputs()
+    shared <- m$shared
+    rows <- list()
+    for (car in m$cars) {
       r <- tryCatch(
         {
-          one <- compare_car(car, shared, v$scn, v$band)
+          one <- compare_car(car, shared, m$scenario, m$band)
           rng <- compare_car_range(car, shared)
           data.frame(
-            Car = g("n"),
-            How = g("meth"),
+            Car = car$name,
+            How = car$method,
             Rate = one$rate,
             `Monthly payment` = if (is.na(one$monthly_payment)) {
               "-"
@@ -687,8 +727,8 @@ server <- function(input, output, session) {
         },
         error = function(e) {
           data.frame(
-            Car = g("n"),
-            How = g("meth"),
+            Car = car$name,
+            How = car$method,
             Rate = "-",
             `Monthly payment` = "-",
             `Total cost` = paste("Cannot compute:", conditionMessage(e)),
@@ -717,6 +757,144 @@ server <- function(input, output, session) {
     },
     striped = TRUE
   )
+
+  sweep_data <- reactive({
+    m <- model_inputs()
+    req(length(m$cars) > 0, m$sweep %in% names(sweep_settings))
+    cars <- m$cars
+    # Two cars given the same name stay apart in the chart.
+    names(cars) <- make.unique(
+      vapply(cars, function(x) x$name, character(1)),
+      sep = " "
+    )
+    list(
+      sweep = sweep_totals(
+        cars,
+        m$shared,
+        m$sweep,
+        scenario = m$scenario,
+        band = m$band
+      ),
+      setting = m$sweep,
+      current = m$shared[[m$sweep]],
+      powertrains = vapply(m$cars, function(x) x$powertrain, character(1))
+    )
+  })
+
+  output$sweep_plot <- renderPlot({
+    d <- sweep_data()
+    sw <- d$sweep
+    req(any(!is.na(sw$total)))
+    scale <- if (d$setting == "savings_rate") 100 else 1
+    cars <- unique(sw$car)
+    cols <- c("#4C78A8", "#F58518", "#54A24B", "#B279A2")[seq_along(cars)]
+    par(mar = c(4, 6, 3, 1))
+    plot(
+      range(sw$value) * scale,
+      range(sw$total, na.rm = TRUE),
+      type = "n",
+      xlab = paste0(
+        sweep_settings[[d$setting]]$label,
+        if (scale == 100) " (%)" else ""
+      ),
+      ylab = "",
+      las = 1,
+      yaxt = "n"
+    )
+    ticks <- pretty(range(sw$total, na.rm = TRUE))
+    axis(2, ticks, paste0("$", format(ticks, big.mark = ",")), las = 1)
+    abline(v = d$current * scale, lty = 2, col = "grey50")
+    for (k in seq_along(cars)) {
+      one <- sw[sw$car == cars[k], ]
+      lines(one$value * scale, one$total, col = cols[k], lwd = 2)
+      points(one$value * scale, one$total, col = cols[k], pch = 16)
+    }
+    legend(
+      "top",
+      cars,
+      col = cols,
+      lwd = 2,
+      bty = "n",
+      horiz = TRUE,
+      inset = c(0, -0.12),
+      xpd = TRUE
+    )
+  })
+
+  output$sweep_summary <- renderUI({
+    d <- sweep_data()
+    fmt <- sweep_settings[[d$setting]]$format
+    runs <- sweep_cheapest(d$sweep)
+    parts <- list()
+    unused <- switch(
+      d$setting,
+      gas_price = !any(d$powertrains %in% c("gas", "hybrid")),
+      elec_price = !any(d$powertrains == "ev"),
+      FALSE
+    )
+    if (unused) {
+      parts <- c(
+        parts,
+        list(p(
+          class = "text-muted",
+          "No included car uses this price, so every line is flat."
+        ))
+      )
+    }
+    if (nrow(runs) == 1) {
+      parts <- c(
+        parts,
+        list(p(sprintf(
+          "Cheapest at every value tried (%s to %s): %s.",
+          fmt(runs$from),
+          fmt(runs$to),
+          runs$car
+        )))
+      )
+    } else if (nrow(runs) > 1) {
+      parts <- c(
+        parts,
+        list(p(
+          "Cheapest at the values tried (a switch happens somewhere between",
+          "two of them):",
+          paste0(
+            paste(
+              sprintf(
+                "%s from %s to %s",
+                runs$car,
+                fmt(runs$from),
+                fmt(runs$to)
+              ),
+              collapse = "; "
+            ),
+            "."
+          )
+        ))
+      )
+    }
+    bad <- d$sweep[is.na(d$sweep$total), ]
+    for (car in unique(bad$car)) {
+      b <- bad[bad$car == car, ]
+      all_values <- nrow(b) == sum(d$sweep$car == car)
+      parts <- c(
+        parts,
+        list(p(
+          class = "text-muted",
+          sprintf(
+            "%s is left out %s: %s.",
+            car,
+            if (all_values) {
+              "of the chart"
+            } else {
+              paste("at", paste(fmt(b$value), collapse = ", "))
+            },
+            b$reason[1]
+          )
+        ))
+      )
+    }
+    tagList(parts)
+  })
 
   output$totals_plot <- renderPlot({
     r <- results()

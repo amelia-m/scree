@@ -242,3 +242,37 @@ tolerance_for <- function(case, name) {
   tol <- case$tolerance[[name]]
   if (is.null(tol)) case$tolerance$default else tol
 }
+
+# The trial app's worked example (examples/compare-example.R), shared by the
+# app-logic and sweep tests.
+example_shared <- list(
+  years = 3,
+  miles = 12000,
+  tier = "prime",
+  state_rate = 0.055,
+  local_rate = 0.015,
+  gas_price = 3.19,
+  gas_growth = 0.02,
+  elec_price = 0.13,
+  savings_rate = default_savings_rate,
+  doc_fee = 300,
+  disposition_fee = 395,
+  overage_per_mile = 0.15,
+  wheel_tax = 0
+)
+example_car <- list(
+  condition = "new",
+  age = 0,
+  price = 32000,
+  msrp = 32000,
+  powertrain = "gas",
+  mpg = 30,
+  kwh_per_100mi = 30,
+  method = "cash",
+  down = 3200,
+  term = 60,
+  residual_pct = 18500 / 32000,
+  allowance = 12000,
+  cash_down = 2000,
+  insurance = 1345
+)

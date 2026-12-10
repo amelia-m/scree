@@ -154,6 +154,15 @@ Two defaults it surfaced, for Amelia to decide:
   The default is $0.13 a kWh; EIA's Nebraska residential price was 13.87 cents in September 2026 (preliminary), so 0.13 cuts it down rather than rounding it.
   Change the default to $0.14, or keep $0.13?
 
+## Scenarios (car-shopping)
+
+- [x] **One-setting sweep, built 2026-12-10** (Amelia: "y build the sweep"): the app's "What if one setting changes?" chart shows each car's total as years kept, miles, gas price, electricity price or savings rate moves across a fixed range (`cairns/car-shopping/R/sweep.R`).
+  Leases are left out of the years sweep until the lease term is its own input.
+- [ ] **Next: named scenarios or saved snapshots** (Amelia, 2026-12-10: "plan to do 2 or 3 I think").
+  Option 2: two or three named versions of the settings for every car (for example "Keep 5 years, $3 gas" and "Keep 8 years, $4 gas"), with one results row per car per scenario; flexible, but it roughly triples the shared inputs and lengthens the saved link.
+  Option 3: a "save this comparison" list of named links to come back to; cheapest, but the scenarios are not side by side.
+  Which one, or both, and does option 2 need a task contract first?
+
 ## Delivery: trial run (car-shopping)
 
 - [x] **Trial app built 2026-12-09** (Amelia: "y" to building `app.R` with fixed keys and four car columns, and testing the link in Shinylive first): `cairns/car-shopping/app/app.R`, with `R/compare.R` and `R/link_state.R` (tested in `tests/testthat/test-app-logic.R`). Inputs are saved in the link after "#". Checked here in a headless browser, locally and as a Shinylive export served from a local folder (`Rscript app/build-site.R`): a filled-in link restores every input, editing updates the address, the numbers match the worked example script, results appear after about 8 seconds from a local server, and a first visit downloads about 11 MB (the export is 67 MB).
