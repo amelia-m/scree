@@ -150,15 +150,18 @@ Two defaults it surfaced, for Amelia to decide:
   The app's local sales tax defaults to 1.5%, which is Omaha's rate, while the wheel tax defaults to Lincoln ($74).
   Lincoln's local rate is 1.75% (Department of Revenue rate chart effective 2027-01-01).
   Should the local rate default to Lincoln's 1.75%, so both defaults describe the same city, or stay at 1.5%?
+  Recommended 2026-12-10: one "Your city" choice that sets both the wheel tax and the local sales tax rate (from the Department of Revenue chart effective 2027-01-01: Lincoln 1.75%, Omaha 1.5%, Hastings 1.5%, Grand Island 2.0%), with Other for typing both; default Lincoln.
 - [ ] **Electricity price default.**
   The default is $0.13 a kWh; EIA's Nebraska residential price was 13.87 cents in September 2026 (preliminary), so 0.13 cuts it down rather than rounding it.
   Change the default to $0.14, or keep $0.13?
+  Found 2026-12-10: EIA Table 5.6.B (year to date through September 2026) gives Nebraska residential 13.03 cents, which supports $0.13 as a year-round figure; the recommendation is to keep $0.13 and cite Table 5.6.B instead of the single month.
 
 ## Scenarios (car-shopping)
 
 - [x] **One-setting sweep, built 2026-12-10** (Amelia: "y build the sweep"): the app's "What if one setting changes?" chart shows each car's total as years kept, miles, gas price, electricity price or savings rate moves across a fixed range (`cairns/car-shopping/R/sweep.R`).
   Leases are left out of the years sweep until the lease term is its own input.
-- [ ] **Next: named scenarios or saved snapshots** (Amelia, 2026-12-10: "plan to do 2 or 3 I think").
+- [ ] **Next: saved snapshots first, then named scenarios** (Amelia, 2026-12-10: "plan to do 2 or 3 I think"; then "is option 3 first easy? maybe log todo for option 2?").
+  Option 3 is waiting on her answer to whether to build it now (estimate and caveat given 2026-12-10: browser-only storage).
   Option 2: two or three named versions of the settings for every car (for example "Keep 5 years, $3 gas" and "Keep 8 years, $4 gas"), with one results row per car per scenario; flexible, but it roughly triples the shared inputs and lengthens the saved link.
   Option 3: a "save this comparison" list of named links to come back to; cheapest, but the scenarios are not side by side.
   Which one, or both, and does option 2 need a task contract first?
