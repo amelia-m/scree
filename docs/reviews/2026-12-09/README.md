@@ -16,7 +16,7 @@ Exposure, in a public repository:
    Reproduced, and removed on this branch in `019c467`; the value stays in the history of `main` since its first commit, and scrubbing that (history rewrite and force-push) was Amelia's decision; she chose it and it was done 2026-12-09 (see `TODO.md`, "Repository review, 2026-12-09").
 2. Amelia's own USPA licence number and issue date are in the PhD cairn's files (hygiene D2).
    Presence reproduced (`git grep` lists the files; the number was not printed).
-   That cairn belongs to another session; whether the number stays public is Amelia's decision.
+   That cairn belongs to another session (the 2026-12-09 sweep reads this session as the cairn's own; see the sweep's `decisions.md`, P0, pending Amelia's confirmation); whether the number stays public is Amelia's decision.
 
 Wrong results or untested money paths:
 3. The lease's forgone interest is untested (tests F1).

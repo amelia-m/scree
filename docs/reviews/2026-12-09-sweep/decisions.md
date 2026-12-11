@@ -8,6 +8,9 @@ Report items are named by letter, section and number from the sweep's stage-1 re
 Undo order: every commit reverts cleanly on its own at the branch tip except P2, P3 and P5, which edit neighbouring lines of the PhD cairn's `TODO.md`.
 Revert P4 before P3, P4 and P3 before P2, and P4, P3 and P2 before P5 (tested with `git revert --no-commit` and `git revert --abort` at the tip after P16).
 
+Review first: P6 and P14 change model behaviour or semantics, not only notes.
+P6 changes the PhD model's scenario labels and expected outputs; P14 records a reading of opportunity cost that differs from Amelia's 2026-12-06 record.
+
 ## Two readings the sweep relied on
 
 Both are provisional, the agent's reading, for Amelia to confirm.
@@ -20,6 +23,15 @@ Both are provisional, the agent's reading, for Amelia to confirm.
   The global rules let agents read those folders without asking, so the findings resting on them were kept: A 1.13 (the keyless-API note's status line) and the evidence added to the keyless-API item in `TODO.md`.
 
 ## Decisions
+
+### P0: the PhD cairn is this session's own
+
+Provisional, agent's reading, for Amelia to confirm.
+
+- Question: may the session running this sweep edit `cairns/phd-skydiver-woman/`, given her answer "PhD cairn: 'Leave to its session'"?
+- Answer: yes, reading this session as the PhD cairn's own session (see "PhD cairn ownership" above); P1 to P7 and the sweep's other PhD cairn commits rest on it.
+- Commit: none.
+  Undo: revert the sweep's commits that touch the PhD cairn, listed by `git log main..sweep-2026-12-09 -- cairns/phd-skydiver-woman`.
 
 ### P1 (B 4.1): Australia's women's share
 
@@ -81,6 +93,7 @@ Provisional, agent's decision, for Amelia to confirm.
 ### P6 (B 4.7): a central scenario in the expected outputs
 
 Provisional, agent's decision, for Amelia to confirm.
+Review first: it changes the model's scenario labels and expected outputs.
 
 - Question: should `data/expected_outputs.csv` check the page's headline?
 - Answer: yes; in `reference/python/model_scenarios.py` the k = 1.25 scenario is renamed `mild_over_response_125` (the label `mild_over_response` was used for both 1.2 and 1.25) and a scenario `central` (k = 1.35, plausible) is added, and the CSV was regenerated with `python -I`.
@@ -165,6 +178,7 @@ Provisional, agent's decision, for Amelia to confirm.
 ### P14 (C 4.2): opportunity cost on every payment
 
 Provisional, agent's decision, for Amelia to confirm.
+Review first: it adds a reading of opportunity cost that differs from Amelia's 2026-12-06 record.
 
 - Question: the car-shopping README's decision record (Amelia, 2026-12-06) says "a cash purchase's opportunity cost", but the code applies opportunity cost to every payment; record the wider scope?
 - Answer: her record is left as she gave it, and a separate sentence after it gives the session's reading that the code applies the opportunity cost to all payments, citing the README's "Totals and comparisons (2026-12-06)" paragraph under "Where it stands".

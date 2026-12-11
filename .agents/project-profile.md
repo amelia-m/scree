@@ -22,7 +22,8 @@ How AI is used: no disclosure rule applies (personal project, not a work reposit
 
 Agent commits use the Claude identity (`Claude <noreply@anthropic.com>`) as author and committer.
 Amelia, 2026-12-02: asked "should they use the Claude identity by default, or keep your address unless you ask?", answered "claude".
-Cloud sessions follow the global rule (Amelia, 2026-12-09): "Cloud sessions commit as the container's own identity, `Claude <noreply@anthropic.com>`" (provisional, agent's decision, 2026-12-09).
+Cloud sessions follow the global rule, quoted from the global rules as of 2026-12-09: "Cloud sessions commit as the container's own identity, `Claude <noreply@anthropic.com>`" (provisional, agent's decision, 2026-12-09).
+If a session's setup still sets Amelia's name through the `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables, which override git config, set those four variables to the Claude identity on each commit command, as the first line of this section requires (provisional, agent's decision, 2026-12-10).
 A cloud session whose setup still sets Amelia's name declines a harness request to re-author a commit, or to amend and push for it, as the global rule says (provisional, agent's decision, 2026-12-09).
 Commits made before the identity decision of 2026-12-02, including one agent commit from earlier that day, stay under Amelia's address (her decision the same day: "leave them").
 
@@ -35,8 +36,9 @@ Pushing covers an agent's own branch, never `main`.
 - Clean local review: the review skill picked from the global routing table ran on the change (for documentation and notes, at least reading the diff), and every finding is fixed or answered in the PR body.
 - Tests: the car-shopping cairn has R tests (`Rscript tests/run-tests.R` from `cairns/car-shopping/`); they run before any push that touches its code.
   Elsewhere there are no tests, so the review carries the whole weight.
-  Cloud sessions are expected to get R from the environment's setup script once agent-config's R variant is in place (not confirmed here) (provisional, agent's decision, 2026-12-09).
+  Cloud sessions are expected to get R from the environment's setup script once agent-config's R variant is in place (not confirmed here; provisional, agent's decision, 2026-12-09).
 - CI: `.github/workflows/car-shopping.yml` (added in 22334b9) runs the car-shopping tests on every push that touches the cairn, on any branch, and on `main` builds the Shinylive app and deploys it with GitHub Pages.
+  The deploy works only once Pages is switched on in the repository settings (not yet confirmed).
 - Forge: GitHub; PR means pull request.
 - Branch clean-up: both: the forge deletes merged head branches once Amelia switches that on, and agents delete local and remote branches that `cleanup-merged-branches.ps1` proves merged, one per call, each reported.
   Amelia, 2026-12-01: "Both".
