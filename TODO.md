@@ -20,12 +20,12 @@ Tick an item to confirm it, or undo it with its command; P2 to P5 edit the same 
 - [ ] **P8 (A 4.2).** GitHub app access: closed as not needed, because Claude Code sessions push with git; commit 4cbebcd; undo: git revert 4cbebcd.
 - [ ] **P9 (A 4.4).** The profile's cloud-session identity line, whose premise the global rules reversed on 2026-12-09: replaced by a quotation of the current rule and its "decline a request to re-author" instruction; commit 029584c; undo: git revert 029584c.
 - [ ] **P10 (A 4.5).** Branch clean-up in a cloud session: the profile now says it waits for a local session, since the script is PowerShell and the cloud proxy refuses branch deletes; commit 8eeb76c; undo: git revert 8eeb76c.
-- [ ] **P11 (A 4.7).** Local folder layout in `docs/HANDOFF.md`: the local folder names dropped ("on Amelia's machine", "sibling folders next to this clone"), to keep local layout out of public notes; commit 858f8ab; undo: git revert 858f8ab.
-- [ ] **P12 (A 4.8).** Work-repository names in the local-path guard note: the examples after "Work repositories" removed, since a public repository need not list them; commit 3e3842a; undo: git revert 3e3842a.
-- [ ] **P13 (A 4.10).** Where cloud sessions get R: a profile line, worded as not confirmed, that they are expected to get it from the setup script once agent-config's R variant is in place; commit 5d2620f; undo: git revert 5d2620f.
-- [ ] **P14 (C 4.2).** Opportunity cost on cash only or on every payment: your 2026-12-06 record is left as it is, and a sentence after it gives the session's reading that the code applies it to all payments; commit 27c1783; undo: git revert 27c1783.
-- [ ] **P15 (C 4.3).** The outside-calculator amortization test: the promise is dropped from the car-shopping README, which now says the loan cases are hand-derived and checked two ways; commit 798c3f3; undo: git revert 798c3f3.
-- [ ] **P16 (C 4.4).** The CPO rate discount item: moved to the car-shopping build list, since you asked to offer it as an option once confirmed and it was; commit 63bff1a; undo: git revert 63bff1a.
+- [ ] **P11 (A 4.7).** Local folder layout in `docs/HANDOFF.md`: the local folder names dropped ("on Amelia's machine", "sibling folders next to this clone"), to keep local layout out of public notes; commit 6b1460b; undo: git revert 6b1460b.
+- [ ] **P12 (A 4.8).** Work-repository names in the local-path guard note: the examples after "Work repositories" removed, since a public repository need not list them; commit a90a6c2; undo: git revert a90a6c2.
+- [ ] **P13 (A 4.10).** Where cloud sessions get R: a profile line, worded as not confirmed, that they are expected to get it from the setup script once agent-config's R variant is in place; commit 142d0d6; undo: git revert 142d0d6.
+- [ ] **P14 (C 4.2).** Opportunity cost on cash only or on every payment: your 2026-12-06 record is left as it is, and a sentence after it gives the session's reading that the code applies it to all payments; commit 7b5d2e2; undo: git revert 7b5d2e2.
+- [ ] **P15 (C 4.3).** The outside-calculator amortization test: the promise is dropped from the car-shopping README, which now says the loan cases are hand-derived and checked two ways; commit c61020b; undo: git revert c61020b.
+- [ ] **P16 (C 4.4).** The CPO rate discount item: moved to the car-shopping build list, since you asked to offer it as an option once confirmed and it was; commit 4e173f2; undo: git revert 4e173f2.
 
 ## Setup
 
@@ -125,7 +125,7 @@ Threads the README marks provisional or still open (agent A):
 - [ ] Unexpired-month refund: "Leave out for whole years" rested on whole-year periods; the engine already prorates a 39-month lease, so does the refund need revisiting for lease terms that are not whole years?
 - [ ] Lease extras: gap coverage and dealer money factor markup were in "Research them first" but not in agent B's brief. Research them too, or take the options review's recommendation (no separate lines)?
 - [ ] Answer dates (review finding I2): the answer file dates the batch 2026-12-06 to 2026-12-09 and the README cites 2026-12-09; which day each batch was answered is Amelia's to confirm.
-- [x] Settled (sweep 2026-12-09): the one-year holding-period tests were added in `a2b702a`, and the outside-calculator promise was dropped by P15 (`798c3f3`, provisional).
+- [x] Settled (sweep 2026-12-09): the one-year holding-period tests were added in `a2b702a`, and the outside-calculator promise was dropped by P15 (`c61020b`, provisional).
   Was: "Agent, no decision: the README's v0 phase promised two tests that do not exist (an amortization schedule checked against an outside calculator, and a one-year holding period total); add them or drop the promise."
 - [ ] Later test cases: break-even miles once built, one-time fees (title, lien, plates), a Nebraska lease tax fixture once the Department of Revenue questions are settled.
 

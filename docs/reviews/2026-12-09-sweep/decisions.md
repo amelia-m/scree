@@ -138,8 +138,8 @@ Provisional, agent's decision, for Amelia to confirm.
 - Question: drop the local folder names from the local-clone line and the reading rule in `docs/HANDOFF.md`?
 - Answer: yes; the local-clone line now says only "on Amelia's machine" (it already began so), and the reading rule names "sibling folders next to this clone".
 - Why: the global rules keep local layout out of public notes; the exposure is low.
-- Commit: 858f8ab.
-  Undo: git revert 858f8ab.
+- Commit: 6b1460b.
+  Undo: git revert 6b1460b.
 
 ### P12 (A 4.8): work-repository names in the local-path guard note
 
@@ -148,8 +148,8 @@ Provisional, agent's decision, for Amelia to confirm.
 - Question: remove the work-repository names from the scope point of `docs/agent-config-notes/2026-12-09-agent-config-local-path-guard.md`?
 - Answer: yes; it now says "Work repositories" with no examples.
 - Why: a public repository need not list her work projects; the note was already sent, so only this public copy changes.
-- Commit: 3e3842a.
-  Undo: git revert 3e3842a.
+- Commit: a90a6c2.
+  Undo: git revert a90a6c2.
 
 ### P13 (A 4.10): where cloud sessions get R
 
@@ -159,8 +159,8 @@ Provisional, agent's decision, for Amelia to confirm.
 - Answer: a profile line, worded as unconfirmed: "Cloud sessions are expected to get R from the environment's setup script once agent-config's R variant is in place (not confirmed here)."
   It makes no claim about CI runs.
 - Why: the profile said which tests run but not where R comes from, and the root `TODO.md` shows sessions guessed; the setup script itself was not read.
-- Commit: 5d2620f.
-  Undo: git revert 5d2620f.
+- Commit: 142d0d6.
+  Undo: git revert 142d0d6.
 
 ### P14 (C 4.2): opportunity cost on every payment
 
@@ -170,8 +170,8 @@ Provisional, agent's decision, for Amelia to confirm.
 - Answer: her record is left as she gave it, and a separate sentence after it gives the session's reading that the code applies the opportunity cost to all payments, citing the README's "Totals and comparisons (2026-12-06)" paragraph under "Where it stands".
 - Why: counting it only on cash would bias every comparison toward loans; the code has worked this way since 2026-12-06 and every test assumes it.
   No code change; the suite gave FAIL 0, WARN 0, PASS 554.
-- Commit: 27c1783.
-  Undo: git revert 27c1783.
+- Commit: 7b5d2e2.
+  Undo: git revert 7b5d2e2.
 
 ### P15 (C 4.3): the outside-calculator amortization test
 
@@ -181,8 +181,8 @@ Provisional, agent's decision, for Amelia to confirm.
 - Answer: dropped; the v0 phase now lists "an amortization schedule derived by hand and checked two ways", and its status line says the loan cases rest on hand derivation checked two ways (cent-rounded schedule and closed form).
 - Why: `fixtures/fixtures.md` records that Regulation Z's published samples cannot check a standard monthly amortization, and the sweep's report C found no other usable outside figure.
   No code change; the suite gave FAIL 0, WARN 0, PASS 554.
-- Commit: 798c3f3.
-  Undo: git revert 798c3f3.
+- Commit: c61020b.
+  Undo: git revert c61020b.
 
 ### P16 (C 4.4): the CPO rate discount item
 
@@ -191,5 +191,5 @@ Provisional, agent's decision, for Amelia to confirm.
 - Question: move the certified pre-owned rate discount item from "Research results to decide on" to the car-shopping build list in the root `TODO.md`?
 - Answer: moved word for word, marked as moved.
 - Why: Amelia asked to "offer as an option" if the discount was confirmed, and it was confirmed on 2026-12-09.
-- Commit: 63bff1a.
-  Undo: git revert 63bff1a.
+- Commit: 4e173f2.
+  Undo: git revert 4e173f2.
