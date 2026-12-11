@@ -163,7 +163,7 @@ What a web search on 2026-12-01 found (provider pages not all read; see the sour
    No interface.
    Built 2026-12-06 (see "Where it stands").
    No outside-calculator test is planned: the loan cases rest on hand derivation checked two ways (cent-rounded schedule and closed form), and `fixtures/fixtures.md` records that Regulation Z's published samples cannot check a standard monthly amortization.
-  A one-year holding period is tested since 2026-12-09 (cash and a 60-month loan, in `tests/testthat/test-totals.R`).
+   A one-year holding period is tested since 2026-12-09 (cash and a 60-month loan, in `tests/testthat/test-totals.R`).
 2. **v1: comparison interface.**
    Enter 2 to 4 cars side by side, each new or used, bought or leased; scenario toggles for rate, gas price and depreciation; a stacked bar of the cost breakdown and a table of the headline numbers.
    Depreciation from the overall BLS band by default, with AAA category and iSeeCars segment figures as options (Amelia, 2026-12-09: "All three as options (Recommended)"), or semi-automated hand entry.

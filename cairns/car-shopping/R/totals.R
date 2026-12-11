@@ -4,8 +4,8 @@
 # Every total is "money out minus money back": what is paid up front and
 # along the way, plus what is still owed at the end, minus what the car is
 # worth when sold. Amounts are not adjusted for inflation: gas rises by its
-# growth rate, but maintenance (AAA 2026) and insurance are held at today's
-# prices unless the caller passes rising values.
+# growth rate; electricity, maintenance (AAA 2026) and insurance are held at
+# today's prices unless the caller passes rising values.
 #
 # Opportunity cost: money paid toward the car (cash up front, loan or lease
 # payments) could otherwise have earned savings_rate, compounded monthly,

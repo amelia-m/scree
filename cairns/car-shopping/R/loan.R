@@ -26,6 +26,7 @@ loan_schedule <- function(principal, apr, term_months) {
     ))
   }
   # A small percent such as 0.9 (meant as 0.9%) passes the check above.
+  # A percent typed at 0.5 or below (meant as 0.5% or less) is not caught.
   if (apr > 0.5) {
     warning(sprintf(
       "loan_schedule: apr %s is above 50%%; is it a percent? (0.009 for 0.9%%)",

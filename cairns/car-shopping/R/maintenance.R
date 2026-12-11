@@ -5,7 +5,8 @@
 # EVs and hybrids get the same AAA base as a gas car in every year: the AAA
 # 2026 categories in settings.R have no EV or hybrid category. Powertrain only
 # changes Argonne's repair term, so it makes no difference before that term
-# starts (year 6 by default).
+# starts (the car's sixth year by default, `repair_from_age`, counted from when
+# the car was new, not from the start of ownership).
 
 # Argonne's age coefficient a_i for a car in its year `age` (1 = first year).
 # The report, as quoted in research/2026-12-02-gap-research.md, prints 0 in

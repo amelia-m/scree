@@ -97,6 +97,8 @@ test_that("a cash purchase totals cash out plus forgone interest minus resale", 
   )
   expect_equal(r$opportunity_cost, 4072.70)
   expect_equal(r$total_cost, 24072.70)
+  expect_equal(r$per_month, 24072.70 / 36)
+  expect_equal(r$per_mile, 24072.70 / 36000)
   expect_false(r$underwater_at_sale)
 })
 
@@ -293,6 +295,7 @@ test_that("a 39-month lease counts 3 months of the fourth year's running costs",
   expect_equal(r$total_cost, 15600)
   # Per mile over 3.25 years of 12,000 miles: $15,600 / 39,000 = $0.40.
   expect_equal(r$per_mile, 0.40)
+  expect_equal(r$per_month, 15600 / 39)
   expect_error(
     total_cost_lease(lease, 39, 0, 0, 0, 12000, yearly_costs(3)),
     "needs 4"
