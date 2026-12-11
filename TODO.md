@@ -8,7 +8,8 @@ Last updated: 2026-12-10
 ## Provisional decisions of 2026-12-09 (for Amelia to confirm)
 
 Made by the 2026-12-09 sweep under your "log those decisions ... I'll confirm later"; each is provisional, the agent's decision, and one commit; reasoning in `docs/reviews/2026-12-09-sweep/decisions.md`.
-Tick an item to confirm it, or undo it with its command; P2 to P5 edit the same lines of the PhD cairn's `TODO.md`, so revert them in the order given.
+Tick an item to confirm it, or undo it with its command.
+Re-tested 2026-12-10 at `9cb4cc3`: P1, P4, P6, P7, P10, P11, P12 and P14 revert cleanly on their own; P2, P3, P5, P8, P9, P13, P15 and P16 now conflict, because later bookkeeping and review-fix commits edit the same lines of `TODO.md`, the cairn's `TODO.md` or the profile, so undoing one of those means its `git revert` plus a hand resolve of those lines, or editing the lines its commit names by hand.
 
 - [ ] **P0.** The reading that this session is the PhD cairn's own session and may edit `cairns/phd-skydiver-woman/` (your answer was "PhD cairn: 'Leave to its session'"), for you to confirm; P1 to P7 and the sweep's other PhD cairn commits rest on it; no commit; undo: revert the sweep's commits that touch the PhD cairn.
 - [ ] **P1 (B 4.1).** Australia's women's share, 15.5% or 15.6%: 15.6% (455 / 2,923 = 15.57%) in `data/inputs.csv` notes and the cairn `HANDOFF.md`, the model's 0.15 unchanged, because the page and `sources.csv` (part 2, f8169c5) already say 15.6%; whether the APF report prints 15.5% was not checked; commit dd10367; undo: git revert dd10367.

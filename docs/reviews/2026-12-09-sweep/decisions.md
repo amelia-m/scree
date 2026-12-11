@@ -5,8 +5,10 @@ Each decision below is provisional, the agent's decision, for Amelia to confirm.
 Each is one commit with the subject "P<n>: ..." on the branch `sweep-2026-12-09`, and the root `TODO.md` lists them under "Provisional decisions of 2026-12-09 (for Amelia to confirm)".
 Report items are named by letter, section and number from the sweep's stage-1 reports (A: docs and open items, B: PhD cairn, C: car-shopping cairn); the reports themselves were not committed.
 
-Undo order: every commit reverts cleanly on its own at the branch tip except P2, P3 and P5, which edit neighbouring lines of the PhD cairn's `TODO.md`.
-Revert P4 before P3, P4 and P3 before P2, and P4, P3 and P2 before P5 (tested with `git revert --no-commit` and `git revert --abort` at the tip after P16).
+Undo: re-tested 2026-12-10 at `9cb4cc3` with `git revert --no-commit` and `git revert --abort`.
+P1, P4, P6, P7, P10, P11, P12 and P14 revert cleanly on their own.
+P2, P3, P5, P8, P9, P13, P15 and P16 now conflict, because later bookkeeping and review-fix commits edit the same lines of root `TODO.md`, the cairn's `TODO.md` or the profile; undoing one means its `git revert` plus a hand resolve of those lines, or editing the lines its commit names by hand.
+The earlier order (P4 before P3, P3 before P2, P2 before P5) was tested at the tip after P16 and no longer suffices on its own.
 
 Review first: P6 and P14 change model behaviour or semantics, not only notes.
 P6 changes the PhD model's scenario labels and expected outputs; P14 records a reading of opportunity cost that differs from Amelia's 2026-12-06 record.
