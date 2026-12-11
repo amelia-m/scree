@@ -3,13 +3,14 @@
 Open threads for Scree, kept in full wording so nothing is lost between sessions.
 Silence on an item means "not decided yet", not agreement or rejection. Only remove an item when Amelia resolves it or says to drop it.
 
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 
 ## Provisional decisions of 2026-12-09 (for Amelia to confirm)
 
 Made by the 2026-12-09 sweep under your "log those decisions ... I'll confirm later"; each is provisional, the agent's decision, and one commit; reasoning in `docs/reviews/2026-12-09-sweep/decisions.md`.
 Tick an item to confirm it, or undo it with its command; P2 to P5 edit the same lines of the PhD cairn's `TODO.md`, so revert them in the order given.
 
+- [ ] **P0.** The reading that this session is the PhD cairn's own session and may edit `cairns/phd-skydiver-woman/` (your answer was "PhD cairn: 'Leave to its session'"), for you to confirm; P1 to P7 and the sweep's other PhD cairn commits rest on it; no commit; undo: revert the sweep's commits that touch the PhD cairn.
 - [ ] **P1 (B 4.1).** Australia's women's share, 15.5% or 15.6%: 15.6% (455 / 2,923 = 15.57%) in `data/inputs.csv` notes and the cairn `HANDOFF.md`, the model's 0.15 unchanged, because the page and `sources.csv` (part 2, f8169c5) already say 15.6%; whether the APF report prints 15.5% was not checked; commit dd10367; undo: git revert dd10367.
 - [ ] **P2 (B 4.2).** Where the cairn `HANDOFF.md`'s 0.013% and 347 came from: the line now uses the page's 0.011% and 286, and question (2) of the cairn's citation-check item is answered with the old figure's likely arithmetic (41,000 x 74% over adults 25+, an inference); commit 8622918; undo: git revert 8622918 (revert P4 and P3 first).
 - [ ] **P3 (B 4.3).** The "about 40%" cut: not reproducible, so the cairn `HANDOFF.md` now says the share change alone is a cut of about 23%, and question (3) is answered; commit be74ae9; undo: git revert be74ae9 (revert P4 first).
@@ -30,8 +31,8 @@ Tick an item to confirm it, or undo it with its command; P2 to P5 edit the same 
 ## Setup
 
 - [x] **First commit and push.** Done: on 2026-12-01 local `main` and `git ls-remote origin refs/heads/main` both gave the same commit, 6b19cd7.
-- [x] **GitHub app access (optional).** The Claude GitHub integration used in the claude.ai session got `403 Resource not accessible by integration` both when creating the repo and when pushing to it. If Amelia wants Claude to push directly in future, she would need to grant the Claude GitHub app access to this repo (or all repos) in GitHub settings under Applications.
-  Closed 2026-12-09 as not needed: Claude Code sessions push with git (provisional, agent's decision, sweep P8, for Amelia to confirm).
+- [ ] **GitHub app access (optional).** The Claude GitHub integration used in the claude.ai session got `403 Resource not accessible by integration` both when creating the repo and when pushing to it. If Amelia wants Claude to push directly in future, she would need to grant the Claude GitHub app access to this repo (or all repos) in GitHub settings under Applications.
+  Closed 2026-12-09 as not needed: Claude Code sessions push with git (provisional, P8, pending Amelia's confirmation; ticked once she confirms).
 - [x] **Repo visibility.** Resolved: stays public. Amelia, 2026-12-01, asked whether to change it: "leave it". Amelia created `amelia-m/scree` herself; Claude suggested private as the safe default but did not see which she chose.
   On 2026-12-01 `gh api repos/amelia-m/scree` reported it as public. Under level 2, every push an agent makes is published.
 - [ ] **Protect `main` with a ruleset (Amelia's settings change).** Scree has no rulesets (checked 2026-12-01 by `gh api .../rulesets`), so nothing stops a direct push to `main` or a force-push. Level 2 lets agents push only their own branches, but nothing enforces that. Suggested: a ruleset on the default branch with no bypass actors and the rules `deletion`, `non_fast_forward` and `pull_request` (Settings > Rules > Rulesets).
@@ -45,7 +46,7 @@ Tick an item to confirm it, or undo it with its command; P2 to P5 edit the same 
   Amelia, 2026-12-01: "maybe". Before the first cloud session, decide whether to commit the agent files (profile, `CLAUDE.md`, root `AGENTS.md` pointer) so the cloud clone gets the level-2 and attribution rules, or to keep them local and accept that a cloud session works without them.
   Found 2026-12-04: a cloud session has already run (the car-shopping work on branch `claude/laughing-lamport-3ddfyt`), and it committed its own `.agents/project-profile.md` on that branch (2026-12-01 and 2026-12-02: attribution trailer, Claude commit identity, pushing delegated). If that branch is merged, the profile is no longer local-only, and it may differ from the local one on your machine (not compared; this session cannot see that copy). Decide whether to keep the committed profile, reconcile it with the local one, or drop it from the branch before merging.
   Amelia, 2026-12-05: "Commit the profile" (correcting an earlier reply that Claude had misread as deferring this). Decided: `.agents/project-profile.md` stays committed; it already is, on branch `claude/laughing-lamport-3ddfyt` (last changed in 3601eba). Still to do before that branch merges: compare it with the local copy on Amelia's machine and carry over anything missing (at least the Zotero standing permission), checking nothing private comes with it; a session on her machine can do that.
-- **Skydiver infographic items moved.** The "Skydiver infographic" items and "Save the skydiver sources to Zotero" now live in `cairns/phd-skydiver-woman/TODO.md`, section "Skydiver infographic" (moved 2026-12-09, sweep decision P5, provisional).
+- Pointer: **Skydiver infographic items moved.** The "Skydiver infographic" items and "Save the skydiver sources to Zotero" now live in `cairns/phd-skydiver-woman/TODO.md`, section "Skydiver infographic" (moved 2026-12-09, sweep decision P5, provisional).
 - [x] **Zotero standing permission.** Amelia, 2026-12-01: "y". Agents may save new public items to My Library > scree and attach their files without asking; this is recorded in `.agents/project-profile.md` (Zotero section).
 - [ ] **Commit `CLAUDE.md` and a root `AGENTS.md`?**
   Only the profile is committed (`git ls-files` lists neither).
@@ -61,7 +62,7 @@ Tick an item to confirm it, or undo it with its command; P2 to P5 edit the same 
   History scrub done 2026-12-09 (Amelia: "y", then "fine, double check everything"): `main` and `claude/laughing-lamport-3ddfyt` rewritten with git filter-branch so `docs/HANDOFF.md` never holds the path (35 commits, one line each; authors, dates, messages and final files unchanged) and force-pushed with leases (`main` 7e075b1 to 412ba04, branch ed4cf1e to bbcc115). Checked: a fresh mirror clone of GitHub, 44 commits, no trace. Commit IDs cited in tracked files were updated to the new IDs; the PhD cairn's `TODO.md` and `HANDOFF.md`, which still cited 7e075b1, c047a10 and 34b9504, were updated in the 2026-12-09 sweep to 412ba04, 571508c and 6b19cd7.
 - [ ] **After the history rewrite (Amelia).** GitHub still serves the old commits to anyone with their IDs (checked 2026-12-09: 7e075b1, ed4cf1e and 34b9504 still answer) until it garbage-collects them; to purge them sooner, ask GitHub Support (their "removing sensitive data" process). Anyone who cloned the public repository before 2026-12-09 keeps the old history. On your machine: `git fetch`, then on a clean tree `git checkout main` and `git reset --hard origin/main`; delete or reset any local copy of `claude/laughing-lamport-3ddfyt` the same way.
   Also on your machine, before pulling: remove the profile's line from `.git/info/exclude` and move the local `.agents/project-profile.md` aside, or git refuses to overwrite the untracked file.
-  Still Amelia's: whether her USPA licence number stays in the PhD cairn (that cairn belongs to another session).
+  Still Amelia's: whether her USPA licence number stays in the PhD cairn (that cairn belongs to another session) (the 2026-12-09 sweep reads this session as the cairn's own; P0, pending confirmation).
   Each report's "Deferred or not checked" section lists what was not checked, with the check that would settle it.
 
 ## Follow-ups from the 2026-12-09 answers (car-shopping)
@@ -91,14 +92,14 @@ Build (decided; for the engine and v1 interface):
 - [ ] Depreciation options: overall BLS band (default), AAA category and iSeeCars segment, each labelled with basis and date; warning past year 7; dealer-versus-private input default 0; defaults refreshed each autumn; amounts in each year's dollars.
 - [ ] Public charging default AAA Nebraska $0.367 per kWh with a toggle to fast-charging prices; public share default 10%; Nebraska gas price as a dated hint beside EIA Midwest; insurance hint from the NAIC Nebraska average premium; tires inside maintenance, labelled so.
 - [ ] (README half done 2026-12-09 by agent A) Remove the plan's "EV tax credits" line; help text only for tax paid in another state (a modelled credit may come later).
-- [ ] (Moved here from "Research results to decide on" 2026-12-09, sweep decision P16, provisional) CPO: add an optional "CPO rate discount (percentage points)" field, default 0, with help text citing Columbia Credit Union's 0.25% for same-brand dealer purchases? Confirmed 2026-12-09 from the auto loans page Amelia saved (0.25% down to a 5.24% floor, rates as of 2026-11-19); one lender, so an option, not a default. Amelia, 2026-12-09, earlier: "See if you can confirm the cpo discount and if so offer as an option", so this is now a build item unless she says otherwise.
+- [ ] (Moved here from "Research results to decide on" 2026-12-09, sweep decision P16, provisional) CPO: add an optional "CPO rate discount (percentage points)" field, default 0, with help text citing Columbia Credit Union's 0.25% for same-brand dealer purchases? Confirmed 2026-12-09 from the auto loans page Amelia saved (0.25% down to a 5.24% floor, rates as of 2026-11-19); one lender, so an option, not a default. Amelia, 2026-12-09, earlier: "See if you can confirm the cpo discount and if so offer as an option", so this is now a build item (the agent's reading; provisional P16).
 - [x] (Marked settled in the README 2026-12-09 by agent A) Settled with no build work: registration refund left out for whole years; no one-plate option; Fed rate by hand quarterly (both series, by term); Experian checked quarterly; no Posit account now; EPA cross-checks kept; delivery decided after a load test; dated tables by hand before v2; MarketCheck terms read strictly; VIN lookup on request only; rate class follows purchase type; residual kept separate from the curve, compared later.
 
 Amelia's own actions: the ruleset, auto-delete and Copilot items are under Setup; the lease-tax questions under Content.
 
 Answers that need no work, recorded so they are not asked again:
 - Refused pages: "None for now" (no pages for Amelia to fetch at present).
-- PhD cairn: "Leave to its session".
+- PhD cairn: "Leave to its session" (the 2026-12-09 sweep reads this session as the cairn's own; P0, pending confirmation).
 
 ## Open after the 2026-12-09 first pass (car-shopping)
 
@@ -125,7 +126,7 @@ Threads the README marks provisional or still open (agent A):
 - [ ] Unexpired-month refund: "Leave out for whole years" rested on whole-year periods; the engine already prorates a 39-month lease, so does the refund need revisiting for lease terms that are not whole years?
 - [ ] Lease extras: gap coverage and dealer money factor markup were in "Research them first" but not in agent B's brief. Research them too, or take the options review's recommendation (no separate lines)?
 - [ ] Answer dates (review finding I2): the answer file dates the batch 2026-12-06 to 2026-12-09 and the README cites 2026-12-09; which day each batch was answered is Amelia's to confirm.
-- [x] Settled (sweep 2026-12-09): the one-year holding-period tests were added in `a2b702a`, and the outside-calculator promise was dropped by P15 (`c61020b`, provisional).
+- [ ] Settled (sweep 2026-12-09): the one-year holding-period tests were added in `a2b702a`, and the outside-calculator promise was dropped by P15 in `c61020b` (provisional, rests on P15, pending confirmation).
   Was: "Agent, no decision: the README's v0 phase promised two tests that do not exist (an amortization schedule checked against an outside calculator, and a one-year holding period total); add them or drop the promise."
 - [ ] Later test cases: break-even miles once built, one-time fees (title, lien, plates), a Nebraska lease tax fixture once the Department of Revenue questions are settled.
 
@@ -232,7 +233,7 @@ Some repeat an open item above; they are listed here so the sweep's questions si
 - [ ] (B 4.5) Keep the 14% women's share (all USPA members, students and non-US members included) as the model's assumption for licensed US jumpers, and close question (7) of "Skydiver infographic: questions from the citation check"?
   Area B recommended keeping it: students are 8 to 12% of members (`data/inputs.csv`) with a women's share of 10 to 12% (`infographic.html`), so removing them would raise the licensed share only a few tenths of a point; the non-US share has no sex split anywhere in the repository.
   Not decided by the sweep: it asks what you intended.
-- [ ] (B 4.9) The 320px tick overlap (the "contrast and narrow-width fixes" item under Setup): accept it, since 320px is below the page's stated 360px design minimum, or fix it?
+- [ ] (B 4.9) The 320px tick overlap (the "contrast and narrow-width fixes" item in `cairns/phd-skydiver-woman/TODO.md`): accept it, since 320px is below the page's stated 360px design minimum, or fix it?
   Area B recommended accepting it and recording that; the two contrast findings are fixed separately.
 - [ ] (C 4.1) The trial app's defaults mix Omaha and Lincoln: local sales tax defaults to 1.5% (Omaha; `lr = 1.5` in `app/app.R`) while the wheel tax defaults to Lincoln's $74 (`wtc = "Lincoln"`).
   Should the local rate default to Lincoln's 1.75% (the README gives Lincoln 7.25% in total)?
@@ -241,11 +242,11 @@ Some repeat an open item above; they are listed here so the sweep's questions si
   Not decided by the sweep: it is a user-visible default you did not decide, and the worked example uses Omaha's 1.5%.
 - [ ] (B 5.1) Republish the public infographic artifact after the sweep's fixes (the occupation heading, the contrast fixes and the heading qualification)?
   Updating public content is yours to approve.
-- [ ] (B 5.2) Browser check of the blocked sources (the "sources that need a check in a browser" item under Setup, plus "Skydiving Then and Now"): only you can open them.
-- [ ] (B 5.3) Dead links (the "dead links" item under Setup): replacement URLs need a browser or network; dropping the UK 16% is your call.
+- [ ] (B 5.2) Browser check of the blocked sources (the "sources that need a check in a browser" item in `cairns/phd-skydiver-woman/TODO.md`, plus "Skydiving Then and Now"): only you can open them.
+- [ ] (B 5.3) Dead links (the "dead links" item in `cairns/phd-skydiver-woman/TODO.md`): replacement URLs need a browser or network; dropping the UK 16% is your call.
 - [ ] (B 5.4) Question (1) of "Skydiver infographic: questions from the citation check" (which survey round the 6,200 respondents belong to) needs the USPA pages.
   Low priority, since the page no longer leans on it.
-- [ ] (B 5.5) License-type and instructor selectors, the ideas list and the tradespeople definitions (the Skydiver infographic items under Setup): your requests, with open decisions recorded there.
+- [ ] (B 5.5) License-type and instructor selectors, the ideas list and the tradespeople definitions (the Skydiver infographic items in `cairns/phd-skydiver-woman/TODO.md`): your requests, with open decisions recorded there.
 - [ ] (B 5.6) The USPA message (cairn `TODO.md`, "draft a message to USPA"; cairn `HANDOFF.md`: "She wants a message to USPA drafted later"): drafted when you say.
 - [ ] (B 5.7) The cairn's website item and "Marginalia write-up, a trail, or both" (cairn `TODO.md`): yours.
 - [ ] (B 5.8) Markdown snapshot of the findings doc (cairn `TODO.md`): optional, yours.
@@ -282,7 +283,8 @@ Open checks and deferrals from the stage-1 reports, and what part 1 of the sweep
   For the R rebuild also: code 9920 ("Unemployed, With No Work Experience In The Last 5 Years") currently falls into REST.
 - [ ] (B 6) Deferred: the PhD cairn's Markdown is a paragraph per line, not one sentence per line; a reflow would be its own commit.
 - [ ] (B 6) Zotero: the CSPA fees URL and the five dead links change which sources should be saved.
-- [ ] (B 6) Assumed: the rewritten-commit pairs (7e075b1 to 412ba04, c047a10 to 571508c, 34b9504 to 6b19cd7) were matched by identical subject lines; trees were not compared.
+- [x] (B 6) Assumed: the rewritten-commit pairs (7e075b1 to 412ba04, c047a10 to 571508c, 34b9504 to 6b19cd7) were matched by identical subject lines; trees were not compared.
+  Checked 2026-12-10: the trees were compared (`git diff --stat` on each pair), and each pair differs only by one line in `docs/HANDOFF.md`.
 - [ ] (B 6) Assumed: `remotes/origin/main` containing 412ba04 is the local remote-tracking ref as of the last fetch, not a live `git ls-remote`.
 - [ ] (C 6) Not re-read: the car-shopping research notes of 2026-12-01 to 2026-12-05, beyond the lines the README, TODO or review cite.
 - [ ] (C 6) Not read beyond their titles: `test-app-logic.R` and `test-nebraska-extras.R` (they pass).
@@ -303,10 +305,14 @@ Open checks and deferrals from the stage-1 reports, and what part 1 of the sweep
 - [ ] (sweep part 2) The PhD infographic's contrast fixes and its qualified heading are committed but not on the public artifact; republishing is Amelia's call (see the questions above).
   The lead checked the rendered file on 2026-12-09: pressed buttons 5.18 in dark mode and 5.91 in light mode; the heading ends "at the default setting".
 - [ ] (sweep part 3) Question (6) of the cairn's "questions from the citation check" item is settled in substance by P1 (Australia 15.6%) but not marked answered; mark it answered if P1 is confirmed.
-- [ ] (sweep part 3) Lines in the sweep's question and deferral sections still say "under Setup" for the skydiver items that P5 moved to the cairn's `TODO.md`; the pointer under Setup leads there.
+- [x] (sweep part 3) Lines in the sweep's question and deferral sections still say "under Setup" for the skydiver items that P5 moved to the cairn's `TODO.md`; the pointer under Setup leads there.
+  Done 2026-12-10: those lines now name `cairns/phd-skydiver-woman/TODO.md`.
 - [ ] (sweep part 3) Whether the APF 2022 Annual Report itself prints 15.5% was not checked (no network); if it does, P1's lines could add "(15.5% as printed)".
 - [ ] (sweep part 3) P9 replaced the profile's instruction to set the four `GIT_*` variables to the Claude identity on each commit with a quotation of the global cloud-identity rule; whether that instruction should stay is for Amelia.
-- [ ] (sweep part 3) P11's commit message quotes the old folder phrase it removed (the local `git/aam` folder name); the branch is not pushed, and removing it from the message needs an amend or rewrite, which is Amelia's call; push waits for her answer.
+- [ ] (sweep part 3) P11's commit message quoted the local folder phrase it removed; it was reworded on 2026-12-10 with Amelia's approval ("Force-push, fixed").
+  The branch had already been pushed (to GitHub on 2026-12-09 at ef192c8, by a push not run by the sweep session), so the rewritten branch replaces it by force-push, to be recorded here by the lead once done.
+  GitHub serves the old commits by ID until it garbage-collects them.
+  Keep open until the force-push is confirmed.
 - [ ] (sweep lead) The sweep branch's first commit, the PhD cairn infographic carried over from the pre-rewrite history, is authored as Amelia, unlike the profile's rule for agent commits; re-authoring needs an amend (see the questions above).
 - [ ] (sweep lead) The local branch `agents/2026-12-08-review` holds the same PhD cairn commit on the pre-rewrite history; its change is now on `sweep-2026-12-09`; delete it once Amelia agrees (it is not in the remote's default branch, so the merged-branch exception does not cover it).
 - [x] (sweep lead) Save the remaining public sources of the PhD cairn's `sources.csv` to Zotero (scree), from the synced file: done 2026-12-10, 58 items (see the cairn's `TODO.md`).
