@@ -14,7 +14,8 @@ Summarised 2026-12-09 from `git log` and the root `TODO.md`; the rest of this fi
 - On 2026-12-04 the full ACS 2024 PUMS person file was downloaded (local only, not committed) and aggregated by `reference/python/aggregate_educ_occ.py` into `data/acs2024_educ_by_sex_age.csv` and `data/acs2024_occ_by_sex.csv`, committed in c4acd03.
 - Also on 2026-12-04, sources on tradespeople and nondegree credentials were found; they were added to `data/sources.csv` on 2026-12-09 (44848f6), not yet to the page.
 - A headless check on 2026-12-04 found low contrast on the pressed buttons in dark mode and on two occupation bars; the colours were changed on 2026-12-09 (ea0669a), and a tick overlap at 320px width is still open.
-- Some sources were saved to Zotero (My Library > scree) on 2026-12-04 and 2026-12-08; the Zotero item in the root `TODO.md` has the list.
+- Some sources were saved to Zotero (My Library > scree) on 2026-12-04 and 2026-12-08; the Zotero item in this cairn's [`TODO.md`](TODO.md) (moved there from the root `TODO.md` on 2026-12-09, and since done) has the list.
+- The sweep's provisional decision P6 (050c8ac) renamed the k = 1.25 scenario label from `mild_over_response` (which it shared with k = 1.2) to `mild_over_response_125` in `data/expected_outputs.csv` and `reference/python/model_scenarios.py`, so anything keyed on the old label, such as a future R rebuild, must use the new one.
 - The 2026-12-09 sweep fixed stale text in this file, `README.md` and `TODO.md` (2e8f968) and qualified the page's "four and a half times" heading as holding at the default setting (b9d9ff1).
 - Open items: this cairn's `TODO.md`, which since 2026-12-09 also holds the "Skydiver infographic" items and "Save the skydiver sources to Zotero", moved from the root `TODO.md`.
 

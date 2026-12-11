@@ -344,7 +344,7 @@ const UPD={
  apf:{s:'2,923 sporting members; 455 women (15.6%); 619 student first jumps.'},
  daec:{s:'Parachuting members 2025: 11,505 in the DFV plus 816 in regional associations, 12,321 in all.'},
  canpara:{s:'One-page report; holds no member counts.'},
- cspaf:{u:'https://www.cspa.ca/en/affiliation-fees-0'},
+ cspaf:{u:'https://www.cspa.ca/en/affiliation-fees-0',st:'Figure re-checked 2026-12-03 at the old address (node/542); this address comes from that check and was not opened'},
  insee:{s:'French parachuting federation: 12,684 annual licences, 46,714 other titles; women 16.5% of annual licences (row checked 2026-12-03).'}};
 Object.entries(UPD).forEach(([k,o])=>{const r=REFS.find(x=>x[0]==k);if(!r)return;if(o.s)r[3]=o.s;if('y' in o)r[4]=o.y;if(o.u)r[2]=o.u;if(o.st)r[5]=o.st});
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
