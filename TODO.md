@@ -310,10 +310,9 @@ Open checks and deferrals from the stage-1 reports, and what part 1 of the sweep
   Done 2026-12-10: those lines now name `cairns/phd-skydiver-woman/TODO.md`.
 - [ ] (sweep part 3) Whether the APF 2022 Annual Report itself prints 15.5% was not checked (no network); if it does, P1's lines could add "(15.5% as printed)".
 - [ ] (sweep part 3) P9 replaced the profile's instruction to set the four `GIT_*` variables to the Claude identity on each commit with a quotation of the global cloud-identity rule; whether that instruction should stay is for Amelia.
-- [ ] (sweep part 3) P11's commit message quoted the local folder phrase it removed; it was reworded on 2026-12-10 with Amelia's approval ("Force-push, fixed").
-  The branch had already been pushed (to GitHub on 2026-12-09 at ef192c8, by a push not run by the sweep session), so the rewritten branch replaces it by force-push, to be recorded here by the lead once done.
-  GitHub serves the old commits by ID until it garbage-collects them.
-  Keep open until the force-push is confirmed.
+- [x] (sweep part 3) P11's commit message quoted the local folder phrase it removed; it was reworded on 2026-12-10 with Amelia's approval ("Force-push, fixed").
+  The branch had already been pushed (to GitHub on 2026-12-09 at ef192c8, by a push not run by the sweep session); the rewritten branch replaced it by force-push with lease on 2026-12-10 (`ef192c8...fb90cd2`), checked with `git ls-remote`.
+- [ ] (sweep lead) GitHub still serves the pre-rewrite sweep commits (ef192c8 and the seven before it back to the old P11) to anyone with their IDs until it garbage-collects them; to purge them sooner, ask GitHub Support, as for the 2026-12-09 rewrite of `main`.
 - [ ] (sweep lead) The sweep branch's first commit, the PhD cairn infographic carried over from the pre-rewrite history, is authored as Amelia, unlike the profile's rule for agent commits; re-authoring needs an amend (see the questions above).
 - [ ] (sweep lead) The local branch `agents/2026-12-08-review` holds the same PhD cairn commit on the pre-rewrite history; its change is now on `sweep-2026-12-09`; delete it once Amelia agrees (it is not in the remote's default branch, so the merged-branch exception does not cover it).
 - [x] (sweep lead) Save the remaining public sources of the PhD cairn's `sources.csv` to Zotero (scree), from the synced file: done 2026-12-10, 58 items (see the cairn's `TODO.md`).
