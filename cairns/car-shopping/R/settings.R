@@ -78,10 +78,10 @@ default_savings_rate <- 0.04
 # R/sources.R saying where it comes from or that it is an assumption;
 # tests/testthat/test-sources.R checks the two agree.
 ne_state_sales_rate <- 0.055 # Department of Revenue rate chart
-default_local_sales_rate <- 0.015 # Omaha's rate (see sources.R)
+default_city <- "Lincoln" # Amelia, 2026-12-09 and 2026-12-11
 default_gas_price <- 3.19 # EIA Midwest weekly, $3.187 week of 2026-11-30
 default_gas_growth <- 0.02 # assumption (judgement)
-default_elec_price <- 0.13 # EIA Nebraska residential, 13.87 cents, rounded down
+default_elec_price <- 0.13 # EIA Nebraska residential, Jan-Sep 2026: 13.03 cents
 default_insurance <- 1345 # NAIC 2024 Nebraska average combined premium
 default_doc_fee <- 300 # assumption (judgement)
 default_disposition_fee <- 395 # Stellantis Financial Services

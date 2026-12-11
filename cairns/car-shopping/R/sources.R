@@ -166,10 +166,10 @@ cost_sources <- rbind(
     "Electricity price default",
     "$0.13 a kWh",
     "source",
-    "EIA, Electric Power Monthly, Table 5.6.A (residential price by state)",
-    "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
-    "2026-12-09",
-    "Nebraska was 13.87 cents in September 2026 (preliminary); the default is rounded down to 13 cents."
+    "EIA, Electric Power Monthly, Table 5.6.B (residential price by state, year to date)",
+    "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+    "2026-12-10",
+    "Nebraska averaged 13.03 cents from January to September 2026. A single month runs higher in summer (13.87 cents in September, Table 5.6.A). Charging on an off-peak or EV rate from your utility can cost less."
   ),
   source_row(
     "fuel_economy",
@@ -214,13 +214,13 @@ cost_sources <- rbind(
   ),
   source_row(
     "local_sales_tax",
-    "Local sales tax default",
-    "1.5%",
+    "Local sales tax by city",
+    "Lincoln 1.75%, Omaha 1.5%, Hastings 1.5%, Grand Island 2.0%",
     "source",
     "Nebraska Department of Revenue, sales and use tax rates effective 2027-01-01",
     "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/salestax/slstax_rates_01-01-2027.pdf",
     "2026-12-09",
-    "1.5% is Omaha's rate; Lincoln's is 1.75%. Enter your own city's."
+    "Charged by the address where the car is registered (Department of Revenue Form 6 instructions, line 6: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/salestax/f_6.pdf). For any other city, look up its rate in the chart and choose Other city."
   ),
   source_row(
     "lease_sales_tax",

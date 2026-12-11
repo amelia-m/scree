@@ -21,50 +21,47 @@ shared_defaults <- list(
   yrs = 5,
   mi = 12000,
   tier = "prime",
-  lr = default_local_sales_rate * 100,
+  # Kept at 1.5 (its value before the city choice) so links saved with it
+  # still restore it; it only prefills the Other and No city boxes.
+  lr = 1.5,
   gp = default_gas_price,
   ep = default_elec_price,
   sr = default_savings_rate * 100,
   scn = "typical",
   band = "typical",
-  wtc = "Lincoln",
+  wtc = default_city,
   wt = 0,
   sw = "years"
 )
 
-# City wheel tax choices from ne_wheel_tax_cities (R/nebraska.R), plus none
-# and a typed amount. Default Lincoln (Amelia, 2026-12-09: "Input, Lincoln
-# default").
+# City choices from ne_wheel_tax_cities (R/nebraska.R): each sets both the
+# wheel tax and the local sales tax rate. "none" is outside any city with a
+# wheel tax (local rate entered); "other" takes both as entered. Default
+# Lincoln (Amelia, 2026-12-09: "Input, Lincoln default"; 2026-12-11: one city
+# choice for both). Keys wtc, wt and lr are unchanged, so old links restore.
 wheel_tax_choices <- c(
   stats::setNames(
     ne_wheel_tax_cities$city,
     sprintf(
-      "%s: %s%s",
+      "%s: wheel tax %s%s, sales tax %s%%",
       ne_wheel_tax_cities$city,
       ifelse(
         ne_wheel_tax_cities$amount > 0,
         paste0("$", ne_wheel_tax_cities$amount),
         "none"
       ),
-      ifelse(ne_wheel_tax_cities$status == "confirmed", "", " (unconfirmed)")
+      ifelse(ne_wheel_tax_cities$status == "confirmed", "", " (unconfirmed)"),
+      vapply(
+        ne_wheel_tax_cities$local_sales_rate * 100,
+        format,
+        character(1),
+        nsmall = 1
+      )
     )
   ),
-  "No city wheel tax: $0" = "none",
-  "Other amount" = "other"
+  "No city wheel tax (enter the local sales tax)" = "none",
+  "Other city (enter both)" = "other"
 )
-wheel_tax_amount <- function(city, other) {
-  if (city == "other") {
-    other
-  } else if (city == "none") {
-    0
-  } else {
-    amount <- ne_wheel_tax_cities$amount[ne_wheel_tax_cities$city == city]
-    if (length(amount) != 1) {
-      stop(sprintf("no wheel tax listed for '%s'; choose Other amount", city))
-    }
-    amount
-  }
-}
 car_defaults <- function(i) {
   examples <- list(
     list(
@@ -333,14 +330,6 @@ ui <- fluidPage(
       column(
         2,
         numericInput(
-          "lr",
-          "Local sales tax (%)",
-          shared_defaults$lr,
-          0,
-          3,
-          0.25
-        ),
-        numericInput(
           "gp",
           "Gas price ($/gal)",
           shared_defaults$gp,
@@ -374,12 +363,13 @@ ui <- fluidPage(
         )
       ),
       column(
-        2,
+        4,
         selectInput(
           "wtc",
-          "City wheel tax",
+          "Your city (where the car is registered)",
           wheel_tax_choices,
-          shared_defaults$wtc
+          shared_defaults$wtc,
+          width = "100%"
         ),
         conditionalPanel(
           "input.wtc == 'other'",
@@ -390,7 +380,29 @@ ui <- fluidPage(
             0,
             step = 5
           )
-        )
+        ),
+        conditionalPanel(
+          "input.wtc == 'other' || input.wtc == 'none'",
+          numericInput(
+            "lr",
+            "Local sales tax (%)",
+            shared_defaults$lr,
+            0,
+            3,
+            0.25
+          ),
+          helpText(
+            "Find it in the",
+            tags$a(
+              "Department of Revenue's rate chart",
+              href = "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/salestax/slstax_rates_01-01-2027.pdf",
+              target = "_blank",
+              .noWS = "after"
+            ),
+            "."
+          )
+        ),
+        helpText("Sets the city wheel tax and the local sales tax.")
       )
     ),
   ),
@@ -419,7 +431,7 @@ ui <- fluidPage(
           "according to the Platte Institute, Grand Island replaced its wheel",
           "tax with a higher sales tax; check these with your city or county",
           "treasurer.",
-          "For any other city, choose Other amount."
+          "For any other city, choose Other city."
         ),
         p(
           "Salvage title: Nebraska cuts the yearly motor vehicle tax by 25%",
@@ -610,7 +622,8 @@ server <- function(input, output, session) {
         "Miles a year: a number above 0."
       ),
       need(
-        is.numeric(v$lr) && !is.na(v$lr) && v$lr >= 0 && v$lr <= 3,
+        !v$wtc %in% c("none", "other") ||
+          (is.numeric(v$lr) && !is.na(v$lr) && v$lr >= 0 && v$lr <= 3),
         "Local sales tax: a percent from 0 to 3 (for example 1.5)."
       ),
       need(
@@ -630,12 +643,13 @@ server <- function(input, output, session) {
         "Wheel tax: a number of dollars."
       )
     )
+    city <- ne_city_local_costs(v$wtc, v$wt, v$lr / 100)
     shared <- list(
       years = v$yrs,
       miles = v$mi,
       tier = v$tier,
       state_rate = ne_state_sales_rate,
-      local_rate = v$lr / 100,
+      local_rate = city$local_rate,
       gas_price = v$gp,
       gas_growth = default_gas_growth,
       elec_price = v$ep,
@@ -643,7 +657,7 @@ server <- function(input, output, session) {
       doc_fee = default_doc_fee,
       disposition_fee = default_disposition_fee,
       overage_per_mile = default_overage_per_mile,
-      wheel_tax = wheel_tax_amount(v$wtc, v$wt)
+      wheel_tax = city$wheel_tax
     )
     cars <- list()
     for (i in seq_len(n_cars)) {

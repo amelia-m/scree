@@ -161,3 +161,21 @@ test_that("every listed city wheel tax has a status and a source", {
     ne_wheel_tax_lincoln
   )
 })
+
+test_that("the city choice sets both the wheel tax and the local sales tax", {
+  # Lincoln from the table; "none" pays no wheel tax and the rate entered;
+  # "other" takes both as entered; an unlisted city is refused by name.
+  expect_equal(
+    ne_city_local_costs("Lincoln", 99, 0.01),
+    list(wheel_tax = 74, local_rate = 0.0175)
+  )
+  expect_equal(
+    ne_city_local_costs("none", 99, 0.01),
+    list(wheel_tax = 0, local_rate = 0.01)
+  )
+  expect_equal(
+    ne_city_local_costs("other", 99, 0.01),
+    list(wheel_tax = 99, local_rate = 0.01)
+  )
+  expect_error(ne_city_local_costs("Kearney", 0, 0), "Kearney")
+})

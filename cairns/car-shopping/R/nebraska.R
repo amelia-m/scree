@@ -76,6 +76,11 @@ ne_wheel_tax_lincoln <- 74
 ne_wheel_tax_cities <- data.frame(
   city = c("Lincoln", "Omaha", "Hastings", "Grand Island"),
   amount = c(74, 50, 12, 0),
+  # Local sales tax rate, from the Department of Revenue's rate chart effective
+  # 2027-01-01 (see local_sales_tax in R/sources.R), read 2026-12-10; refresh
+  # with the chart each quarter (README open item "Local rate refresh"). It is
+  # charged by the address where the car is registered (Form 6, line 6).
+  local_sales_rate = c(0.0175, 0.015, 0.015, 0.02),
   status = c(
     "confirmed",
     "unconfirmed",
@@ -243,4 +248,23 @@ ne_sales_tax <- function(
     local_tax = local_tax,
     total_sales_tax = round_cents(state_tax + local_tax)
   )
+}
+
+# A buyer's yearly wheel tax and local sales tax rate from their city choice:
+# a listed city takes both from ne_wheel_tax_cities; "none" (outside any city
+# with a wheel tax) pays no wheel tax and the local rate entered; "other"
+# takes both as entered. local_rate_entered is a decimal (0.015 for 1.5%).
+ne_city_local_costs <- function(city, wheel_tax_entered, local_rate_entered) {
+  stopifnot(is.character(city), length(city) == 1)
+  if (city == "other") {
+    return(list(wheel_tax = wheel_tax_entered, local_rate = local_rate_entered))
+  }
+  if (city == "none") {
+    return(list(wheel_tax = 0, local_rate = local_rate_entered))
+  }
+  row <- ne_wheel_tax_cities[ne_wheel_tax_cities$city == city, ]
+  if (nrow(row) != 1) {
+    stop(sprintf("no rates listed for '%s'; choose Other city", city))
+  }
+  list(wheel_tax = row$amount, local_rate = row$local_sales_rate)
 }

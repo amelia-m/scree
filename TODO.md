@@ -146,12 +146,12 @@ Research results to decide on (agents B and C; recommendations are the agents', 
 
 The app now lists every outside figure with its link and labels every assumption (`cairns/car-shopping/R/sources.R`, shown in the app's "Sources and assumptions" section).
 Two defaults it surfaced, for Amelia to decide:
-- [ ] **Local sales tax default.**
+- [x] **Local sales tax default.** Done 2026-12-11 (Amelia: "y" to one city choice): the city list sets both the wheel tax and the local rate, default Lincoln; local tax follows the registration address (Form 6 line 6; guide 6-373 says the same for leases).
   The app's local sales tax defaults to 1.5%, which is Omaha's rate, while the wheel tax defaults to Lincoln ($74).
   Lincoln's local rate is 1.75% (Department of Revenue rate chart effective 2027-01-01).
   Should the local rate default to Lincoln's 1.75%, so both defaults describe the same city, or stay at 1.5%?
   Recommended 2026-12-10: one "Your city" choice that sets both the wheel tax and the local sales tax rate (from the Department of Revenue chart effective 2027-01-01: Lincoln 1.75%, Omaha 1.5%, Hastings 1.5%, Grand Island 2.0%), with Other for typing both; default Lincoln.
-- [ ] **Electricity price default.**
+- [x] **Electricity price default.** Done 2026-12-11 (Amelia: "y"): kept $0.13, now cited to EIA Table 5.6.B.
   The default is $0.13 a kWh; EIA's Nebraska residential price was 13.87 cents in September 2026 (preliminary), so 0.13 cuts it down rather than rounding it.
   Change the default to $0.14, or keep $0.13?
   Found 2026-12-10: EIA Table 5.6.B (year to date through September 2026) gives Nebraska residential 13.03 cents, which supports $0.13 as a year-round figure; the recommendation is to keep $0.13 and cite Table 5.6.B instead of the single month.

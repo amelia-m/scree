@@ -86,11 +86,18 @@ test_that("the app's fixed values and defaults match the sources table", {
     paste0(ne_state_sales_rate * 100, "%"),
     fixed = TRUE
   )
-  expect_match(
-    value_of("local_sales_tax"),
-    paste0(default_local_sales_rate * 100, "%"),
-    fixed = TRUE
-  )
+  cities <- ne_wheel_tax_cities
+  for (k in seq_len(nrow(cities))) {
+    expect_match(
+      value_of("local_sales_tax"),
+      sprintf(
+        "%s %s%%",
+        cities$city[k],
+        format(cities$local_sales_rate[k] * 100, nsmall = 1)
+      ),
+      fixed = TRUE
+    )
+  }
   expect_match(value_of("gas_price"), money(default_gas_price), fixed = TRUE)
   expect_match(
     value_of("gas_growth"),
